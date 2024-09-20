@@ -65,7 +65,7 @@
             sideMenu.Dock = DockStyle.Left;
             sideMenu.Location = new Point(0, 0);
             sideMenu.Name = "sideMenu";
-            sideMenu.Size = new Size(250, 593);
+            sideMenu.Size = new Size(250, 635);
             sideMenu.TabIndex = 0;
             // 
             // iconButton5
@@ -184,7 +184,7 @@
             titleBarPanel.Dock = DockStyle.Top;
             titleBarPanel.Location = new Point(250, 0);
             titleBarPanel.Name = "titleBarPanel";
-            titleBarPanel.Size = new Size(800, 86);
+            titleBarPanel.Size = new Size(823, 86);
             titleBarPanel.TabIndex = 1;
             titleBarPanel.MouseDown += titleBarPanel_MouseDown;
             // 
@@ -192,12 +192,12 @@
             // 
             minimizeBTN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             minimizeBTN.BackColor = Color.FromArgb(92, 75, 153);
-            minimizeBTN.ForeColor = SystemColors.ControlText;
+            minimizeBTN.ForeColor = Color.Gainsboro;
             minimizeBTN.IconChar = FontAwesome.Sharp.IconChar.WindowMinimize;
-            minimizeBTN.IconColor = SystemColors.ControlText;
+            minimizeBTN.IconColor = Color.Gainsboro;
             minimizeBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
             minimizeBTN.IconSize = 40;
-            minimizeBTN.Location = new Point(665, 0);
+            minimizeBTN.Location = new Point(688, 0);
             minimizeBTN.Name = "minimizeBTN";
             minimizeBTN.Size = new Size(40, 40);
             minimizeBTN.TabIndex = 4;
@@ -208,12 +208,12 @@
             // 
             maximizeBTN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             maximizeBTN.BackColor = Color.FromArgb(92, 75, 153);
-            maximizeBTN.ForeColor = SystemColors.ControlText;
+            maximizeBTN.ForeColor = Color.Gainsboro;
             maximizeBTN.IconChar = FontAwesome.Sharp.IconChar.WindowMaximize;
-            maximizeBTN.IconColor = SystemColors.ControlText;
+            maximizeBTN.IconColor = Color.Gainsboro;
             maximizeBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
             maximizeBTN.IconSize = 40;
-            maximizeBTN.Location = new Point(711, 0);
+            maximizeBTN.Location = new Point(734, 0);
             maximizeBTN.Name = "maximizeBTN";
             maximizeBTN.Size = new Size(40, 40);
             maximizeBTN.TabIndex = 3;
@@ -224,12 +224,12 @@
             // 
             closeBTN.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             closeBTN.BackColor = Color.FromArgb(92, 75, 153);
-            closeBTN.ForeColor = SystemColors.ControlText;
+            closeBTN.ForeColor = Color.Gainsboro;
             closeBTN.IconChar = FontAwesome.Sharp.IconChar.Close;
-            closeBTN.IconColor = SystemColors.ControlText;
+            closeBTN.IconColor = Color.Gainsboro;
             closeBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
             closeBTN.IconSize = 40;
-            closeBTN.Location = new Point(757, 0);
+            closeBTN.Location = new Point(780, 0);
             closeBTN.Name = "closeBTN";
             closeBTN.Size = new Size(40, 40);
             closeBTN.TabIndex = 2;
@@ -267,7 +267,7 @@
             panel1.Dock = DockStyle.Top;
             panel1.Location = new Point(250, 86);
             panel1.Name = "panel1";
-            panel1.Size = new Size(800, 10);
+            panel1.Size = new Size(823, 10);
             panel1.TabIndex = 2;
             // 
             // secondaryFormPanel
@@ -275,7 +275,7 @@
             secondaryFormPanel.Dock = DockStyle.Fill;
             secondaryFormPanel.Location = new Point(250, 96);
             secondaryFormPanel.Name = "secondaryFormPanel";
-            secondaryFormPanel.Size = new Size(800, 497);
+            secondaryFormPanel.Size = new Size(823, 539);
             secondaryFormPanel.TabIndex = 3;
             // 
             // MainForm
@@ -283,7 +283,7 @@
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 219, 195);
-            ClientSize = new Size(1050, 593);
+            ClientSize = new Size(1073, 635);
             Controls.Add(secondaryFormPanel);
             Controls.Add(panel1);
             Controls.Add(titleBarPanel);
