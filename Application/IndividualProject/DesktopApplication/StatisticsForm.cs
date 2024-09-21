@@ -43,7 +43,9 @@ namespace DesktopApplication
                 },
                 XAxes = new List<Axis>
                 {
-                    new Axis { Labels = new List<string> { "A", "B", "C", "D" } }
+                    new Axis { Labels = new List<string> { "January", "February", "March", "April" },
+                    LabelsRotation = 45
+                             }
                 }
             };
             this.Controls.Add(this.barChart);
@@ -53,8 +55,8 @@ namespace DesktopApplication
         {
             this.pieChart.Series = new ISeries[]
             {
-                new PieSeries<double> { Values = new double[] { 70 }, Name = "Employee" },
-                new PieSeries<double> { Values = new double[] { 30 }, Name = "Fired employee" },
+                new PieSeries<double> { Values = new double[] { 70 }, Name = "Books" },
+                new PieSeries<double> { Values = new double[] { 30 }, Name = "Audio books" },
             };
 
             this.barChart.Series = new ISeries[]
