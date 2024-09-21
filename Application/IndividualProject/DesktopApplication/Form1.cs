@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -13,6 +14,13 @@ namespace DesktopApplication
     public partial class StatisticsForm : Form
     {
         public StatisticsForm()
+=======
+namespace DesktopApplication
+{
+    public partial class Form1 : Form
+    {
+        public Form1()
+>>>>>>> parent of df784d9 (Added statistics form)
         {
             InitializeComponent();
         }
