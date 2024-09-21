@@ -85,6 +85,7 @@ namespace DesktopApplication
         private void statisticsBTN_Click(object sender, EventArgs e)
         {
             ActivateButton(sender, System.Drawing.Color.FromArgb(255, 235, 0));
+            OpenChildForm(new StatisticsForm());
         }
 
         private void logoBTN_Click(object sender, EventArgs e)

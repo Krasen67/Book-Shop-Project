@@ -115,7 +115,7 @@
             statisticsBTN.FlatStyle = FlatStyle.Flat;
             statisticsBTN.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
             statisticsBTN.ForeColor = Color.Gainsboro;
-            statisticsBTN.IconChar = FontAwesome.Sharp.IconChar.S;
+            statisticsBTN.IconChar = FontAwesome.Sharp.IconChar.ChartSimple;
             statisticsBTN.IconColor = Color.Gainsboro;
             statisticsBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
             statisticsBTN.ImageAlign = ContentAlignment.MiddleLeft;
