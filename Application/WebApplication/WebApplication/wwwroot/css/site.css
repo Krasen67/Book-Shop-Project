@@ -72,8 +72,8 @@ h2{
 
 
 .fixed-card {
-    width: 100%; /* Full width of the column */
+    width: 300%; /* Full width of the column */
     max-width: 140px; /* Set a maximum width for the cards */
-    height: 10px; /* Set a fixed height for the cards */
+    height: 400px; /* Set a fixed height for the cards */
     margin-bottom: 20px; /* Space between cards */
 }
