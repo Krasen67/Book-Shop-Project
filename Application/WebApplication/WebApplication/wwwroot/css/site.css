@@ -47,9 +47,33 @@ h2{
 }
 
 .card {
-    max-width: 300px; 
+    max-width: 300px;
     height: 500px;
 }
 
 
+.fixed-card {
+    width: 100%; /* Make sure the card takes full width */
+    height: 350px; /* Fixed height for cards */
+    display: flex; /* Flex to allow column layout */
+    flex-direction: column; /* Arrange content vertically */
+}
 
+.card-body {
+    flex-grow: 1; /* Allow the body to grow */
+    display: flex; /* Use flexbox for alignment */
+    flex-direction: column; /* Align items vertically */
+    height:100px;
+}
+
+    .card-body .btn {
+        margin-top: auto; /* Push the button to the bottom */
+    }
+
+
+.fixed-card {
+    width: 100%; /* Full width of the column */
+    max-width: 140px; /* Set a maximum width for the cards */
+    height: 10px; /* Set a fixed height for the cards */
+    margin-bottom: 20px; /* Space between cards */
+}
