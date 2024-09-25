@@ -78,13 +78,13 @@ namespace DesktopApplication
 
         private void bookBTN_Click(object sender, EventArgs e)
         {
-            ActivateButton(sender, System.Drawing.Color.FromArgb(255, 235, 0));
+            ActivateButton(sender, System.Drawing.Color.FromArgb(159, 145, 204));
             OpenChildForm(new BookList());
         }
 
         private void statisticsBTN_Click(object sender, EventArgs e)
         {
-            ActivateButton(sender, System.Drawing.Color.FromArgb(255, 235, 0));
+            ActivateButton(sender, System.Drawing.Color.FromArgb(159, 145, 204));
             OpenChildForm(new StatisticsForm());
         }
 
