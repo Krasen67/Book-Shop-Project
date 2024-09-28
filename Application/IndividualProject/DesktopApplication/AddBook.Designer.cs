@@ -166,6 +166,7 @@
             // availabilityCBX
             // 
             availabilityCBX.FormattingEnabled = true;
+            availabilityCBX.Items.AddRange(new object[] { "In Stock", "Out of Stock" });
             availabilityCBX.Location = new Point(151, 162);
             availabilityCBX.Name = "availabilityCBX";
             availabilityCBX.Size = new Size(125, 28);
@@ -174,6 +175,7 @@
             // genreCBX
             // 
             genreCBX.FormattingEnabled = true;
+            genreCBX.Items.AddRange(new object[] { "Fiction", "Mystery", "Romance", "Fantasy", "Science-Fiction", "Historical-Fiction", "Non-Fiction", "Horror", "Biography", "Self-Help" });
             genreCBX.Location = new Point(151, 231);
             genreCBX.Name = "genreCBX";
             genreCBX.Size = new Size(125, 28);
@@ -189,6 +191,7 @@
             // coverCBX
             // 
             coverCBX.FormattingEnabled = true;
+            coverCBX.Items.AddRange(new object[] { "Hardcover", "Papercover" });
             coverCBX.Location = new Point(151, 281);
             coverCBX.Name = "coverCBX";
             coverCBX.Size = new Size(125, 28);
@@ -235,6 +238,7 @@
             Controls.Add(titleTXT);
             Name = "AddBook";
             Text = "AddBook";
+            Load += AddBook_Load;
             ((System.ComponentModel.ISupportInitialize)quantityNUD).EndInit();
             ((System.ComponentModel.ISupportInitialize)pagesNUD).EndInit();
             ResumeLayout(false);

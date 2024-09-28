@@ -1,4 +1,7 @@
-﻿using System;
+﻿using DataAccessLayer;
+using EntityClassesLayer;
+using LogicLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,14 +10,60 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml;
+
 
 namespace DesktopApplication
 {
     public partial class BookList : Form
     {
+        ProductManager productManager = new ProductManager(new ProductDBManager());
+        BookManager bookManager = new BookManager(new BookDBManager());
         public BookList()
         {
             InitializeComponent();
+        }
+
+        private void addProductBTN_Click(object sender, EventArgs e)
+        {
+            new AddProduct(productManager).ShowDialog();
+        }
+
+        private void BookList_Load(object sender, EventArgs e)
+        {
+            productTable.Rows.Clear();
+            foreach (Product product in productManager.GetAllProducts())
+            {
+                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+            }
+        }
+
+        private void productTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (productTable.Columns[e.ColumnIndex].Name == "Info" && e.RowIndex >= 0)
+            {
+                // Get the game information from the clicked row
+                int productId =int.Parse( productTable.Rows[e.RowIndex].Cells[0].Value.ToString());
+
+                // Find the corresponding game object
+                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product => product.GetId() == productId);
+
+                if (selectedProduct != null)
+                {
+                    // Check the type of the game and open the appropriate form
+                    if (selectedProduct is Book)
+                    {
+                        Book book = (Book)selectedProduct;
+                        new EditBook(book,bookManager).ShowDialog();
+                        BookList_Load(sender,e);
+                    }
+                    //else if (selectedGame is BoardGame)
+                    //{
+                    //    BoardGame boardGame = (BoardGame)selectedGame;
+                    //    new BoardGameInfo(boardGameManager, boardGame).ShowDialog();
+                    //}
+                }
+            }
         }
     }
 }

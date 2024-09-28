@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LogicLayer;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -12,9 +13,16 @@ namespace DesktopApplication
 {
     public partial class AddProduct : Form
     {
-        public AddProduct()
+        ProductManager ProductManager;
+        public AddProduct(ProductManager productManager)
         {
             InitializeComponent();
+            this.ProductManager = productManager;
+        }
+
+        private void addBookBTN_Click(object sender, EventArgs e)
+        {
+            new AddBook(ProductManager).ShowDialog();
         }
     }
 }

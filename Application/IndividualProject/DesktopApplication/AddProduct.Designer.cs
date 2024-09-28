@@ -50,6 +50,7 @@
             addBookBTN.TabIndex = 1;
             addBookBTN.Text = "Add book";
             addBookBTN.UseVisualStyleBackColor = true;
+            addBookBTN.Click += addBookBTN_Click;
             // 
             // addAudioBookBTN
             // 

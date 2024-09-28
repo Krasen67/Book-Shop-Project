@@ -12,12 +12,23 @@ namespace EntityClassesLayer
         private int pages;
         private CoverType cover;
 
-        public Book(int pages, CoverType cover, string title, string author, string description,
-        Availabilty availabilty, decimal price, Genres genre, int quantity) : base(title, author, description,
+        public Book(int pages, string cover,int? id, string title, string author, string description,
+        string availabilty, decimal price, string genre, int quantity) : base(id,title, author, description,
         availabilty, price, genre, quantity)
         {
             this.pages = pages;
-            this.cover = cover;
+            this.cover=DetermineCover(cover);
+        }
+        private CoverType DetermineCover(string cover)
+        {
+            switch (cover)
+            {
+                case "Hardcover":
+                    return CoverType.Hardcover;
+                case "Papercover":
+                    return CoverType.Papercover;
+            }
+            return default;
         }
 
         public int GetPages()

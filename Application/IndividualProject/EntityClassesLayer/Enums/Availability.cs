@@ -6,9 +6,9 @@ using System.Threading.Tasks;
 
 namespace EntityClassesLayer.Enums
 {
-    public enum Availabilty
+    public enum Availability
     {
         In_Stock,
-        Out_of_stock
+        Out_Of_Stock
     }
 }

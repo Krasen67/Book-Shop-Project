@@ -12,8 +12,8 @@ namespace EntityClassesLayer
        private string narrator;
        private TimeSpan duration;
 
-        public AudioBook(string narrator, TimeSpan duration,string title,string author,string description,
-        Availabilty availabilty,decimal price,Genres genre,int quantity) : base(title,author,description,
+        public AudioBook(string narrator, TimeSpan duration,int? id,string title,string author,string description,
+        string availabilty,decimal price,string genre,int quantity) : base(id,title,author,description,
         availabilty,price,genre,quantity)
         {
             this.narrator = narrator;

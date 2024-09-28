@@ -7,31 +7,54 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using DataAccessLayer;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
+using LogicLayer;
 
 namespace DesktopApplication
 {
     public partial class AddBook : Form
     {
-        public AddBook()
+        ProductManager ProductManager;
+        BookManager BookManager=new BookManager(new BookDBManager());
+
+        public AddBook(ProductManager productManager)
         {
             InitializeComponent();
+            this.ProductManager = productManager;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)
         {
-            string title=titleTXT.Text;
-            string author=authorTXT.Text;
-            string availability=availabilityCBX.Text;
-            decimal price=decimal.Parse(priceTXT.Text);
-            string genre=genreCBX.Text;
+            string title = titleTXT.Text;
+            string author = authorTXT.Text;
+            decimal price = decimal.Parse(priceTXT.Text);
             int quantity = (int)quantityNUD.Value;
-            string cover=coverCBX.Text;
+            string cover = coverCBX.Text;
             int pages = (int)pagesNUD.Value;
-            string description=descriptionTXT.Text;
+            string description = descriptionTXT.Text;
+            string genre=genreCBX.Text;
+            string availability=availabilityCBX.Text;
 
-            //Book book=new Book(pages,cover,title,author,description, availability, price,genre,quantity)
+
+
+
             
+
+            Product product = new Product(0,title, author, description, availability, price, genre, quantity);
+            Book book = new Book(pages, cover,0, title, author, description, availability, price, genre, quantity);
+
+            int bookID= ProductManager.InsertProduct(product);
+            BookManager.InsertBook(bookID,book);
+
+
+
+        }
+
+        private void AddBook_Load(object sender, EventArgs e)
+        {
+         
         }
     }
 }
