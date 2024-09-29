@@ -52,9 +52,10 @@ namespace DataAccessLayer
                     string query = @"
                                     SELECT 
                                         p.id,p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, 
-                                        b.pages, b.cover 
+                                        b.pages, b.cover,AB.narrator,AB.duration
                                     FROM product p
-                                    LEFT JOIN book b ON b.book_id = p.id;";
+                                    LEFT JOIN book b ON b.book_id = p.id
+                                    LEFT JOIN audioBook AB ON AB.AudioBook_id=p.id;";
 
                     con.Open();
                     using (SqlCommand cmd = new SqlCommand(query, con))
@@ -72,10 +73,9 @@ namespace DataAccessLayer
                             string genre = reader.GetString(reader.GetOrdinal("genre"));
                             int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
 
-                            // Check if this row represents a Book (by checking if 'pages' and 'cover' are not NULL)
-                            bool isBook = !reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover"));
+                            
 
-                            if (isBook)
+                            if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
                             {
                                 // Additional fields specific to Book
                                 int pages = reader.GetInt32(reader.GetOrdinal("pages"));
@@ -84,13 +84,16 @@ namespace DataAccessLayer
                                 // Create a Book object
                                 Book book = new Book(pages,cover,id,title,author,description,availability,price,genre,quantity);
                                 products.Add(book);
+                            }else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
+                            {
+                                string narrator = reader.GetString(reader.GetOrdinal("narrator"));
+                                TimeSpan duration = reader.GetTimeSpan(reader.GetOrdinal("duration"));
+
+                                // Create a Book object
+                                AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                                products.Add(audioBook);
                             }
-                            //else
-                            //{
-                            //    // Create a Product object
-                            //    Product product = new Product(title, author, description, availability, price, genre, quantity);
-                            //    products.Add(product);
-                            //}
+                           
                         }
                     }
                 }

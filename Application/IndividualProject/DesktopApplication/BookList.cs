@@ -19,6 +19,7 @@ namespace DesktopApplication
     {
         ProductManager productManager = new ProductManager(new ProductDBManager());
         BookManager bookManager = new BookManager(new BookDBManager());
+        AudioBookManager audioBookManager = new AudioBookManager(new AudioBookDBManager());
         public BookList()
         {
             InitializeComponent();
@@ -43,10 +44,10 @@ namespace DesktopApplication
             if (productTable.Columns[e.ColumnIndex].Name == "Info" && e.RowIndex >= 0)
             {
                 // Get the game information from the clicked row
-                int productId =int.Parse( productTable.Rows[e.RowIndex].Cells[0].Value.ToString());
+                int productId = Convert.ToInt32(productTable.Rows[e.RowIndex].Cells[0].Value);
 
                 // Find the corresponding game object
-                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product => product.GetId() == productId);
+                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product =>product.GetId() == productId);
 
                 if (selectedProduct != null)
                 {
@@ -54,14 +55,15 @@ namespace DesktopApplication
                     if (selectedProduct is Book)
                     {
                         Book book = (Book)selectedProduct;
-                        new EditBook(book,bookManager).ShowDialog();
-                        BookList_Load(sender,e);
+                        new EditBook(book, bookManager).ShowDialog();
+                        BookList_Load(sender, e);
                     }
-                    //else if (selectedGame is BoardGame)
-                    //{
-                    //    BoardGame boardGame = (BoardGame)selectedGame;
-                    //    new BoardGameInfo(boardGameManager, boardGame).ShowDialog();
-                    //}
+                    else if (selectedProduct is AudioBook)
+                    {
+                        AudioBook audioBook = (AudioBook)selectedProduct;
+                        new EditAudioBook(audioBook,audioBookManager).ShowDialog();
+                        BookList_Load(sender, e);
+                    }
                 }
             }
         }

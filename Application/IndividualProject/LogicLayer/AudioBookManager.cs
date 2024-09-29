@@ -1,0 +1,30 @@
+﻿using DataAccessLayer;
+using EntityClassesLayer;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LogicLayer
+{
+    public class AudioBookManager
+    {
+        IAudioBookDBManager _dbManager;
+
+        public AudioBookManager(IAudioBookDBManager dbManager)
+        {
+            _dbManager = dbManager;
+        }
+
+        public void InsertAudioBook(int audioBookID, AudioBook audioBook)
+        {
+            _dbManager.InsertAudioBook(audioBookID, audioBook);
+        }
+        public void EditAudioBook(AudioBook audioBook)
+        {
+            _dbManager.EditAudioBook(audioBook);
+        }
+
+    }
+}

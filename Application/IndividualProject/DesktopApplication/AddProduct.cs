@@ -24,5 +24,10 @@ namespace DesktopApplication
         {
             new AddBook(ProductManager).ShowDialog();
         }
+
+        private void addAudioBookBTN_Click(object sender, EventArgs e)
+        {
+            new AddAudioBook(ProductManager).ShowDialog();
+        }
     }
 }

@@ -35,7 +35,6 @@ namespace DesktopApplication
             string genre = genreCBX.Text;
             string availability = availabilityCBX.Text;
 
-            Product product = new Product(book.GetId(), title, author, description, availability, price, genre, quantity);
             Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity);
 
             bookManager.EditBook(book1);
@@ -52,8 +51,7 @@ namespace DesktopApplication
             pagesNUD.Value=book.GetPages();
             descriptionTXT.Text=book.GetDescription();
             genreCBX.Text=book.GetGenres().ToString();
-            availabilityCBX.Text = book.GetAvailability().ToString();
-
+            availabilityCBX.Text = book.GetAvailiabilityAsString();
         }
     }
 }

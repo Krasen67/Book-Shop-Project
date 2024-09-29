@@ -26,20 +26,26 @@ namespace EntityClassesLayer
         }
         private Availability DetermineAvailability(string availabilityString)
         {
-            switch (availabilityString)  // Use the input string for the switch statement
+            string normalizedAvailability = availabilityString.Trim().Replace("_", " ");
+
+            switch (normalizedAvailability)
             {
                 case "In Stock":
                     return Availability.In_Stock;
 
-                case "Out of Stock":
+                case "Out Of Stock":
                     return Availability.Out_Of_Stock;
+                //case "In_Stock":
+                //    return Availability.In_Stock;
+                //case "Out_Of_Stock":
+                //    return Availability.Out_Of_Stock;
             }
             return default;
         }
 
         private Genres DetermineGenre(string genreString)
         {
-            switch (genreString) 
+            switch (genreString.Trim()) 
             {
                 case "Fiction":
                     return Genres.Fiction;
@@ -93,6 +99,12 @@ namespace EntityClassesLayer
         public Availability GetAvailability()
         {
             return availability;
+        }
+        public string GetAvailiabilityAsString()
+        {
+            string normalizedAvailability = availability.ToString().Trim().Replace("_", " ");
+
+            return normalizedAvailability;
         }
         public decimal GetPrice()
         {

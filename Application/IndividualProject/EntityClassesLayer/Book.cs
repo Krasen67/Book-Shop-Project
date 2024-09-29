@@ -21,7 +21,7 @@ namespace EntityClassesLayer
         }
         private CoverType DetermineCover(string cover)
         {
-            switch (cover)
+            switch (cover.Trim())
             {
                 case "Hardcover":
                     return CoverType.Hardcover;

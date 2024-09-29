@@ -58,7 +58,7 @@ namespace DataAccessLayer
                     command.Parameters.AddWithValue("@title", book.GetTitle());
                     command.Parameters.AddWithValue("@author", book.GetAuthor());
                     command.Parameters.AddWithValue("@description", book.GetDescription());
-                    command.Parameters.AddWithValue("@availability", book.GetAvailability().ToString());
+                    command.Parameters.AddWithValue("@availability", book.GetAvailability().ToString().Trim());
                     command.Parameters.AddWithValue("@price", book.GetPrice());
                     command.Parameters.AddWithValue("@genre", book.GetGenres().ToString());
                     command.Parameters.AddWithValue("@quantity", book.GetQuantity());
