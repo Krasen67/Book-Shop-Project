@@ -1,4 +1,5 @@
-﻿using EntityClassesLayer;
+﻿using DataAccessLayer.Interfaces;
+using EntityClassesLayer;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -71,6 +72,28 @@ namespace DataAccessLayer
                     int rowsAffected = command.ExecuteNonQuery();
 
 
+                }
+            }
+        }
+        public void DeleteBook(int bookID)
+        {
+            using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                connection.Open();
+
+                string query = @"
+                    DELETE FROM book 
+                    WHERE book_id = @bookID;
+
+                    DELETE FROM product 
+                    WHERE id = @bookID;";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@bookID", bookID);
+
+                    // Execute the delete command
+                    int rowsAffected = command.ExecuteNonQuery();
                 }
             }
         }

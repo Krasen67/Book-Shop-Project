@@ -1,4 +1,4 @@
-﻿using DataAccessLayer;
+﻿using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
 using System;
 using System.Collections.Generic;
@@ -22,6 +22,10 @@ namespace LogicLayer
         public void EditBook(Book book)
         {
             _dbManager.EditBook(book);
+        }
+        public void DeleteBook(int bookID)
+        {
+            _dbManager.DeleteBook(bookID);
         }
     }
 }

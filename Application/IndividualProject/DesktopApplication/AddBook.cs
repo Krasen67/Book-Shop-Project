@@ -17,12 +17,13 @@ namespace DesktopApplication
     public partial class AddBook : Form
     {
         ProductManager ProductManager;
-        BookManager BookManager=new BookManager(new BookDBManager());
+        BookManager bookManager;
 
-        public AddBook(ProductManager productManager)
+        public AddBook(ProductManager productManager,BookManager bookManager)
         {
             InitializeComponent();
             this.ProductManager = productManager;
+            this.bookManager = bookManager;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)
@@ -46,7 +47,7 @@ namespace DesktopApplication
             Book book = new Book(pages, cover,0, title, author, description, availability, price, genre, quantity);
 
             int bookID= ProductManager.InsertProduct(product);
-            BookManager.InsertBook(bookID,book);
+            bookManager.InsertBook(bookID,book);
 
 
 

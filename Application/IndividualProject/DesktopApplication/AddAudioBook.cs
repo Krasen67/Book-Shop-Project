@@ -15,13 +15,14 @@ namespace DesktopApplication
 {
     public partial class AddAudioBook : Form
     {
-        ProductManager productManager;
-        AudioBookManager audioBookManager=new AudioBookManager(new AudioBookDBManager());
+        private ProductManager productManager;
+        private AudioBookManager audioBookManager;
         
-        public AddAudioBook(ProductManager productManager)
+        public AddAudioBook(ProductManager productManager,AudioBookManager audioBookManager)
         {
             InitializeComponent();
             this.productManager = productManager;
+            this.audioBookManager = audioBookManager;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)

@@ -27,7 +27,7 @@ namespace DesktopApplication
 
         private void addProductBTN_Click(object sender, EventArgs e)
         {
-            new AddProduct(productManager).ShowDialog();
+            new AddProduct(productManager,bookManager,audioBookManager).ShowDialog();
         }
 
         private void BookList_Load(object sender, EventArgs e)
@@ -64,6 +64,20 @@ namespace DesktopApplication
                         new EditAudioBook(audioBook,audioBookManager).ShowDialog();
                         BookList_Load(sender, e);
                     }
+                }
+            }
+            if (productTable.Columns[e.ColumnIndex].Name == "Delete" && e.RowIndex >= 0)
+            {
+                // Get the game information from the clicked row
+                int productId = Convert.ToInt32(productTable.Rows[e.RowIndex].Cells[0].Value);
+
+                // Find the corresponding game object
+                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product => product.GetId() == productId);
+
+                if (selectedProduct != null)
+                {
+                    new DeleteProduct(selectedProduct, audioBookManager, bookManager).ShowDialog();
+                    BookList_Load(sender, e);
                 }
             }
         }
