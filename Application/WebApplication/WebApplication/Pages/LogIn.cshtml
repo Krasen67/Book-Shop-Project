@@ -2,19 +2,42 @@
 @model WebApplication.Pages.LogInModel
 @{
 }
-<form method="post">
-    <div class="mb-3">
-        <label asp-for="User.username" for="exampleInputEmail1" class="form-label">Username:</label>
-        <input asp-for="User.username" type="text" class="form-control" id="exampleInputUsername" aria-describedby="usernameHelp">
-        <div id="usernameHelp" class="form-text">We'll never share your username with anyone else.</div>
+<head>
+    <link rel="stylesheet" href="~/css/logIn.css">
+</head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Card</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <h2>Login</h2>
+            <form action="/login" method="post">
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+                    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                </div>
+                <button type="submit">Login</button>
+                <div class="footer-text">
+                </div>
+            </form>
+        </div>
     </div>
-    <div class="mb-3">
-        <label asp-for="User.password" for="exampleInputPassword1" class="form-label">Password</label>
-        <input asp-for="User.password" type="password" class="form-control" id="exampleInputPassword1">
-    </div>
-    <div class="mb-3 form-check">
-        <input type="checkbox" class="form-check-input" id="exampleCheck1">
-        <label class="form-check-label" for="exampleCheck1">Check me out</label>
-    </div>
-    <button type="submit" class="btn btn-primary">Submit</button>
-</form>
+</body>
+</html>
+
+
+
