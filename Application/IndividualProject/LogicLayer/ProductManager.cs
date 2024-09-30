@@ -24,6 +24,12 @@ namespace LogicLayer
         {
             return _dbManager.GetAllProducts();
         }
+        public List<Product> GetProductsByName(string title)
+        {
+            string title1 = title.ToLower();
+
+            return _dbManager.GetProductsByName(title1);
+        }
 
     }
 }

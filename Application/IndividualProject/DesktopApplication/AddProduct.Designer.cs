@@ -31,47 +31,85 @@
             label1 = new Label();
             addBookBTN = new Button();
             addAudioBookBTN = new Button();
+            panel1 = new Panel();
+            label11 = new Label();
+            panel1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(212, 101);
+            label1.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label1.ForeColor = Color.FromArgb(61, 36, 108);
+            label1.Location = new Point(87, 127);
             label1.Name = "label1";
-            label1.Size = new Size(296, 20);
+            label1.Size = new Size(581, 38);
             label1.TabIndex = 0;
             label1.Text = "Do you want to add a book or audio book?";
             // 
             // addBookBTN
             // 
-            addBookBTN.Location = new Point(145, 216);
+            addBookBTN.BackColor = Color.FromArgb(92, 75, 153);
+            addBookBTN.FlatStyle = FlatStyle.Flat;
+            addBookBTN.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            addBookBTN.ForeColor = SystemColors.ButtonFace;
+            addBookBTN.Location = new Point(147, 269);
             addBookBTN.Name = "addBookBTN";
-            addBookBTN.Size = new Size(94, 29);
+            addBookBTN.Size = new Size(133, 46);
             addBookBTN.TabIndex = 1;
             addBookBTN.Text = "Add book";
-            addBookBTN.UseVisualStyleBackColor = true;
+            addBookBTN.UseVisualStyleBackColor = false;
             addBookBTN.Click += addBookBTN_Click;
             // 
             // addAudioBookBTN
             // 
-            addAudioBookBTN.Location = new Point(434, 216);
+            addAudioBookBTN.BackColor = Color.FromArgb(92, 75, 153);
+            addAudioBookBTN.FlatStyle = FlatStyle.Flat;
+            addAudioBookBTN.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            addAudioBookBTN.ForeColor = SystemColors.ButtonFace;
+            addAudioBookBTN.Location = new Point(443, 269);
             addAudioBookBTN.Name = "addAudioBookBTN";
-            addAudioBookBTN.Size = new Size(149, 29);
+            addAudioBookBTN.Size = new Size(161, 46);
             addAudioBookBTN.TabIndex = 2;
             addAudioBookBTN.Text = "Add audio book";
-            addAudioBookBTN.UseVisualStyleBackColor = true;
+            addAudioBookBTN.UseVisualStyleBackColor = false;
             addAudioBookBTN.Click += addAudioBookBTN_Click;
+            // 
+            // panel1
+            // 
+            panel1.BackColor = Color.FromArgb(92, 75, 153);
+            panel1.Controls.Add(label11);
+            panel1.Dock = DockStyle.Top;
+            panel1.Location = new Point(0, 0);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(732, 101);
+            panel1.TabIndex = 48;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 16.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label11.ForeColor = Color.White;
+            label11.Location = new Point(276, 25);
+            label11.Name = "label11";
+            label11.Size = new Size(182, 38);
+            label11.TabIndex = 0;
+            label11.Text = "Add product";
             // 
             // AddProduct
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(255, 219, 195);
             ClientSize = new Size(732, 393);
+            Controls.Add(panel1);
             Controls.Add(addAudioBookBTN);
             Controls.Add(addBookBTN);
             Controls.Add(label1);
             Name = "AddProduct";
             Text = "AddProduct";
+            panel1.ResumeLayout(false);
+            panel1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -81,5 +119,7 @@
         private Label label1;
         private Button addBookBTN;
         private Button addAudioBookBTN;
+        private Panel panel1;
+        private Label label11;
     }
 }

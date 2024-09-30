@@ -17,8 +17,8 @@ namespace DesktopApplication
     {
         private ProductManager productManager;
         private AudioBookManager audioBookManager;
-        
-        public AddAudioBook(ProductManager productManager,AudioBookManager audioBookManager)
+
+        public AddAudioBook(ProductManager productManager, AudioBookManager audioBookManager)
         {
             InitializeComponent();
             this.productManager = productManager;
@@ -34,8 +34,8 @@ namespace DesktopApplication
             string description = descriptionTXT.Text;
             string genre = genreCBX.Text;
             string availability = availabilityCBX.Text;
-            string narrator=narratorTXT.Text;
-            TimeSpan duration=new TimeSpan((int)hoursNUD.Value,(int)minutesNUD.Value,0);
+            string narrator = narratorTXT.Text;
+            TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
 
             Product product = new Product(0, title, author, description, availability, price, genre, quantity);
             AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity);
@@ -43,7 +43,7 @@ namespace DesktopApplication
             int audioBookID = productManager.InsertProduct(product);
             audioBookManager.InsertAudioBook(audioBookID, audioBook);
             this.Close();
-            
+
 
         }
     }

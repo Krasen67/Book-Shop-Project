@@ -27,7 +27,7 @@ namespace DesktopApplication
 
         private void addProductBTN_Click(object sender, EventArgs e)
         {
-            new AddProduct(productManager,bookManager,audioBookManager).ShowDialog();
+            new AddProduct(productManager, bookManager, audioBookManager).ShowDialog();
         }
 
         private void BookList_Load(object sender, EventArgs e)
@@ -47,7 +47,7 @@ namespace DesktopApplication
                 int productId = Convert.ToInt32(productTable.Rows[e.RowIndex].Cells[0].Value);
 
                 // Find the corresponding game object
-                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product =>product.GetId() == productId);
+                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product => product.GetId() == productId);
 
                 if (selectedProduct != null)
                 {
@@ -61,7 +61,7 @@ namespace DesktopApplication
                     else if (selectedProduct is AudioBook)
                     {
                         AudioBook audioBook = (AudioBook)selectedProduct;
-                        new EditAudioBook(audioBook,audioBookManager).ShowDialog();
+                        new EditAudioBook(audioBook, audioBookManager).ShowDialog();
                         BookList_Load(sender, e);
                     }
                 }
@@ -80,6 +80,22 @@ namespace DesktopApplication
                     BookList_Load(sender, e);
                 }
             }
+        }
+
+        private void searchBTN_Click(object sender, EventArgs e)
+        {
+            productTable.Rows.Clear();
+
+            string title=searchTXT.Text;
+
+            List<Product> searchedProducts=productManager.GetProductsByName(title);
+ 
+            foreach (Product product in searchedProducts)
+            {
+                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+            }
+
+            searchTXT.Clear();
         }
     }
 }

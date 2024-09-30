@@ -17,14 +17,14 @@ namespace DesktopApplication
         private BookManager bookManager;
         private AudioBookManager audioBookManager;
         private Product product;
-        public DeleteProduct(Product product, AudioBookManager audioBookManager,BookManager bookManager)
+        public DeleteProduct(Product product, AudioBookManager audioBookManager, BookManager bookManager)
         {
             InitializeComponent();
             this.audioBookManager = audioBookManager;
             this.bookManager = bookManager;
-            this.product=product;
+            this.product = product;
         }
-      
+
 
         private void cancelBTN_Click(object sender, EventArgs e)
         {
@@ -44,8 +44,13 @@ namespace DesktopApplication
                 AudioBook audioBook = (AudioBook)product;
                 audioBookManager.DeleteAudioBook((int)audioBook.GetId());
                 this.Close();
-                
+
             }
+        }
+
+        private void DeleteProduct_Load(object sender, EventArgs e)
+        {
+            label2.Text=product.GetTitle();
         }
     }
 }
