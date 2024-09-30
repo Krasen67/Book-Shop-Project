@@ -5,39 +5,33 @@
 <head>
     <link rel="stylesheet" href="~/css/logIn.css">
 </head>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Card</title>
-    <link rel="stylesheet" href="styles.css">
-</head>
 <body>
     <div class="login-container">
         <div class="login-card">
             <h2>Login</h2>
-            <form action="/login" method="post">
+            <form method="post">
                 <div class="input-group">
-                    <label for="username">Username</label>
-                    <input type="text" id="username" name="username" required>
+                    <label asp-for="User.username" for="username">Username:</label>
+                    <span asp-validation-for="User.username"></span>
+                    <input asp-for="User.username" type="text" id="username" name="username" required>
                 </div>
                 <div class="input-group">
-                    <label for="password">Password</label>
-                    <input type="password" id="password" name="password" required>
+                    <label asp-for="User.password" for="password">Password:</label>
+                    <span asp-validation-for="User.password"></span>
+                    <input asp-for="User.password" type="password" id="password" name="password" required>
                 </div>
                 <div class="mb-3 form-check">
                     <input type="checkbox" class="form-check-input" id="exampleCheck1">
-                    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+                    <label class="form-check-label" for="exampleCheck1">Remember me</label>
                 </div>
-                <button type="submit">Login</button>
+                <button asp-page-handler="Login" type="submit">Login</button>
                 <div class="footer-text">
                 </div>
             </form>
+            @section Scripts {
+                <partial name="_ValidationScriptsPartial" />
+            }
         </div>
     </div>
 </body>
-</html>
-
-
 
