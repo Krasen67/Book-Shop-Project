@@ -12,5 +12,6 @@ namespace DataAccessLayer.Interfaces
         public void InsertBook(int bookID, Book book);
         public void EditBook(Book book);
         public void DeleteBook(int bookID);
+        public List<Book> GetAllBooks();
     }
 }

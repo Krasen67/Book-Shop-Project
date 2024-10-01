@@ -12,6 +12,7 @@ namespace DataAccessLayer.Interfaces
         public void InsertAudioBook(int audioBookID, AudioBook audioBook);
         public void EditAudioBook(AudioBook audioBook);
         public void DeleteAudioBook(int audioBookID);
+        public List<AudioBook> GetAllAudioBooks();
 
     }
 }

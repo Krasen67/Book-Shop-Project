@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -97,6 +98,52 @@ namespace DataAccessLayer
                 }
             }
         }
+        public List<Book> GetAllBooks()
+        {
+            List<Book> books = new List<Book>();
+
+            using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                connection.Open();
+
+                string query = @"
+            SELECT p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,
+                   b.pages, b.cover
+            FROM product p
+            INNER JOIN book b ON p.id = b.book_id;";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            // Reading data from the SQL query
+                            int id = reader.GetInt32(0);
+                            string title = reader.GetString(1);
+                            string author = reader.GetString(2);
+                            string description = reader.GetString(3);
+                            string availability = reader.GetString(4);
+                            decimal price = reader.GetDecimal(5);
+                            string genre = reader.GetString(6);
+                            int quantity = reader.GetInt32(7);
+                            int pages = reader.GetInt32(8);
+                            string cover = reader.GetString(9);
+
+                            // Creating a new Book object using the constructor
+                            Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+
+                            // Adding the book to the list
+                            books.Add(book);
+                        }
+                    }
+                }
+            }
+
+            return books;
+        }
+
+
     }
 }
 

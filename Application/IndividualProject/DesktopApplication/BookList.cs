@@ -86,16 +86,40 @@ namespace DesktopApplication
         {
             productTable.Rows.Clear();
 
-            string title=searchTXT.Text;
+            string title = searchTXT.Text;
 
-            List<Product> searchedProducts=productManager.GetProductsByName(title);
- 
+            List<Product> searchedProducts = productManager.GetProductsByName(title);
+
             foreach (Product product in searchedProducts)
             {
                 productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
             }
 
             searchTXT.Clear();
+        }
+
+        private void filterBTN_Click(object sender, EventArgs e)
+        {
+            productTable.Rows.Clear();
+            string filter = filterCBX.Text;
+           if(filter == "Book")
+            {
+                foreach (Product product in bookManager.GetAllBooks(filter))
+                {
+                    productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+                }
+            }else if(filter =="Audio book")
+            {
+                foreach (Product product in audioBookManager.GetAllAudioBooksFilter(filter))
+                {
+                    productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+                }
+            }
+                
+
+            
+            
+            
         }
     }
 }

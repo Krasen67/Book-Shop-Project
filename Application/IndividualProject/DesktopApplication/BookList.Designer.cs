@@ -28,8 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panel1 = new Panel();
             productTable = new DataGridView();
             Username = new DataGridViewTextBoxColumn();
@@ -39,7 +39,7 @@
             Delete = new DataGridViewButtonColumn();
             searchTXT = new TextBox();
             searchBTN = new Button();
-            comboBox1 = new ComboBox();
+            filterCBX = new ComboBox();
             label1 = new Label();
             addProductBTN = new Button();
             filterBTN = new Button();
@@ -63,24 +63,24 @@
             productTable.AllowUserToResizeRows = false;
             productTable.BackgroundColor = Color.White;
             productTable.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.FromArgb(92, 75, 153);
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            dataGridViewCellStyle3.ForeColor = Color.White;
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(92, 75, 153);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(92, 75, 153);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            productTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(92, 75, 153);
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 10.2F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            dataGridViewCellStyle1.ForeColor = Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = Color.FromArgb(92, 75, 153);
+            dataGridViewCellStyle1.SelectionForeColor = Color.FromArgb(92, 75, 153);
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            productTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             productTable.ColumnHeadersHeight = 35;
             productTable.Columns.AddRange(new DataGridViewColumn[] { Username, FirstName, LastName, Info, Delete });
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = SystemColors.Window;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.False;
-            productTable.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = SystemColors.Window;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            productTable.DefaultCellStyle = dataGridViewCellStyle2;
             productTable.Dock = DockStyle.Fill;
             productTable.EnableHeadersVisualStyles = false;
             productTable.GridColor = SystemColors.Window;
@@ -168,13 +168,14 @@
             searchBTN.UseVisualStyleBackColor = false;
             searchBTN.Click += searchBTN_Click;
             // 
-            // comboBox1
+            // filterCBX
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(1455, 134);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(125, 28);
-            comboBox1.TabIndex = 3;
+            filterCBX.FormattingEnabled = true;
+            filterCBX.Items.AddRange(new object[] { "Book", "Audio book" });
+            filterCBX.Location = new Point(1455, 134);
+            filterCBX.Name = "filterCBX";
+            filterCBX.Size = new Size(125, 28);
+            filterCBX.TabIndex = 3;
             // 
             // label1
             // 
@@ -213,6 +214,7 @@
             filterBTN.TabIndex = 8;
             filterBTN.Text = "Filter";
             filterBTN.UseVisualStyleBackColor = false;
+            filterBTN.Click += filterBTN_Click;
             // 
             // BookList
             // 
@@ -223,7 +225,7 @@
             Controls.Add(filterBTN);
             Controls.Add(addProductBTN);
             Controls.Add(label1);
-            Controls.Add(comboBox1);
+            Controls.Add(filterCBX);
             Controls.Add(searchBTN);
             Controls.Add(searchTXT);
             Controls.Add(panel1);
@@ -242,7 +244,7 @@
         private DataGridView productTable;
         private TextBox searchTXT;
         private Button searchBTN;
-        private ComboBox comboBox1;
+        private ComboBox filterCBX;
         private Label label1;
         private Button addProductBTN;
         private DataGridViewTextBoxColumn Username;

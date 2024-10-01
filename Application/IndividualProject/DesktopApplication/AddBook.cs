@@ -49,7 +49,7 @@ namespace DesktopApplication
             int bookID= ProductManager.InsertProduct(product);
             bookManager.InsertBook(bookID,book);
 
-
+            this.Close();
 
         }
 

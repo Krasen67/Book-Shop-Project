@@ -116,7 +116,7 @@
             // availabilityCBX
             // 
             availabilityCBX.FormattingEnabled = true;
-            availabilityCBX.Items.AddRange(new object[] { "In Stock", "Out of Stock" });
+            availabilityCBX.Items.AddRange(new object[] { "In stock", "Out of stock" });
             availabilityCBX.Location = new Point(138, 211);
             availabilityCBX.Name = "availabilityCBX";
             availabilityCBX.Size = new Size(125, 28);

@@ -29,6 +29,14 @@ namespace LogicLayer
         {
             _dbManager.DeleteAudioBook(audioBookID);
         }
+        public List<AudioBook> GetAllAudioBooksFilter(string type)
+        {
+            if (type == "Audio book")
+            {
+                return _dbManager.GetAllAudioBooks();
+            }
+            return null;
+        }
 
     }
 }

@@ -59,7 +59,7 @@ namespace DataAccessLayer
                     command.Parameters.AddWithValue("@title", audioBook.GetTitle());
                     command.Parameters.AddWithValue("@author", audioBook.GetAuthor());
                     command.Parameters.AddWithValue("@description", audioBook.GetDescription());
-                    command.Parameters.AddWithValue("@availability", audioBook.GetAvailability().ToString());
+                    command.Parameters.AddWithValue("@availability", audioBook.GetAvailiabilityAsString());
                     command.Parameters.AddWithValue("@price", audioBook.GetPrice());
                     command.Parameters.AddWithValue("@genre", audioBook.GetGenres().ToString());
                     command.Parameters.AddWithValue("@quantity", audioBook.GetQuantity());
@@ -100,5 +100,50 @@ namespace DataAccessLayer
             }
 
         }
+        public List<AudioBook> GetAllAudioBooks()
+        {
+            List<AudioBook> audioBooks = new List<AudioBook>();
+
+            using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                connection.Open();
+
+                string query = @"
+            SELECT p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,
+                   a.narrator, a.duration
+            FROM product p
+            INNER JOIN audioBook a ON p.id = a.audioBook_id;";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            // Reading data from the SQL query
+                            int id = reader.GetInt32(0);
+                            string title = reader.GetString(1);
+                            string author = reader.GetString(2);
+                            string description = reader.GetString(3);
+                            string availability = reader.GetString(4);
+                            decimal price = reader.GetDecimal(5);
+                            string genre = reader.GetString(6);
+                            int quantity = reader.GetInt32(7);
+                            string narrator = reader.GetString(8);
+                            TimeSpan duration = reader.GetTimeSpan(9);
+
+                            // Creating a new AudioBook object using the constructor
+                            AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+
+                            // Adding the audiobook to the list
+                            audioBooks.Add(audioBook);
+                        }
+                    }
+                }
+            }
+
+            return audioBooks;
+        }
+
     }
 }

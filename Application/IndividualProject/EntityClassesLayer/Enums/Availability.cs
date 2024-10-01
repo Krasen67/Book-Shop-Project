@@ -8,7 +8,7 @@ namespace EntityClassesLayer.Enums
 {
     public enum Availability
     {
-        In_Stock,
-        Out_Of_Stock
+        In_stock,
+        Out_of_stock
     }
 }

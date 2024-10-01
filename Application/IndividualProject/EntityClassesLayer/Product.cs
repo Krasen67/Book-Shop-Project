@@ -30,11 +30,11 @@ namespace EntityClassesLayer
 
             switch (normalizedAvailability)
             {
-                case "In Stock":
-                    return Availability.In_Stock;
+                case "In stock":
+                    return Availability.Out_of_stock;
 
-                case "Out Of Stock":
-                    return Availability.Out_Of_Stock;
+                case "Out of stock":
+                    return Availability.Out_of_stock;
                 //case "In_Stock":
                 //    return Availability.In_Stock;
                 //case "Out_Of_Stock":
@@ -45,7 +45,9 @@ namespace EntityClassesLayer
 
         private Genres DetermineGenre(string genreString)
         {
-            switch (genreString.Trim()) 
+            string normalizedGenre = genreString.Trim().Replace("_", " ");
+
+            switch (normalizedGenre.Trim()) 
             {
                 case "Fiction":
                     return Genres.Fiction;
@@ -59,13 +61,13 @@ namespace EntityClassesLayer
                 case "Fantasy":
                     return Genres.Fantasy;
 
-                case "Science-Fiction":
+                case "Science Fiction":
                     return Genres.Science_Fiction;
 
-                case "Historical-Fiction":
+                case "Historical Fiction":
                     return Genres.Historical_Fiction;
 
-                case "Non-Fiction":
+                case "Non Fiction":
                     return Genres.Non_Fiction;
 
                 case "Horror":
@@ -74,7 +76,7 @@ namespace EntityClassesLayer
                 case "Biography":
                     return Genres.Biography;
 
-                case "Self-Help":
+                case "Self Help":
                     return Genres.Self_Help;
             }
             return default;
