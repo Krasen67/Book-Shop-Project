@@ -31,7 +31,7 @@ namespace EntityClassesLayer
             switch (normalizedAvailability)
             {
                 case "In stock":
-                    return Availability.Out_of_stock;
+                    return Availability.In_stock;
 
                 case "Out of stock":
                     return Availability.Out_of_stock;
@@ -45,7 +45,7 @@ namespace EntityClassesLayer
 
         private Genres DetermineGenre(string genreString)
         {
-            string normalizedGenre = genreString.Trim().Replace("_", " ");
+            string normalizedGenre = genreString.Trim().Replace("_", " ").Replace("-", " "); ;
 
             switch (normalizedGenre.Trim()) 
             {
