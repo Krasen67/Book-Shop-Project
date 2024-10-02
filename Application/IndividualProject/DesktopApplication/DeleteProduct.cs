@@ -14,15 +14,13 @@ namespace DesktopApplication
 {
     public partial class DeleteProduct : Form
     {
-        private BookManager bookManager;
-        private AudioBookManager audioBookManager;
+        private ProductManager productManager;
         private Product product;
-        public DeleteProduct(Product product, AudioBookManager audioBookManager, BookManager bookManager)
+        public DeleteProduct(Product product,ProductManager productManager)
         {
             InitializeComponent();
-            this.audioBookManager = audioBookManager;
-            this.bookManager = bookManager;
             this.product = product;
+            this.productManager = productManager;
         }
 
 
@@ -36,13 +34,13 @@ namespace DesktopApplication
             if (product is Book)
             {
                 Book book = (Book)product;
-                bookManager.DeleteBook((int)book.GetId());
+                productManager.DeleteBook((int)book.GetId());
                 this.Close();
             }
             else if (product is AudioBook)
             {
                 AudioBook audioBook = (AudioBook)product;
-                audioBookManager.DeleteAudioBook((int)audioBook.GetId());
+                productManager.DeleteAudioBook((int)audioBook.GetId());
                 this.Close();
 
             }

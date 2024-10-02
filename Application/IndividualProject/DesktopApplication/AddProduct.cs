@@ -14,24 +14,21 @@ namespace DesktopApplication
     public partial class AddProduct : Form
     {
         private ProductManager ProductManager;
-        private BookManager BookManager;
-        private AudioBookManager AudioBookManager;
-        public AddProduct(ProductManager productManager,BookManager bookManager,AudioBookManager audioBookManager)
+
+        public AddProduct(ProductManager productManager)
         {
             InitializeComponent();
             this.ProductManager = productManager;
-            this.BookManager = bookManager;
-            this.AudioBookManager = audioBookManager;
         }
 
         private void addBookBTN_Click(object sender, EventArgs e)
         {
-            new AddBook(ProductManager,BookManager).ShowDialog();
+            new AddBook(ProductManager).ShowDialog();
         }
 
         private void addAudioBookBTN_Click(object sender, EventArgs e)
         {
-            new AddAudioBook(ProductManager,AudioBookManager).ShowDialog();
+            new AddAudioBook(ProductManager).ShowDialog();
         }
     }
 }

@@ -15,12 +15,12 @@ namespace DesktopApplication
     public partial class EditBook : Form
     {
         private Book book;
-        private BookManager bookManager;
-        public EditBook(Book book, BookManager bookManager)
+        private ProductManager productManager;
+        public EditBook(Book book, ProductManager productManager)
         {
             InitializeComponent();
             this.book = book;
-            this.bookManager = bookManager;
+            this.productManager = productManager;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)
@@ -37,7 +37,7 @@ namespace DesktopApplication
 
             Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity);
 
-            bookManager.EditBook(book1);
+            productManager.EditBook(book1);
             this.Close();
         }
 

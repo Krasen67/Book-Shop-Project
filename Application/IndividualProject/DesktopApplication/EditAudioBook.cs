@@ -15,12 +15,12 @@ namespace DesktopApplication
     public partial class EditAudioBook : Form
     {
         private AudioBook audioBook;
-        private AudioBookManager audioBookManager;
-        public EditAudioBook(AudioBook audioBook, AudioBookManager audioBookManager)
+        private ProductManager productManager;
+        public EditAudioBook(AudioBook audioBook,ProductManager productManager)
         {
             InitializeComponent();
             this.audioBook = audioBook;
-            this.audioBookManager = audioBookManager;
+            this.productManager = productManager;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)
@@ -37,7 +37,7 @@ namespace DesktopApplication
 
             AudioBook audioBook1=new AudioBook(narrator,duration,audioBook.GetId(),title, author,description,availability,price,genre,quantity);
 
-            audioBookManager.EditAudioBook(audioBook1);
+            productManager.EditAudioBook(audioBook1);
             this.Close();
         }
 

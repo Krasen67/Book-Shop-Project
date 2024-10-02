@@ -17,9 +17,8 @@ namespace DesktopApplication
 {
     public partial class BookList : Form
     {
-        ProductManager productManager = new ProductManager(new ProductDBManager());
-        BookManager bookManager = new BookManager(new BookDBManager());
-        AudioBookManager audioBookManager = new AudioBookManager(new AudioBookDBManager());
+        ProductManager productManager = new ProductManager(new ProductDBManager(),new BookDBManager(),new AudioBookDBManager());
+  
         public BookList()
         {
             InitializeComponent();
@@ -27,7 +26,7 @@ namespace DesktopApplication
 
         private void addProductBTN_Click(object sender, EventArgs e)
         {
-            new AddProduct(productManager, bookManager, audioBookManager).ShowDialog();
+            new AddProduct(productManager).ShowDialog();
         }
 
         private void BookList_Load(object sender, EventArgs e)
@@ -55,13 +54,13 @@ namespace DesktopApplication
                     if (selectedProduct is Book)
                     {
                         Book book = (Book)selectedProduct;
-                        new EditBook(book, bookManager).ShowDialog();
+                        new EditBook(book, productManager).ShowDialog();
                         BookList_Load(sender, e);
                     }
                     else if (selectedProduct is AudioBook)
                     {
                         AudioBook audioBook = (AudioBook)selectedProduct;
-                        new EditAudioBook(audioBook, audioBookManager).ShowDialog();
+                        new EditAudioBook(audioBook, productManager).ShowDialog();
                         BookList_Load(sender, e);
                     }
                 }
@@ -76,7 +75,7 @@ namespace DesktopApplication
 
                 if (selectedProduct != null)
                 {
-                    new DeleteProduct(selectedProduct, audioBookManager, bookManager).ShowDialog();
+                    new DeleteProduct(selectedProduct,productManager).ShowDialog();
                     BookList_Load(sender, e);
                 }
             }
@@ -102,19 +101,25 @@ namespace DesktopApplication
         {
             productTable.Rows.Clear();
             string filter = filterCBX.Text;
-           if(filter == "Book")
+            productManager.GetProductsByFilter(filter);
+
+            foreach(Product product in productManager.GetProductsByFilter(filter))
             {
-                foreach (Product product in bookManager.GetAllBooks(filter))
-                {
-                    productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
-                }
-            }else if(filter =="Audio book")
-            {
-                foreach (Product product in audioBookManager.GetAllAudioBooksFilter(filter))
-                {
-                    productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
-                }
+                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
             }
+           //if(filter == "Book")
+           // {
+           //     foreach (Product product in productManager.GetAllBooks(filter))
+           //     {
+           //         productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+           //     }
+           // }else if(filter =="Audio book")
+           // {
+           //     foreach (Product product in productManager.GetAllAudioBooksFilter(filter))
+           //     {
+           //         productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+           //     }
+           // }
                 
 
             
