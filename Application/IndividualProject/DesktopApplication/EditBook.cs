@@ -37,7 +37,7 @@ namespace DesktopApplication
 
             Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity);
 
-            productManager.EditBook(book1);
+            productManager.EditProduct(book1);
             this.Close();
         }
 

@@ -16,12 +16,12 @@ namespace DesktopApplication
 {
     public partial class AddBook : Form
     {
-        ProductManager ProductManager;
+        ProductManager productManager;
 
         public AddBook(ProductManager productManager)
         {
             InitializeComponent();
-            this.ProductManager = productManager;
+            this.productManager = productManager;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)
@@ -37,23 +37,13 @@ namespace DesktopApplication
             string availability=availabilityCBX.Text;
 
 
-
-
-            
-
-            Product product = new Product(0,title, author, description, availability, price, genre, quantity);
             Book book = new Book(pages, cover,0, title, author, description, availability, price, genre, quantity);
 
-            int bookID= ProductManager.InsertProduct(product);
-            ProductManager.InsertBook(bookID,book);
+            productManager.InsertProduct(book);
+            
 
             this.Close();
 
-        }
-
-        private void AddBook_Load(object sender, EventArgs e)
-        {
-         
         }
     }
 }

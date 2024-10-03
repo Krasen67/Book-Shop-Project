@@ -1,79 +1,52 @@
-﻿using System;
+﻿using DataAccessLayer.Interfaces;
+using EntityClassesLayer;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DataAccessLayer.Interfaces;
-using EntityClassesLayer;
 
 namespace LogicLayer
 {
     public class ProductManager
     {
-        IProductDBManager _dbManager;
-        IBookDBManager _bookDBManager;
-        IAudioBookDBManager _audioBookDBManager;
-        public ProductManager(IProductDBManager productManager,IBookDBManager bookDBManager,IAudioBookDBManager audioBookDBManager) 
-        {
-            _dbManager = productManager;
-            _bookDBManager = bookDBManager;
-            _audioBookDBManager = audioBookDBManager;
-        }
+        private IProductDBManager _dbManager;
 
-        //Product methods
+        public ProductManager(IProductDBManager dbManager)
+        {
+            this._dbManager = dbManager;
+        }
         public int InsertProduct(Product product)
         {
-           return _dbManager.InsertProduct(product);
+            return _dbManager.InsertProduct(product);
         }
         public List<Product> GetAllProducts()
         {
             return _dbManager.GetAllProducts();
         }
-        public List<Product> GetProductsByName(string title)
+        public void EditProduct(Product product)
         {
-            string title1 = title.ToLower();
-
-            return _dbManager.GetProductsByName(title1);
+             _dbManager.EditProduct(product);
         }
-        public List<Product> GetProductsByFilter(string filter)
+        public void DeleteProduct(Product product)
+        {
+            _dbManager.DeleteProduct((int)product.GetId());
+        }
+        public List<Product> GetProductsByName(string searchText)
+        {
+           return _dbManager.GetProductByName(searchText);
+        }
+        public List<Product> GetPRoductsByFilter(string filter)
         {
             if (filter == "Book")
             {
-                return _bookDBManager.GetAllBooks().Cast<Product>().ToList();
-            }
-            else if (filter == "Audio book")
+                return _dbManager.GetAllBooks();
+            }else if (filter == "Audio book")
             {
-                return _audioBookDBManager.GetAllAudioBooks().Cast<Product>().ToList();
+                return _dbManager.GetAllAudioBooks();
             }
             return null;
         }
-        //Book methods
-        public void InsertBook(int bookID, Book book)
-        {
-            _bookDBManager.InsertBook(bookID, book);
-        }
-        public void EditBook(Book book)
-        {
-            _bookDBManager.EditBook(book);
-        }
-        public void DeleteBook(int bookID)
-        {
-            _bookDBManager.DeleteBook(bookID);
-        }
-        //Audio book methods
-        public void InsertAudioBook(int audioBookID, AudioBook audioBook)
-        {
-            _audioBookDBManager.InsertAudioBook(audioBookID, audioBook);
-        }
-        public void EditAudioBook(AudioBook audioBook)
-        {
-            _audioBookDBManager.EditAudioBook(audioBook);
-        }
-        public void DeleteAudioBook(int audioBookID)
-        {
-            _audioBookDBManager.DeleteAudioBook(audioBookID);
-        }
-        
 
 
     }

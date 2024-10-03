@@ -35,11 +35,9 @@ namespace DesktopApplication
             string narrator = narratorTXT.Text;
             TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
 
-            Product product = new Product(0, title, author, description, availability, price, genre, quantity);
             AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity);
 
-            int audioBookID = productManager.InsertProduct(product);
-            productManager.InsertAudioBook(audioBookID, audioBook);
+            productManager.InsertProduct(audioBook);
             this.Close();
 
 

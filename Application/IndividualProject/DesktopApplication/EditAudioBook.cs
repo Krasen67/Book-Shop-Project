@@ -37,7 +37,7 @@ namespace DesktopApplication
 
             AudioBook audioBook1=new AudioBook(narrator,duration,audioBook.GetId(),title, author,description,availability,price,genre,quantity);
 
-            productManager.EditAudioBook(audioBook1);
+            productManager.EditProduct(audioBook1);
             this.Close();
         }
 

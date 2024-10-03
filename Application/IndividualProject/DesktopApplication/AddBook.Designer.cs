@@ -285,7 +285,6 @@
             Controls.Add(titleTXT);
             Name = "AddBook";
             Text = "AddBook";
-            Load += AddBook_Load;
             ((System.ComponentModel.ISupportInitialize)quantityNUD).EndInit();
             ((System.ComponentModel.ISupportInitialize)pagesNUD).EndInit();
             panel1.ResumeLayout(false);

@@ -17,7 +17,8 @@ namespace DesktopApplication
 {
     public partial class BookList : Form
     {
-        ProductManager productManager = new ProductManager(new ProductDBManager(),new BookDBManager(),new AudioBookDBManager());
+        //ProductManager productManager = new ProductManager(new ProductDBManager(),new BookDBManager(),new AudioBookDBManager());
+        ProductManager productManager=new ProductManager(new ProductDBManager());
   
         public BookList()
         {
@@ -27,6 +28,7 @@ namespace DesktopApplication
         private void addProductBTN_Click(object sender, EventArgs e)
         {
             new AddProduct(productManager).ShowDialog();
+            BookList_Load(sender,e);
         }
 
         private void BookList_Load(object sender, EventArgs e)
@@ -101,9 +103,9 @@ namespace DesktopApplication
         {
             productTable.Rows.Clear();
             string filter = filterCBX.Text;
-            productManager.GetProductsByFilter(filter);
+            productManager.GetPRoductsByFilter(filter);
 
-            foreach(Product product in productManager.GetProductsByFilter(filter))
+            foreach(Product product in productManager.GetPRoductsByFilter(filter))
             {
                 productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
             }

@@ -11,6 +11,11 @@ namespace DataAccessLayer.Interfaces
     {
         public int InsertProduct(Product product);
         public List<Product> GetAllProducts();
-        public List<Product> GetProductsByName(string name);
+        public void EditProduct(Product product);
+        public void DeleteProduct(int productId);
+        public List<Product> GetProductByName(string name);
+        public List<Product> GetAllBooks();
+        public List<Product> GetAllAudioBooks();
+
     }
 }

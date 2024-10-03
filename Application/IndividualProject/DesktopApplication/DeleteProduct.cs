@@ -31,19 +31,21 @@ namespace DesktopApplication
 
         private void deleteBTN_Click(object sender, EventArgs e)
         {
-            if (product is Book)
-            {
-                Book book = (Book)product;
-                productManager.DeleteBook((int)book.GetId());
-                this.Close();
-            }
-            else if (product is AudioBook)
-            {
-                AudioBook audioBook = (AudioBook)product;
-                productManager.DeleteAudioBook((int)audioBook.GetId());
-                this.Close();
+            productManager.DeleteProduct(this.product);
+            this.Close();
+            //if (product is Book)
+            //{
+            //    Book book = (Book)product;
+            //    productManager.DeleteBook((int)book.GetId());
+            //    this.Close();
+            //}
+            //else if (product is AudioBook)
+            //{
+            //    AudioBook audioBook = (AudioBook)product;
+            //    productManager.DeleteAudioBook((int)audioBook.GetId());
+            //    this.Close();
 
-            }
+            //}
         }
 
         private void DeleteProduct_Load(object sender, EventArgs e)
