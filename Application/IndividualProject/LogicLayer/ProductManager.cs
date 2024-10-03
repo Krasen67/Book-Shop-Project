@@ -60,14 +60,6 @@ namespace LogicLayer
         {
             _bookDBManager.DeleteBook(bookID);
         }
-        public List<Book> GetAllBooks(string type)
-        {
-            if (type == "Book")
-            {
-                return _bookDBManager.GetAllBooks();
-            }
-            return null;
-        }
         //Audio book methods
         public void InsertAudioBook(int audioBookID, AudioBook audioBook)
         {
@@ -81,14 +73,7 @@ namespace LogicLayer
         {
             _audioBookDBManager.DeleteAudioBook(audioBookID);
         }
-        public List<AudioBook> GetAllFilter(string type)
-        {
-            if (type == "Audio book")
-            {
-                return _audioBookDBManager.GetAllAudioBooks();
-            }
-            return null;
-        }
+        
 
 
     }

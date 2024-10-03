@@ -107,19 +107,7 @@ namespace DesktopApplication
             {
                 productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
             }
-           //if(filter == "Book")
-           // {
-           //     foreach (Product product in productManager.GetAllBooks(filter))
-           //     {
-           //         productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
-           //     }
-           // }else if(filter =="Audio book")
-           // {
-           //     foreach (Product product in productManager.GetAllAudioBooksFilter(filter))
-           //     {
-           //         productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
-           //     }
-           // }
+           
                 
 
             
