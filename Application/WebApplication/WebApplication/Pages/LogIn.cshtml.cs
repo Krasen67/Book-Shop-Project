@@ -10,7 +10,7 @@ namespace WebApplication.Pages
         public void OnGet()
         {
         }
-        public IActionResult OnPostLogin()
+        public IActionResult OnPost()
         {
             if (!ModelState.IsValid)
             {

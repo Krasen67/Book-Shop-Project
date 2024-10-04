@@ -2,6 +2,11 @@
 @model WebApplication.Pages.LoginTestModel
 @{
 }
+<head>
+    <link rel="stylesheet" href="~/css/site.css">
+</head>
+@* <div class="centered-container">
+    <div class="centered-div"> *@
 <form method="post">
     <div class="form-group">
         <label asp-for="User.username" for="exampleInputEmail1">Username:</label>
@@ -17,8 +22,11 @@
         <input type="checkbox" class="form-check-input" id="exampleCheck1">
         <label class="form-check-label" for="exampleCheck1">Check me out</label>
     </div>
-    <button type="submit" class="btn btn-primary">Submit</button>
+    <button @* asp-action="Login" *@ type="submit" class="btn btn-primary">Submit</button>
 </form>
+@*     </div>
+</div>
+ *@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }

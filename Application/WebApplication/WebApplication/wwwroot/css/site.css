@@ -77,3 +77,20 @@ h2{
     height: 400px; /* Set a fixed height for the cards */
     margin-bottom: 20px; /* Space between cards */
 }
+.centered-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+}
+
+.centered-div {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 600px;
+    height:500px;
+}
+   

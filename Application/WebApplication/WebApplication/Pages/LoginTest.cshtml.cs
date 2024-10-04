@@ -10,5 +10,16 @@ namespace WebApplication.Pages
         public void OnGet()
         {
         }
+        public IActionResult OnPostLogin() 
+        {
+            if (!ModelState.IsValid)
+            {
+                return Page();
+            }
+            else
+            {
+                return new RedirectToPageResult("/Index");
+            }
+        }
     }
 }
