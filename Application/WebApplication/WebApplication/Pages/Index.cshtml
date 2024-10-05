@@ -5,7 +5,12 @@
 <head>
     <link rel="stylesheet" href="~/css/site.css">
 </head>
-
+<script>
+    var errorMessage = "@TempData["ErrorMessage"]";
+    if (errorMessage) {
+        alert(errorMessage);
+    }
+</script>
 <div class="jumbotron jumbotron-fluid">
     <div class="container">
         <h1 class="display-4">Welcome to Bookheaven!</h1>
@@ -302,4 +307,20 @@
         </div>
     </div>
 </div>
-
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <text>
+                    Swal.fire({
+                        title: 'Success!',
+                    text: '@TempData["SuccessMessage"]',
+                    icon: 'success',
+                    confirmButtonText: 'OK'
+                                        });
+            </text>
+        }
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}

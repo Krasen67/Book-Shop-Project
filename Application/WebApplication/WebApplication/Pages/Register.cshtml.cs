@@ -14,10 +14,12 @@ namespace WebApplication.Pages
         {
             if (!ModelState.IsValid)
             {
+                TempData["SuccessMessage"] = "Registration failed! Please try again.";
                 return Page();
             }
             else
             {
+                TempData["SuccessMessage"] = "Registration successful! Please log in.";
                 return new RedirectToPageResult("/LogIn");
             }
         }

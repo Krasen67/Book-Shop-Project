@@ -19,7 +19,8 @@ namespace WebApplication.Pages
             }
             else
             {
-                return RedirectToPage("/Index", new { loginSuccess = IsLoginSuccessful });
+                TempData["SuccessMessage"] = "Log in successful!";
+                return RedirectToPage("/Index");
             }
         }
     }
