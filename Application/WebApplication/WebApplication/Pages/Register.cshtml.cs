@@ -3,14 +3,14 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace WebApplication.Pages
 {
-    public class LoginTestModel : PageModel
+    public class RegisterModel : PageModel
     {
         [BindProperty]
-        public Model.User User { get; set; }
+        public Model.RegisterDTO User { get; set; }
         public void OnGet()
         {
         }
-        public IActionResult OnPostLogin() 
+        public IActionResult OnPost()
         {
             if (!ModelState.IsValid)
             {
@@ -18,7 +18,7 @@ namespace WebApplication.Pages
             }
             else
             {
-                return new RedirectToPageResult("/Index");
+                return new RedirectToPageResult("/LogIn");
             }
         }
     }

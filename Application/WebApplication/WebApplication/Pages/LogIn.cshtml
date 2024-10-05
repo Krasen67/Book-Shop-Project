@@ -4,36 +4,25 @@
 }
 <head>
     <link rel="stylesheet" href="~/css/site.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
 <div class="centered-container">
     <div class="centered-div">
-        <h1>Log in</h1>
-        <div class="text-center text-lg-start mt-4 pt-2">
-            <p class="small fw-bold mt-2 pt-1 mb-0">
-                Don't have an account? <a href="#!" class="link-danger">Register</a>
-            </p>
-        </div>
-        <form>
+        <h3>Login</h3>
+        <form method="post">
             <div class="mb-3">
-                <label asp-for="User.username" for="exampleInputEmail1" class="form-label">Email address</label>
+                <label asp-for="User.username" for="exampleInputName" class="form-label">Username:</label>
                 <span asp-validation-for="User.username" class="text-danger"></span>
-                <input asp-for="User.username" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+                <input asp-for="User.username" type="text" class="form-control" id="exampleInputName" aria-describedby="nameHelp">
             </div>
             <div class="mb-3">
-                <label asp-for="User.password" for="exampleInputPassword1" class="form-label">Password</label>
+                <label asp-for="User.password" for="exampleInputPassword1" class="form-label">Password:</label>
                 <span asp-validation-for="User.password" class="text-danger"></span>
                 <input asp-for="User.password" type="password" class="form-control" id="exampleInputPassword1">
             </div>
-            <div class="mb-3 form-check">
-                <input type="checkbox" class="form-check-input" id="exampleCheck1">
-                <label class="form-check-label" for="exampleCheck1">Check me out</label>
-            </div>
             <button type="submit" class="btn btn-primary">Submit</button>
         </form>
+        <p class="account-text">Dont have an account? <a href="/Register" class="link-danger">Register</a></p>
     </div>
 </div>
-
-@section Scripts {
-    <partial name="_ValidationScriptsPartial" />
-}

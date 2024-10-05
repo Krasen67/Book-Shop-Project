@@ -6,7 +6,8 @@ namespace WebApplication.Pages
     public class LogInModel : PageModel
     {
         [BindProperty]
-        public Model.User User { get; set; }
+        public Model.LoginDTO User {get; set;}
+        public bool IsLoginSuccessful { get; set; }
         public void OnGet()
         {
         }
@@ -18,9 +19,8 @@ namespace WebApplication.Pages
             }
             else
             {
-                return new RedirectToPageResult("/Index");
+                return RedirectToPage("/Index", new { loginSuccess = IsLoginSuccessful });
             }
-
         }
     }
 }
