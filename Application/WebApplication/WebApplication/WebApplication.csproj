@@ -6,4 +6,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Content Remove="App.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\IndividualProject\EntityClassesLayer\EntityClassesLayer.csproj" />
+    <ProjectReference Include="..\..\IndividualProject\LogicLayer\LogicLayer.csproj" />
+  </ItemGroup>
+
 </Project>

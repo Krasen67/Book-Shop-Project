@@ -16,6 +16,7 @@ namespace DataAccessLayer.Interfaces
         public List<Product> GetProductByName(string name);
         public List<Product> GetAllBooks();
         public List<Product> GetAllAudioBooks();
+        public Product GetProductById(int productId);
 
     }
 }

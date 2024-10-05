@@ -4,6 +4,24 @@
 }
 <div class="container">
     <div class="row justify-content-center">
+        @foreach (var product in Model.products)
+        {
+            <div class="col-lg-3 col-md-3 col-sm-6 mb-4">
+                <div class="card">
+                    <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.GetTitle()</h5>
+                        <p class="card-text">@product.GetDescription()</p>
+                        <a asp-page="/ProductPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+<div class="container">
+    <div class="row justify-content-center">
         <!-- First Row -->
         <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
             <div class="card">

@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -470,6 +471,132 @@ namespace DataAccessLayer
             }
 
             return audioBooks;
+        }
+        public Product GetProductById(int productId)
+        {
+            using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                connection.Open();
+                SqlTransaction transaction = connection.BeginTransaction();
+
+                try
+                {
+                    Product product = null;
+
+                    // Retrieve product details
+                    string query = @"SELECT id,title, author, description, availability, price, genre, quantity 
+                             FROM product 
+                             WHERE id = @productId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue("@productId", productId);
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                product = new Product
+                                (
+                                    Convert.ToInt32(reader["id"]),
+                                    reader["title"].ToString(),
+                                    reader["author"].ToString(),
+                                    reader["description"].ToString(),
+                                    reader["availability"].ToString(),
+                                    Convert.ToDecimal(reader["price"]),
+                                    reader["genre"].ToString(),
+                                    Convert.ToInt32(reader["quantity"])
+                                );
+                            }
+                        }
+                    }
+
+                    // Retrieve additional details based on product type
+                    if (IsBook(productId, connection, transaction))
+                    {
+                        product = GetBookById(productId, product,connection,transaction);
+                    }
+                    else if (IsAudioBook(productId, connection, transaction))
+                    {
+                        product = GetAudioBookById(productId, product, connection, transaction);
+                    }
+
+                    // Commit the transaction
+                    transaction.Commit();
+                    return product;
+                }
+                catch (Exception ex)
+                {
+                    // Rollback the transaction in case of error
+                    transaction.Rollback();
+                    // Log the exception (consider using a logging framework)
+                    return null; // or throw a custom exception
+                }
+            }
+        }
+        private Product GetBookById(int productId,Product product ,SqlConnection connection, SqlTransaction transaction)
+        {
+            Book book = null;
+
+            string query = @"SELECT cover, pages FROM book WHERE book_id = @productId;";
+            using (SqlCommand command = new SqlCommand(query, connection, transaction))
+            {
+                command.Parameters.AddWithValue("@productId", productId);
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        book = new Book
+                        (
+                            
+                            Convert.ToInt32(reader["pages"]),
+                            reader["cover"].ToString(),
+                            productId,
+                            product.GetTitle(),
+                            product.GetAuthor(),
+                            product.GetDescription(),
+                            product.GetAvailability().ToString(),
+                            product.GetPrice(),
+                            product.GetGenres().ToString(),
+                            product.GetQuantity()
+
+                        );
+                    }
+                }
+            }
+
+            return book; // Return the book object with the additional details
+        }
+
+        private Product GetAudioBookById(int productId,Product product, SqlConnection connection, SqlTransaction transaction)
+        {
+            AudioBook audioBook = null;
+
+            string query = @"SELECT narrator, duration FROM audioBook WHERE audioBook_id = @productId;";
+            using (SqlCommand command = new SqlCommand(query, connection, transaction))
+            {
+                command.Parameters.AddWithValue("@productId", productId);
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        audioBook = new AudioBook
+                        (
+                            reader["narrator"].ToString(),
+                            TimeSpan.Parse(reader["duration"].ToString()), productId,
+                            product.GetTitle(),
+                            product.GetAuthor(),
+                            product.GetDescription(),
+                            product.GetAvailability().ToString(),
+                            product.GetPrice(),
+                            product.GetGenres().ToString(),
+                            product.GetQuantity()
+
+                        );
+                    }
+                }
+            }
+
+            return audioBook; // Return the audioBook object with the additional details
         }
     }
 }

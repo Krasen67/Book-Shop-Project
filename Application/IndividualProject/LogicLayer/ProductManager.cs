@@ -47,6 +47,10 @@ namespace LogicLayer
             }
             return null;
         }
+        public Product GetProductById(int id)
+        {
+            return _dbManager.GetProductById(id);
+        }
 
 
     }
