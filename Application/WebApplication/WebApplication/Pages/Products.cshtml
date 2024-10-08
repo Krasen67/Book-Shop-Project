@@ -1,6 +1,7 @@
 ﻿@page
 @model WebApplication.Pages.ProductsModel
 @{
+    @using EntityClassesLayer
 }
 <div class="container">
     <div class="row justify-content-center">
@@ -12,153 +13,18 @@
                     <div class="card-body">
                         <h5 class="card-title">@product.GetTitle()</h5>
                         <p class="card-text">@product.GetDescription()</p>
-                        <a asp-page="/ProductPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-
+                        <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                       @*  @if (product is Book)
+                        {
+                            <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                        }else if(product is AudioBook)
+                        {
+                            
+                            <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                        } *@
                     </div>
                 </div>
             </div>
         }
-    </div>
-</div>
-<div class="container">
-    <div class="row justify-content-center">
-        <!-- First Row -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card One</h5>
-                    <p class="card-text">Some quick example text for Card One.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Two</h5>
-                    <p class="card-text">Some quick example text for Card Two.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Three</h5>
-                    <p class="card-text">Some quick example text for Card Three.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Four</h5>
-                    <p class="card-text">Some quick example text for Card Four.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="row justify-content-center">
-        <!-- Second Row -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Five</h5>
-                    <p class="card-text">Some quick example text for Card Five.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Six</h5>
-                    <p class="card-text">Some quick example text for Card Six.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Seven</h5>
-                    <p class="card-text">Some quick example text for Card Seven.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Eight</h5>
-                    <p class="card-text">Some quick example text for Card Eight.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="row justify-content-center">
-        <!-- Third Row -->
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Nine</h5>
-                    <p class="card-text">Some quick example text for Card Nine.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Ten</h5>
-                    <p class="card-text">Some quick example text for Card Ten.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Eleven</h5>
-                    <p class="card-text">Some quick example text for Card Eleven.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-            <div class="card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                <div class="card-body">
-                    <h5 class="card-title">Card Twelve</h5>
-                    <p class="card-text">Some quick example text for Card Twelve.</p>
-                    <a href="#" class="btn btn-primary">Go somewhere</a>
-                </div>
-            </div>
-        </div>
     </div>
 </div>

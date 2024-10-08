@@ -110,7 +110,7 @@ namespace EntityClassesLayer
         }
         public decimal GetPrice()
         {
-            return price;
+            return Math.Round(price, 2);
         }
         public Genres GetGenres()
         {

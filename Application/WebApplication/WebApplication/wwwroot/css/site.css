@@ -104,6 +104,44 @@ h3{
     margin-top: 20px;
     margin-bottom: 0px;
 }
+.button-container {
+    display: flex;
+    justify-content: flex-end; /* Align button to the right */
+}
+
+#buyButton {
+    width: 250px; /* Desired width */
+    height:80px;
+    padding: 10px; /* Increase padding */
+    margin-top:150px;
+    margin-left:300px;
+    font-size:30px;
+}
+p {
+    color: #3D246C;
+    font-family: "Verdana, Geneva, Tahoma, sans-serif";
+    font-size:20px;
+
+}
+#availavilityTXT{
+    margin-left:330px;
+}
+#priceTXT {
+    margin-left: 320px;
+    font-size:30px;
+}
+.text-red {
+    color: red; /* Set the text color to red */
+}
+h4 {
+    margin-top:50px;
+    text-align: center;
+    font-size: 50px;
+    font-family: "Verdana, Geneva, Tahoma, sans-serif";
+    color: #3D246C;
+}
+
+
 
 
 
