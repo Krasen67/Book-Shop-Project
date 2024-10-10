@@ -12,16 +12,16 @@
                     <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
                     <div class="card-body">
                         <h5 class="card-title">@product.GetTitle()</h5>
-                        <p class="card-text">@product.GetDescription()</p>
-                        <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                       @*  @if (product is Book)
+                        <p class="card-text">Author: @product.GetAuthor()</p>
+                        <p class="card-text">Price: @product.GetPrice()</p>
+                        @if (product is Book)
                         {
                             <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
                         }else if(product is AudioBook)
                         {
                             
                             <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                        } *@
+                        }
                     </div>
                 </div>
             </div>

@@ -14,7 +14,6 @@ namespace WebApplication.Pages
         {
             if (!ModelState.IsValid)
             {
-                TempData["SuccessMessage"] = "Registration failed! Please try again.";
                 return Page();
             }
             else

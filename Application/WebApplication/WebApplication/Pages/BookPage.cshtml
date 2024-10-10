@@ -1,23 +1,18 @@
 ﻿@page
 @model WebApplication.Pages.ProductPageModel
-
-<!DOCTYPE html>
-<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="~/css/site.css">
     <title>@Model.product.GetTitle()</title>
 </head>
 <body>
     <div class="container">
-        <h1>@Model.product.GetTitle()</h1>
-        <h2>Author: @Model.product.GetAuthor()</h2>
+        <h1>@Model.book.GetTitle()</h1>
+        <h2>Author: @Model.book.GetAuthor()</h2>
         <div class="col-md-6 d-flex align-items-center">
             <img src="https://placehold.co/600x400" alt="Placeholder image" class="img-fluid me-3" />
             <div class="button-container d-flex flex-column" style="flex-grow: 1;">
-                <p id="priceTXT" class="price-text">Price: @Model.product.GetPrice() €</p>
-                <p id="availavilityTXT" class="availability-text">Availability: @Model.product.GetAvailiabilityAsString()</p>
+                <p id="priceTXT" class="price-text">Price: @Model.book.GetPrice() €</p>
+                <p id="availavilityTXT" class="availability-text">Availability: @Model.book.GetAvailiabilityAsString()</p>
                 <button id="buyButton" type="submit" class="btn btn-primary btn-lg mt-2">Buy</button>
             </div>
         </div>
@@ -25,8 +20,9 @@
 
 
         <h4>Main characteristics:</h4>
-        <p>Genres: @Model.product.GetGenres()</p>
-        <p>Description: @Model.product.GetDescription()</p>
+        <p>Genres: @Model.book.GetGenres()</p>
+        <p>Description: @Model.book.GetDescription()</p>
+        <p>Pages: @Model.book.GetPages()</p>
+        <p>Cover type: @Model.book.GetCover()</p>
     </div>
 </body>
-</html>
