@@ -1,15 +1,7 @@
 ﻿using DataAccessLayer;
 using EntityClassesLayer;
 using LogicLayer;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+
 
 namespace DesktopApplication
 {
@@ -25,20 +17,25 @@ namespace DesktopApplication
 
         private void confirmBTN_Click(object sender, EventArgs e)
         {
-            string title = titleTXT.Text;
-            string author = authorTXT.Text;
-            decimal price = decimal.Parse(priceTXT.Text);
-            int quantity = (int)quantityNUD.Value;
-            string description = descriptionTXT.Text;
-            string genre = genreCBX.Text;
-            string availability = availabilityCBX.Text;
-            string narrator = narratorTXT.Text;
-            TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
+            try
+            {
 
-            AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity);
 
-            productManager.InsertProduct(audioBook);
-            this.Close();
+                string title = titleTXT.Text;
+                string author = authorTXT.Text;
+                decimal price = decimal.Parse(priceTXT.Text);
+                int quantity = (int)quantityNUD.Value;
+                string description = descriptionTXT.Text;
+                string genre = genreCBX.Text;
+                string availability = availabilityCBX.Text;
+                string narrator = narratorTXT.Text;
+                TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
+
+                AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity);
+
+                productManager.InsertProduct(audioBook);
+                this.Close();
+            }catch (InvalidPropertiesException ex) {
 
 
         }

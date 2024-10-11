@@ -1,9 +1,4 @@
-﻿using EntityClassesLayer.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using EntityClassesLayer.Exceptions;
 
 namespace EntityClassesLayer
 {
@@ -29,6 +24,26 @@ namespace EntityClassesLayer
                     return CoverType.Papercover;
             }
             return default;
+        }
+        private void CheckPages(int pages)
+        {
+            if (pages <= 0)
+            {
+                throw new InvalidPropertiesException("Pages cant be less or equal to zero");
+            }
+        }
+        private void CheckCover(string cover)
+        {
+            if (string.IsNullOrEmpty(cover))
+            {
+                throw new InvalidPropertiesException("Book cover cant be empty");
+            }
+        }
+        public override void CheckProperties(string title, string author, string description, string availbility, decimal price, string genre, int quantity)
+        {
+            base.CheckProperties(title, author, description, availbility, price, genre, quantity);
+            CheckPages(pages);
+            CheckCover(cover.ToString());
         }
 
         public int GetPages()
