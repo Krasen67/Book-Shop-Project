@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer;
 using EntityClassesLayer;
 using LogicLayer;
-
+using EntityClassesLayer.Exceptions;
 
 namespace DesktopApplication
 {
@@ -13,6 +13,10 @@ namespace DesktopApplication
         {
             InitializeComponent();
             this.productManager = productManager;
+
+            quantityNUD.Maximum = 10000;
+            hoursNUD.Maximum = 10000;
+            minutesNUD.Maximum = 60;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)
@@ -23,7 +27,6 @@ namespace DesktopApplication
 
                 string title = titleTXT.Text;
                 string author = authorTXT.Text;
-                decimal price = decimal.Parse(priceTXT.Text);
                 int quantity = (int)quantityNUD.Value;
                 string description = descriptionTXT.Text;
                 string genre = genreCBX.Text;
@@ -31,11 +34,24 @@ namespace DesktopApplication
                 string narrator = narratorTXT.Text;
                 TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
 
+                decimal price;
+                if (!decimal.TryParse(priceTXT.Text, out price))
+                {
+                    MessageBox.Show("Please enter a valid price.");
+                    return; 
+                }
+
                 AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity);
+
+                audioBook.CheckProperties(title,author,description,availability,price, genre, quantity);
 
                 productManager.InsertProduct(audioBook);
                 this.Close();
-            }catch (InvalidPropertiesException ex) {
+            }
+            catch (InvalidPropertiesException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
 
 
         }

@@ -69,7 +69,7 @@
             addAudioBookBTN.ForeColor = SystemColors.ButtonFace;
             addAudioBookBTN.Location = new Point(443, 269);
             addAudioBookBTN.Name = "addAudioBookBTN";
-            addAudioBookBTN.Size = new Size(161, 46);
+            addAudioBookBTN.Size = new Size(178, 46);
             addAudioBookBTN.TabIndex = 2;
             addAudioBookBTN.Text = "Add audio book";
             addAudioBookBTN.UseVisualStyleBackColor = false;

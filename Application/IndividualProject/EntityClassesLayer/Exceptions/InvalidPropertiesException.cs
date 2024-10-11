@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace EntityClassesLayer.Exceptions
 {
-    class InvalidPropertiesException : Exception
+    public class InvalidPropertiesException : Exception
     {
         public InvalidPropertiesException(string message) : base(message)
         {

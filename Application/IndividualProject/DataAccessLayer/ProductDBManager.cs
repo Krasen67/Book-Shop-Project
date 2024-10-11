@@ -64,7 +64,7 @@ namespace DataAccessLayer
             using (SqlCommand command = new SqlCommand(query, connection))
             {
                 command.Parameters.AddWithValue("@bookID", productId);
-                command.Parameters.AddWithValue("@bookCover", book.GetCover()); // Correct parameter name
+                command.Parameters.AddWithValue("@bookCover", book.GetCover().ToString()); // Correct parameter name
                 command.Parameters.AddWithValue("@pages", book.GetPages()); // Correct parameter name
 
                 command.ExecuteNonQuery(); // Execute the insert command

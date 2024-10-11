@@ -36,8 +36,9 @@ namespace EntityClassesLayer
 
                 case "Out of stock":
                     return Availability.Out_of_stock;
+                default:
+                    throw new InvalidPropertiesException("Invalid availability provided.");
             }
-            return default;
         }
 
         private Genres DetermineGenre(string genreString)
@@ -75,8 +76,9 @@ namespace EntityClassesLayer
 
                 case "Self Help":
                     return Genres.Self_Help;
+                default:
+                    throw new InvalidPropertiesException("Invalid genre provided.");
             }
-            return default;
         }
 
         private void CheckTitle(string title)
@@ -88,7 +90,7 @@ namespace EntityClassesLayer
         }
         private void CheckAuthor(string author)
         {
-            if (!string.IsNullOrEmpty(author))
+            if (string.IsNullOrEmpty(author))
             {
                 throw new InvalidPropertiesException("Author cant be empty.");
             }
@@ -109,7 +111,7 @@ namespace EntityClassesLayer
         }
         private void CheckPrice(decimal price)
         {
-            if(price >= 0)
+            if(price <= 0)
             {
                 throw new InvalidPropertiesException("Price cant be less or equal to 0");
             }
@@ -125,7 +127,7 @@ namespace EntityClassesLayer
         {
             if (quantity <= 0)
             {
-                throw new InvalidPropertiesException("Quantity cant be less ir equa to 0");
+                throw new InvalidPropertiesException("Quantity cant be less or equa to 0");
             }
         }
 

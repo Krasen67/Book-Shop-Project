@@ -22,8 +22,9 @@ namespace EntityClassesLayer
                     return CoverType.Hardcover;
                 case "Papercover":
                     return CoverType.Papercover;
+                default:
+                    throw new InvalidPropertiesException("Invalid book cover provided.");
             }
-            return default;
         }
         private void CheckPages(int pages)
         {

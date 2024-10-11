@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using DataAccessLayer;
 using EntityClassesLayer;
 using EntityClassesLayer.Enums;
+using EntityClassesLayer.Exceptions;
 using LogicLayer;
 
 namespace DesktopApplication
@@ -22,27 +23,44 @@ namespace DesktopApplication
         {
             InitializeComponent();
             this.productManager = productManager;
+
+            quantityNUD.Maximum = 10000;
+            pagesNUD.Maximum = 10000;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)
         {
-            string title = titleTXT.Text;
-            string author = authorTXT.Text;
-            decimal price = decimal.Parse(priceTXT.Text);
-            int quantity = (int)quantityNUD.Value;
-            string cover = coverCBX.Text;
-            int pages = (int)pagesNUD.Value;
-            string description = descriptionTXT.Text;
-            string genre=genreCBX.Text;
-            string availability=availabilityCBX.Text;
+            try
+            {
+                string title = titleTXT.Text;
+                string author = authorTXT.Text;
+                int quantity = (int)quantityNUD.Value;
+                string cover = coverCBX.Text;
+                int pages = (int)pagesNUD.Value;
+                string description = descriptionTXT.Text;
+                string genre = genreCBX.Text;
+                string availability = availabilityCBX.Text;
+
+                decimal price;
+                if (!decimal.TryParse(priceTXT.Text, out price))
+                {
+                    MessageBox.Show("Please enter a valid price.");
+                    return;
+                }
+
+                Book book = new Book(pages, cover, 0, title, author, description, availability, price, genre, quantity);
+
+                book.CheckProperties(title, author, description, availability, price, genre, quantity);
+
+                productManager.InsertProduct(book);
 
 
-            Book book = new Book(pages, cover,0, title, author, description, availability, price, genre, quantity);
-
-            productManager.InsertProduct(book);
-            
-
-            this.Close();
+                this.Close();
+            }
+            catch (InvalidPropertiesException ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
 
         }
     }
