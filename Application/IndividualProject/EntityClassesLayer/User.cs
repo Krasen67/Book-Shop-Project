@@ -8,6 +8,7 @@ namespace EntityClassesLayer
 {
     public class User
     {
+        private int id;
         private string username;
         private string password;
         private string email;
@@ -19,6 +20,14 @@ namespace EntityClassesLayer
             this.email = email;
         }
 
+        public User(int id, string username, string password)
+        {
+            this.id = id;
+            this.username = username;
+            this.password = password;
+        }
+
+        public int getId() { return id; }   
         public string GetUsername() { return username; }
         public string GetPassword() { return password; }
         public string GetEmail() { return email; }

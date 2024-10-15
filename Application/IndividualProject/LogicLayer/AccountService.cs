@@ -3,12 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using DataAccessLayer;
+using DataAccessLayer.Interfaces;
+using EntityClassesLayer;
 
 namespace LogicLayer
 {
     public class AccountService
     {
-        public AccountService() { }
+        IAccountServiceDBManager dbManager;
+
+        public AccountService(IAccountServiceDBManager accountServiceDBManager) 
+        { 
+            dbManager = accountServiceDBManager;
+        }
 
         public string HashPassword(string password)
         {
@@ -33,7 +41,10 @@ namespace LogicLayer
                 Console.WriteLine(ex.Message);
             }
             return false;
-
+        }
+        public User CheckUsernameExistance(string username)
+        {
+           return dbManager.CheckNameExistance(username);
         }
     }
 }

@@ -1,5 +1,10 @@
+using DataAccessLayer;
+using DataAccessLayer.Interfaces;
+using EntityClassesLayer;
+using LogicLayer;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Security.Claims;
 
 namespace WebApplication.Pages
 {
@@ -7,7 +12,6 @@ namespace WebApplication.Pages
     {
         [BindProperty]
         public Model.LoginDTO User {get; set;}
-        public bool IsLoginSuccessful { get; set; }
         public void OnGet()
         {
         }
@@ -19,6 +23,19 @@ namespace WebApplication.Pages
             }
             else
             {
+                AccountService accountService=new AccountService(new AccountServiceDBManager());
+                
+                User user=accountService.CheckUsernameExistance(User.username);
+
+                
+
+                List<Claim> claims = new List<Claim>
+                    {
+                        new Claim("ID", user.getId().ToString()),
+                        new Claim("username", user.GetUsername()),
+                        new Claim(ClaimTypes.Name, user.GetUsername())
+                    };
+
                 TempData["SuccessMessage"] = "Log in successful!";
                 return RedirectToPage("/Index");
             }
