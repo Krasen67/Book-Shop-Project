@@ -17,7 +17,6 @@ namespace DesktopApplication
 {
     public partial class BookList : Form
     {
-        //ProductManager productManager = new ProductManager(new ProductDBManager(),new BookDBManager(),new AudioBookDBManager());
         ProductManager productManager=new ProductManager(new ProductDBManager());
   
         public BookList()

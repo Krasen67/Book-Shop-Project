@@ -42,9 +42,17 @@ namespace LogicLayer
             }
             return false;
         }
-        public User CheckUsernameExistance(string username)
+        public bool CheckUsernameExistance(string username)
         {
            return dbManager.CheckNameExistance(username);
+        }
+        public bool CheckEmailExistance(string email)
+        {
+            return dbManager.CheckEmailExistance(email);
+        }
+        public string GetPasswordByUsername(string username)
+        {
+            return dbManager.GetPasswordByUsername(username);
         }
     }
 }

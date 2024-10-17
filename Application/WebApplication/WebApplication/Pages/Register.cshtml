@@ -5,12 +5,14 @@
 <head>
     <link rel="stylesheet" href="~/css/site.css">
 </head>
-<script>
-    var errorMessage = "@TempData["ErrorMessage"]";
-    if (errorMessage) {
-        alert(errorMessage);
+
+<div class="alert alert-danger" role="alert" style="display: @(Model.ModelState.IsValid ? "none" : "block")">
+    @foreach (var error in Model.ModelState.Values.SelectMany(v => v.Errors))
+    {
+        <p>@error.ErrorMessage</p>
     }
-</script>
+</div>
+
 <div class="centered-container">
     <div class="centered-div">
         <h3>Register</h3>

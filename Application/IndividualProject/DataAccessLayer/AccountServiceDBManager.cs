@@ -11,9 +11,9 @@ namespace DataAccessLayer
 {
     public class AccountServiceDBManager : IAccountServiceDBManager
     {
-        public User CheckNameExistance(string name)
+        public bool CheckNameExistance(string name)
         {
-            User user = null;
+            bool userExists=false;
 
             try
             {
@@ -33,7 +33,7 @@ namespace DataAccessLayer
                             string userName = reader.GetString(reader.GetOrdinal("username"));
                             string userPassword = reader.GetString(reader.GetOrdinal("password"));
 
-                            user = new User(userId, userName, userPassword);
+                            userExists=true;
 
                         }
                     }
@@ -44,7 +44,69 @@ namespace DataAccessLayer
                 Console.WriteLine($"An error occurred: {ex.Message}");
             }
 
-            return user;
+            return userExists;
         }
+        public bool CheckEmailExistance(string email)
+        {
+            bool emailExists = false;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+                    string query = @"SELECT user_id FROM [user] WHERE email = @Email;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Email", email);
+
+                        SqlDataReader reader = command.ExecuteReader();
+                        if (reader.Read())
+                        {
+                            emailExists = true;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
+
+            return emailExists;
+        }
+
+        public string GetPasswordByUsername(string name)
+        {
+            string password = null;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+                    string query = @"SELECT password FROM [user] WHERE username = @username;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@username", name);
+
+                        SqlDataReader reader = command.ExecuteReader();
+                        if (reader.Read())
+                        {
+                            password = reader.GetString(reader.GetOrdinal("password"));
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
+
+            return password;
+        }
+
     }
 }

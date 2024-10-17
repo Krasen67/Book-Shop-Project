@@ -24,20 +24,31 @@ namespace WebApplication.Pages
             else
             {
                 AccountService accountService=new AccountService(new AccountServiceDBManager());
+
+                if (accountService.CheckUsernameExistance(User.username) == true && accountService.CheckHashedPassword(User.password, accountService.GetPasswordByUsername(User.username)))
+                {
+                    //List<Claim> claims = new List<Claim>
+                    //{
+                    //    new Claim("ID", user.getId().ToString()),
+                    //    new Claim("username", user.GetUsername()),
+                    //    new Claim(ClaimTypes.Name, user.GetUsername())
+                    //};
+
+                    TempData["SuccessMessage"] = "Log in successful!";
+                    return RedirectToPage("/Index");
+                }
+                else if(accountService.CheckUsernameExistance(User.username) == false)
+                {
+                    ModelState.AddModelError(string.Empty, "Incorrect username.");
+                }else if(accountService.CheckHashedPassword(User.password, accountService.GetPasswordByUsername(User.username))==false)
+                {
+                    ModelState.AddModelError(string.Empty, "Incorrect password.");
+                }
+
+
+
+                return Page();
                 
-                User user=accountService.CheckUsernameExistance(User.username);
-
-                
-
-                List<Claim> claims = new List<Claim>
-                    {
-                        new Claim("ID", user.getId().ToString()),
-                        new Claim("username", user.GetUsername()),
-                        new Claim(ClaimTypes.Name, user.GetUsername())
-                    };
-
-                TempData["SuccessMessage"] = "Log in successful!";
-                return RedirectToPage("/Index");
             }
         }
     }
