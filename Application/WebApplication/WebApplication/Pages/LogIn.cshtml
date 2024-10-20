@@ -7,12 +7,12 @@
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 
-<div class="alert alert-danger custom-alert" role="alert" style="display: @(Model.ModelState.ErrorCount > 0 ? "block" : "none")">
-    @foreach (var error in Model.ModelState.Values.SelectMany(v => v.Errors))
-    {
-        <p>@error.ErrorMessage</p>
-    }
-</div>
+@if (ViewData["BackendError"] != null)
+{
+    <div class="alert alert-danger custom-alert" role="alert">
+        @ViewData["BackendError"]
+    </div>
+}
 
 
 

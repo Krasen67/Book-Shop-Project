@@ -24,25 +24,34 @@ namespace WebApplication.Pages
             else
             {
                 AccountService accountService=new AccountService(new AccountServiceDBManager());
+                UserManager userManager = new UserManager(new UserDBManager());
 
-                if (accountService.CheckUsernameExistance(User.username) == true && accountService.CheckHashedPassword(User.password, accountService.GetPasswordByUsername(User.username)))
+                bool usernameExists = accountService.CheckUsernameExistance(User.username);
+                bool passwordCorrect = accountService.CheckHashedPassword(User.password, accountService.GetPasswordByUsername(User.username));
+                
+                if (usernameExists && passwordCorrect)
                 {
-                    //List<Claim> claims = new List<Claim>
-                    //{
-                    //    new Claim("ID", user.getId().ToString()),
-                    //    new Claim("username", user.GetUsername()),
-                    //    new Claim(ClaimTypes.Name, user.GetUsername())
-                    //};
+                    User user = userManager.GetUserByUsername(User.username);
+                    List<Claim> claims = new List<Claim>
+                    {
+                        new Claim("ID", user.getId().ToString()),
+                        new Claim("username", user.GetUsername()),
+                        new Claim(ClaimTypes.Name, user.GetUsername())
+                    };
 
                     TempData["SuccessMessage"] = "Log in successful!";
                     return RedirectToPage("/Index");
+                }else if(!usernameExists & !passwordCorrect)
+                {
+                    ViewData["BackendError"] = "Incorrect credentials.";
                 }
-                else if(accountService.CheckUsernameExistance(User.username) == false)
+                else if(!usernameExists)
                 {
-                    ModelState.AddModelError(string.Empty, "Incorrect username.");
-                }else if(accountService.CheckHashedPassword(User.password, accountService.GetPasswordByUsername(User.username))==false)
+                    ViewData["BackendError"] = "Incorrect username.";
+                }
+                else if(!passwordCorrect)
                 {
-                    ModelState.AddModelError(string.Empty, "Incorrect password.");
+                    ViewData["BackendError"] = "Incorrect password.";
                 }
 
 

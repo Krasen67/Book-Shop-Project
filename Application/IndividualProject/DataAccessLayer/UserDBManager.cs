@@ -40,6 +40,46 @@ namespace DataAccessLayer
 
             }
         }
+        public User GetUserByUsername(string username)
+        {
+            User user = null; // Initialize user to null
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Select the user details based on the username
+                    string query = @"SELECT user_id,username, email, password FROM [user] WHERE username = @username;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@username", username);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read()) 
+                            {
+                                int id=int.Parse(reader["user_id"].ToString());
+                                string username1 = reader["username"].ToString();
+                                string email = reader["email"].ToString();
+                                string password = reader["password"].ToString();
+
+                                user = new User(id, username1,email, password);
+                                
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            return user; 
+        }
 
     }
 }

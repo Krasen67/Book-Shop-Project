@@ -22,29 +22,42 @@ namespace WebApplication.Pages
             }
             else
             {
-                UserManager userManager=new UserManager(new UserDBManager());
+                UserManager userManager = new UserManager(new UserDBManager());
                 AccountService accountService = new AccountService(new AccountServiceDBManager());
 
 
-                if (accountService.CheckUsernameExistance(User.username) == false || accountService.CheckEmailExistance(User.email)==false)
+                bool isUsernameExists = accountService.CheckUsernameExistance(User.username);
+                bool isEmailExists = accountService.CheckEmailExistance(User.email);
+
+                if (!isUsernameExists && !isEmailExists)
                 {
                     string password = accountService.HashPassword(User.password);
                     userManager.InsertUser(User.username, User.email, password);
-
 
                     TempData["SuccessMessage"] = "Registration successful! Please log in.";
                     return new RedirectToPageResult("/LogIn");
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty, "A user with these credentials already exists.");
+                    if (isUsernameExists && isEmailExists)
+                    {
+                        ViewData["BackendError"] = "A user with these credentials already exists.";
+                    }
+                    else if (isUsernameExists)
+                    {
+                        ViewData["BackendError"] = "Username is already used.";
+                    }
+                    else if (isEmailExists)
+                    {
+                        ViewData["BackendError"] = "Email is already used.";
+                    }
+
+                    return Page();
                 }
-
-
-                return Page();
-
-
             }
+
+
+
         }
     }
 }

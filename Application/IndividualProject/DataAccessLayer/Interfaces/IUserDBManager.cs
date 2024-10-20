@@ -10,5 +10,6 @@ namespace DataAccessLayer.Interfaces
     public interface IUserDBManager
     {
         public void InsertUser(string username,string email,string hashedPassword);
+        public User GetUserByUsername(string username);
     }
 }

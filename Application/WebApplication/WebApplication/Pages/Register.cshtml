@@ -6,12 +6,15 @@
     <link rel="stylesheet" href="~/css/site.css">
 </head>
 
-<div class="alert alert-danger" role="alert" style="display: @(Model.ModelState.IsValid ? "none" : "block")">
-    @foreach (var error in Model.ModelState.Values.SelectMany(v => v.Errors))
-    {
-        <p>@error.ErrorMessage</p>
-    }
-</div>
+@if (ViewData["BackendError"] != null)
+{
+    <div class="alert alert-danger custom-alert" role="alert">
+        @ViewData["BackendError"]
+    </div>
+}
+
+
+
 
 <div class="centered-container">
     <div class="centered-div">

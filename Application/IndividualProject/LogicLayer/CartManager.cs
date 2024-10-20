@@ -1,0 +1,24 @@
+﻿using DataAccessLayer.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LogicLayer
+{
+    public class CartManager
+    {
+        ICartDBManager _cartDBManager;
+
+        public CartManager(ICartDBManager cartDBManager)
+        {
+            _cartDBManager = cartDBManager;
+        }
+
+        public void InsertToCart(int userId, int productId)
+        {
+            _cartDBManager.InsertToCart(userId, productId);
+        }
+    }
+}

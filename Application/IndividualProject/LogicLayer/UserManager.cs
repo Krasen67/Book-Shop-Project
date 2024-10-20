@@ -21,6 +21,10 @@ namespace LogicLayer
         {
             _userDBManager.InsertUser(username,email,hashedPassword);
         }
+        public User GetUserByUsername(string username)
+        {
+           return _userDBManager.GetUserByUsername(username);
+        }
 
     }
 }
