@@ -2,6 +2,8 @@ using DataAccessLayer;
 using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
 using LogicLayer;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
@@ -38,6 +40,9 @@ namespace WebApplication.Pages
                         new Claim("username", user.GetUsername()),
                         new Claim(ClaimTypes.Name, user.GetUsername())
                     };
+
+                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                    HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 
                     TempData["SuccessMessage"] = "Log in successful!";
                     return RedirectToPage("/Index");

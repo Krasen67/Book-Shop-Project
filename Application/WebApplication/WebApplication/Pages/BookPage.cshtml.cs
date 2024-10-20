@@ -21,16 +21,10 @@ namespace WebApplication.Pages
             CartDBManager cartDBManager = new CartDBManager();
             CartManager cartManager = new CartManager(cartDBManager);
 
-            //int userId = int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            //if (userID != -1)
-            //{
-            //    BoardGameRecommender boardGameRecommender = new BoardGameRecommender(new BoardGameDBManager(), new UserDBManager(), new GameDBManager());
-            //    boardGameRecommender.AddRecommendedGames(userID);
-            //    board_games = boardGameRecommender.GetRecommendedGames();
-            //}
+
 
             cartManager.InsertToCart(userID, id);
 
