@@ -1,0 +1,55 @@
+﻿@page
+@model WebApplication.Pages.RegisterModel
+@{
+}
+<head>
+    <link rel="stylesheet" href="~/css/site.css">
+</head>
+
+<div class="alert alert-danger" role="alert" style="display: @(Model.ModelState.IsValid ? "none" : "block")">
+    @foreach (var error in Model.ModelState.Values.SelectMany(v => v.Errors))
+    {
+        <p>@error.ErrorMessage</p>
+    }
+</div>
+
+<div class="centered-container">
+    <div class="centered-div">
+        <h3>Register</h3>
+        <form method="post">
+            <div class="mb-3">
+                <label asp-for="User.email" for="exampleInputEmail1" class="form-label">Email:</label>
+                <span asp-validation-for="User.email" class="text-danger"></span>
+                <input asp-for="User.email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+            </div>
+            <div class="mb-3">
+                <label asp-for="User.username" for="exampleInputName" class="form-label">Username:</label>
+                <span asp-validation-for="User.username" class="text-danger"></span>
+                <input asp-for="User.username" type="text" class="form-control" id="exampleInputName" aria-describedby="nameHelp">
+            </div>
+            <div class="mb-3">
+                <label asp-for="User.password" for="exampleInputPassword1" class="form-label">Password:</label>
+                <span asp-validation-for="User.password" class="text-danger"></span>
+                <input asp-for="User.password" type="password" class="form-control" id="exampleInputPassword1">
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+        </form>
+        <p class="account-text">Already have an account? <a href="/Login" class="link-danger">Login</a></p>
+    </div>
+</div>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <text>
+                    Swal.fire({
+                        icon: "error",
+                    title: "Oops...",
+                    text: '@TempData["SuccessMessage"]',
+            });
+            </text>
+        }
+    </script>
+    <partial name="_ValidationScriptsPartial" />
+}
