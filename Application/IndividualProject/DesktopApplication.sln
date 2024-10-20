@@ -11,6 +11,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "LogicLayer", "LogicLayer\Lo
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "EntityClassesLayer", "EntityClassesLayer\EntityClassesLayer.csproj", "{65FEB415-E11E-4B0A-ABEA-100CD488835F}"
 EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WebApplication", "..\..\..\..\WebApplication\WebApplication\WebApplication.csproj", "{3CF843BC-CE57-4484-BB1E-BCA2B613803E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -33,6 +35,10 @@ Global
 		{65FEB415-E11E-4B0A-ABEA-100CD488835F}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{65FEB415-E11E-4B0A-ABEA-100CD488835F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{65FEB415-E11E-4B0A-ABEA-100CD488835F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3CF843BC-CE57-4484-BB1E-BCA2B613803E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3CF843BC-CE57-4484-BB1E-BCA2B613803E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3CF843BC-CE57-4484-BB1E-BCA2B613803E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3CF843BC-CE57-4484-BB1E-BCA2B613803E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
