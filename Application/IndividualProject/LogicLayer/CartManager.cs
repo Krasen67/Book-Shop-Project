@@ -24,5 +24,9 @@ namespace LogicLayer
         {
             return _cartDBManager.GetProductsByUserId(userId);
         }
+        public void RemoveProductFromCart(int userId, int productId)
+        {
+            _cartDBManager.RemoveProductFromCart(userId, productId);
+        }
     }
 }

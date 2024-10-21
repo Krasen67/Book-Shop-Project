@@ -11,9 +11,14 @@ namespace WebApplication.Pages
     {
         public Product product { get; set; }
         public AudioBook audioBook { get; set; }
-        public void OnGet(int id)
+        public IActionResult OnGet(int id)
         {
             GetAudioBook(id);
+            if (product == null)
+            {
+                return RedirectToPage("/Error");
+            }
+            return Page();
         }
         public IActionResult OnPostBuyBtn(int id)
         {

@@ -5,9 +5,39 @@
 
 <div class="cart-layout">
     <div class="cart-items-section">
-        <!-- Content for the wide div (cart items) goes here -->
+        @if (Model.products != null && Model.products.Count > 0)
+        {
+            foreach (var product in Model.products)
+            {
+                <div class="cart-item">
+                    <h3>@product.GetTitle()</h3>
+                    <p>Price: @product.GetPrice()</p>
+                    <p>Quantity: @product.GetQuantity()</p>
+                    <form method="post">
+                        <input type="hidden" name="id" value="@product.GetId()" />
+                        <button asp-page-handler="RemoveProduct" class="remove-btn" type="submit">Remove</button>
+                    </form>
+                </div>
+            }
+        }
+        else
+        {
+            <p>Your cart is empty.</p> 
+        }
     </div>
+
     <div class="cart-summary-section">
-        <!-- Content for the right-side div (summary) goes here -->
+        @if (Model.products == null || Model.products.Count == 0)
+        {
+            <p>No items in teh cart</p> 
+        }
+        else
+        {
+            <p>Total Items: @Model.products.Count</p>
+@*          <p>Total Price: @Model.products.Sum(p => p.GetPrice() * p.GetQuantity())</p>
+ *@         <form method="post">
+                <button asp-page-handler="FinalizeOrder" type="submit" class="btn btn-success">Finalize order</button>
+            </form>
+     }
     </div>
 </div>

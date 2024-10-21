@@ -4,28 +4,45 @@
     <link rel="stylesheet" href="~/css/site.css">
     <title>@Model.product.GetTitle()</title>
 </head>
+
+@if (ViewData["Message"] != null)
+{
+    <div class="alert alert-danger custom-alert" role="alert">
+        @ViewData["Message"]
+    </div>
+}
+
+
 <body>
-    <div class="container">
+    <div class="product-detail-layout">
         <h1>@Model.book.GetTitle()</h1>
         <h2>Author: @Model.book.GetAuthor()</h2>
-        <div class="col-md-6 d-flex align-items-center">
+        <div class="d-flex align-items-start">
+            <!-- Use align-items-start for better alignment -->
             <img src="https://placehold.co/600x400" alt="Placeholder image" class="img-fluid me-3" />
-            <div class="button-container d-flex flex-column" style="flex-grow: 1;">
-                <p id="priceTXT" class="price-text">Price: @Model.book.GetPrice() €</p>
-                <p id="availavilityTXT" class="availability-text">Availability: @Model.book.GetAvailiabilityAsString()</p>
-                <form method="post">
-                    <input type="hidden" name="bookId" value="@Model.book.GetId()" />
-                    <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg mt-2">Buy</button>
-                </form>
+            <div class="product-info d-flex flex-column flex-grow-1">
+                <!-- Ensures the product info takes the remaining space -->
+                <div class="availability-container mb-2">
+                    <p id="availavilityTXT" class="availability-text">Availability: @Model.book.GetAvailiabilityAsString()</p>
+                </div>
+                <div class="right-column d-flex flex-column align-items-start">
+                    <!-- Align items to start -->
+                    <p id="priceTXT" class="price-text">Price: @Model.book.GetPrice() €</p>
+                </div>
+                <div class="button-container mt-3">
+                    <!-- Separate container for button -->
+                    <form method="post">
+                        <input type="hidden" name="bookId" value="@Model.book.GetId()" />
+                        <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg">Buy</button>
+                    </form>
+                </div>
             </div>
         </div>
-
-
-
-        <h4>Main characteristics:</h4>
-        <p>Genres: @Model.book.GetGenres()</p>
-        <p>Description: @Model.book.GetDescription()</p>
-        <p>Pages: @Model.book.GetPages()</p>
-        <p>Cover type: @Model.book.GetCover()</p>
     </div>
+
+    <h4>Main characteristics:</h4>
+    <p>Genres: @Model.book.GetGenres()</p>
+    <p>Description: @Model.book.GetDescription()</p>
+    <p>Pages: @Model.book.GetPages()</p>
+    <p>Cover type: @Model.book.GetCover()</p>
 </body>

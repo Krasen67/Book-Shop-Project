@@ -28,6 +28,23 @@ namespace WebApplication.Pages
 
             FillList();
         }
+        public IActionResult OnPostRemoveProduct(int id)
+        {
+            CartDBManager cartDBManager = new CartDBManager();
+            CartManager cartManager = new CartManager(cartDBManager);
+
+            var userIdClaim = User.FindFirstValue("ID");
+            int userID = int.Parse(userIdClaim);
+
+            cartManager.RemoveProductFromCart(userID, id);
+
+            return Page();
+        }
+        public IActionResult OnPostFinalizeOrder()
+        {
+            return Page();
+        }
+
         public void FillList()
         {
             ProductDBManager productDBManager = new ProductDBManager();

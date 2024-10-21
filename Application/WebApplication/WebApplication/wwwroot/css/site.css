@@ -113,7 +113,7 @@ h3{
     width: 250px; /* Desired width */
     height:80px;
     padding: 10px; /* Increase padding */
-    margin-top:150px;
+    margin-top:200px;
     margin-left:300px;
     font-size:30px;
 }
@@ -124,11 +124,14 @@ p {
 
 }
 #availavilityTXT{
-    margin-left:330px;
+    margin-top:100px;
 }
 #priceTXT {
-    margin-left: 320px;
+    margin-left: 330px;
     font-size:30px;
+ 
+}
+#quantityNum {
 }
 .text-red {
     color: red; /* Set the text color to red */
@@ -156,22 +159,61 @@ h4 {
     }
 .cart-layout {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    height: 100vh; /* Full viewport height */
+    justify-content: space-between; /* Ensure the two sections stay apart */
 }
 
 .cart-items-section {
-    width: 75%; /* Adjust width as needed */
-    height: 200px; /* Not very high */
-    background-color: lightgray; /* Add your desired styles */
+    width: 70%; /* Adjust this to your liking */
+    display: flex;
+    flex-direction: column; /* Stack the product divs vertically */
+    gap: 15px; /* Optional: Adds space between product divs */
+}
+
+.cart-item {
+    position: relative;
+    border: 1px solid #ddd;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    justify-content: space-between;
 }
 
 .cart-summary-section {
-    width: 23%; /* Adjust width as needed */
-    background-color: lightblue; /* Add your desired styles */
-    height: 100%; /* Full height of the container */
+    width: 25%; /* Adjust this to your liking */
+    padding: 20px;
+    border: 1px solid #ddd;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
+.remove-btn {
+    align-self: flex-end;
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background-color: #ff4b4b;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.button-container {
+    margin-top: 20px; /* Add some margin above the button */
+    display: flex;
+    justify-content: flex-start; /* Align button to the left */
+    position:absolute;
+}
+
+
+
+
+
+
+
+
+
 
 
 

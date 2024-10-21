@@ -11,9 +11,14 @@ namespace WebApplication.Pages
     {
         public Product product { get; set; }
         public Book book { get; set; }
-        public void OnGet(int id)
+        public IActionResult OnGet(int id)
         {
             GetBook(id);
+            if(product == null)
+            {
+                return RedirectToPage("/Error");
+            }
+            return Page();
         }
         public IActionResult OnPostBuyBtn(int id)
         {
@@ -28,6 +33,7 @@ namespace WebApplication.Pages
 
             cartManager.InsertToCart(userID, id);
 
+            ViewData["Message"] = "Product added to the cart successfully!";
             return Page();
         }
         private void GetBook(int id)
