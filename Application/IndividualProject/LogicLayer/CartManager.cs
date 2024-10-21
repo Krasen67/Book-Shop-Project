@@ -20,5 +20,9 @@ namespace LogicLayer
         {
             _cartDBManager.InsertToCart(userId, productId);
         }
+        public List<int> GetProductsByUserId(int userId)
+        {
+            return _cartDBManager.GetProductsByUserId(userId);
+        }
     }
 }

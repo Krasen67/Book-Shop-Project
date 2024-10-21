@@ -1,0 +1,43 @@
+using DataAccessLayer;
+using EntityClassesLayer;
+using LogicLayer;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Security.Claims;
+
+namespace WebApplication.Pages
+{
+    public class CartModel : PageModel
+    {
+        public List<Product> products { get; set; }
+        public List<int> productIds {  get; set; }
+
+        public CartModel() 
+        {
+            products = new List<Product>();
+        }
+        public void OnGet()
+        {
+            var userIdClaim = User.FindFirstValue("ID");
+            int userID = int.Parse(userIdClaim);
+
+            CartDBManager cartDBManager = new CartDBManager();
+            CartManager cartManager=new CartManager(cartDBManager);
+
+            productIds = cartManager.GetProductsByUserId(userID);
+
+            FillList();
+        }
+        public void FillList()
+        {
+            ProductDBManager productDBManager = new ProductDBManager();
+            ProductManager productManager = new ProductManager(productDBManager);
+
+            foreach (int productId in productIds)
+            {
+                Product product= productManager.GetProductById(productId);
+                products.Add(product);  
+            }
+        }
+    }
+}

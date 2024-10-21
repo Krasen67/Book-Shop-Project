@@ -154,6 +154,25 @@ h4 {
         font-weight: bold; /* Make the error messages bold */
         margin: 0; /* Remove extra space */
     }
+.cart-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 100vh; /* Full viewport height */
+}
+
+.cart-items-section {
+    width: 75%; /* Adjust width as needed */
+    height: 200px; /* Not very high */
+    background-color: lightgray; /* Add your desired styles */
+}
+
+.cart-summary-section {
+    width: 23%; /* Adjust width as needed */
+    background-color: lightblue; /* Add your desired styles */
+    height: 100%; /* Full height of the container */
+}
+
 
 
 
