@@ -20,7 +20,7 @@ namespace WebApplication.Pages
             }
             return Page();
         }
-        public IActionResult OnPostBuyBtn(int id)
+        public IActionResult OnPostBuyBtn(int id,int quantity)
         {
             GetBook(id);
             CartDBManager cartDBManager = new CartDBManager();
@@ -29,11 +29,17 @@ namespace WebApplication.Pages
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
+            if (cartManager.GetProductsByUserId(userID).Count==0) 
+            {
+                cartManager.InsertToCart(userID, id, quantity);
+            }
+            else
+            {
+                cartManager.AddQuantityToProduct(userID,id, quantity);
+            }
 
 
-            cartManager.InsertToCart(userID, id);
-
-            ViewData["Message"] = "Product added to the cart successfully!";
+             ViewData["Message"] = "Product added to the cart successfully!";
             return Page();
         }
         private void GetBook(int id)

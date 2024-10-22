@@ -4,7 +4,7 @@
 }
 <head>
     <link rel="stylesheet" href="~/css/site.css">
-    <title>@Model.product.GetTitle()</title>
+    <title>@Model.audioBook.GetTitle()</title>
 </head>
 <body>
     <div class="container">
@@ -14,15 +14,13 @@
             <img src="https://placehold.co/600x400" alt="Placeholder image" class="img-fluid me-3" />
             <div class="button-container d-flex flex-column" style="flex-grow: 1;">
                 <p id="priceTXT" class="price-text">Price: @Model.audioBook.GetPrice() €</p>
-                <p id="availavilityTXT" class="availability-text">Availability: @Model.audioBook.GetAvailiabilityAsString()</p>
+                <p id="availabilityTXT" class="availability-text">Availability: @Model.audioBook.GetAvailiabilityAsString()</p>
                 <form method="post">
-                    <input type="hidden" name="bookId" value="@Model.audioBook.GetId()" />
+                    <input type="hidden" name="audioBookId" value="@Model.audioBook.GetId()" />
                     <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg mt-2">Buy</button>
                 </form>
             </div>
         </div>
-
-
 
         <h4>Main characteristics:</h4>
         <p>Genres: @Model.audioBook.GetGenres()</p>

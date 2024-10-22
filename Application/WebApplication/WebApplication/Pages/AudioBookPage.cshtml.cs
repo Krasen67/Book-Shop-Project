@@ -20,7 +20,7 @@ namespace WebApplication.Pages
             }
             return Page();
         }
-        public IActionResult OnPostBuyBtn(int id)
+        public IActionResult OnPostBuyBtn(int id,int quantity)
         {
             GetAudioBook(id);
             CartDBManager cartDBManager = new CartDBManager();
@@ -29,9 +29,14 @@ namespace WebApplication.Pages
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-
-
-            cartManager.InsertToCart(userID, id);
+            if (cartManager.GetProductsByUserId(userID).Count == 0)
+            {
+                cartManager.InsertToCart(userID, id, quantity);
+            }
+            else
+            {
+                cartManager.AddQuantityToProduct(userID, id, quantity);
+            }
 
             return Page();
         }

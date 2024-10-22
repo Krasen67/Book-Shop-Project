@@ -11,7 +11,7 @@ namespace DataAccessLayer
 {
     public class CartDBManager : ICartDBManager
     {
-        public void InsertToCart(int userId, int productId)
+        public void InsertToCart(int userId, int productId,int quantity)
         {
             try
             {
@@ -19,13 +19,14 @@ namespace DataAccessLayer
                 {
                     connection.Open();
 
-                    // Insert the user_id and product_id into the cart table
-                    string query = @"INSERT INTO cart (user_id, product_id) VALUES (@UserId, @ProductId);";
+                    string query = @"INSERT INTO cart (user_id, product_id,quantity) VALUES (@UserId, @ProductId,@Quantity);";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@UserId", userId);
                         command.Parameters.AddWithValue("@ProductId", productId);
+                        command.Parameters.AddWithValue("@Quantity", quantity);
+
 
                         // Execute the command
                         command.ExecuteNonQuery();
@@ -99,6 +100,79 @@ namespace DataAccessLayer
             {
                 // Handle exceptions as needed (logging, rethrowing, etc.)
                 throw new Exception("An error occurred while removing the product from the cart.", ex);
+            }
+        }
+        public int GetProductQuantityById(int userId, int productId)
+        {
+            int quantity = 0;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Query to retrieve the quantity of a specific product for a user
+                    string query = @"SELECT quantity FROM cart WHERE user_id = @UserId AND product_id = @ProductId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", userId);
+                        command.Parameters.AddWithValue("@ProductId", productId);
+
+                        // Execute the command and read the result
+                        var result = command.ExecuteScalar();
+                        if (result != null)
+                        {
+                            quantity = Convert.ToInt32(result);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving the product quantity.", ex);
+            }
+
+            return quantity;
+        }
+        public void AddQuantityToProduct(int userId, int productId, int quantityToAdd)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Check if the product is already in the cart
+                    int currentQuantity = GetProductQuantityById(userId, productId);
+
+                    if (currentQuantity > 0)
+                    {
+                        // If it exists, update the quantity
+                        string updateQuery = @"UPDATE cart SET quantity = quantity + @QuantityToAdd WHERE user_id = @UserId AND product_id = @ProductId;";
+
+                        using (SqlCommand command = new SqlCommand(updateQuery, connection))
+                        {
+                            command.Parameters.AddWithValue("@UserId", userId);
+                            command.Parameters.AddWithValue("@ProductId", productId);
+                            command.Parameters.AddWithValue("@QuantityToAdd", quantityToAdd);
+
+                            // Execute the update command
+                            command.ExecuteNonQuery();
+                        }
+                    }
+                    else
+                    {
+                        // If it doesn't exist, insert it
+                        InsertToCart(userId, productId, quantityToAdd);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle exceptions as needed (logging, rethrowing, etc.)
+                throw new Exception("An error occurred while adding quantity to the product.", ex);
             }
         }
     }

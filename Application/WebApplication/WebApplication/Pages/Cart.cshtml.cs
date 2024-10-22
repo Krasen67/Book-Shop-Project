@@ -11,10 +11,14 @@ namespace WebApplication.Pages
     {
         public List<Product> products { get; set; }
         public List<int> productIds {  get; set; }
+        public List<int> quantities { get; set; }
+        public int quantityOfAllProducts { get; set; }
 
         public CartModel() 
         {
             products = new List<Product>();
+            productIds = new List<int>();
+            quantities = new List<int>();
         }
         public void OnGet()
         {
@@ -25,6 +29,15 @@ namespace WebApplication.Pages
             CartManager cartManager=new CartManager(cartDBManager);
 
             productIds = cartManager.GetProductsByUserId(userID);
+
+            foreach (int productId in productIds)
+            {
+                int quantity = cartManager.GetProductQuantityById(userID, productId);
+                quantities.Add(quantity);
+
+                quantityOfAllProducts = quantityOfAllProducts + quantity;
+            }
+
 
             FillList();
         }
@@ -37,6 +50,8 @@ namespace WebApplication.Pages
             int userID = int.Parse(userIdClaim);
 
             cartManager.RemoveProductFromCart(userID, id);
+
+
 
             return Page();
         }
