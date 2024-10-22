@@ -12,6 +12,7 @@ namespace EntityClassesLayer
         private string username;
         private string password;
         private string email;
+        private string address;
 
         public User(string username, string password, string email)
         {

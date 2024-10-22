@@ -57,7 +57,7 @@ namespace WebApplication.Pages
         }
         public IActionResult OnPostFinalizeOrder()
         {
-            return Page();
+           return RedirectToPage("OrderedItems");
         }
 
         public void FillList()

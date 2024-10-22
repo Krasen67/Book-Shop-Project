@@ -236,5 +236,28 @@ p {
     display: flex;
     justify-content: center; /* Center the dropdown and button horizontally */
 }
+.order-box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    height:700px;
+    width:500px;
+}
+
+.order-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.signup-text {
+    margin-top: 1rem;
+}
 
 
