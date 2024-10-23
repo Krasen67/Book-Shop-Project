@@ -25,6 +25,14 @@ namespace LogicLayer
         {
            return _userDBManager.GetUserByUsername(username);
         }
+        public User GetUserById(int userId)
+        {
+            return _userDBManager.GetUserById(userId);
+        }
+        public void InsertUserAddress(int userId, string address)
+        {
+            _userDBManager.InsertUserAddress(userId,address);
+        }
 
     }
 }

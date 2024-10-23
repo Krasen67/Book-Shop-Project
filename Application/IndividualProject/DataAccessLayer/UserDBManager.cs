@@ -80,6 +80,76 @@ namespace DataAccessLayer
 
             return user; 
         }
+        public User GetUserById(int userId)
+        {
+            User user = null; // Initialize user to null
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Select the user details based on the user_id
+                    string query = @"SELECT user_id, username, email, password, address 
+                             FROM [user] WHERE user_id = @userId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@userId", userId);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                int id = int.Parse(reader["user_id"].ToString());
+                                string username = reader["username"].ToString();
+                                string email = reader["email"].ToString();
+                                string password = reader["password"].ToString();
+                                string address = reader["address"].ToString(); // Retrieve the address
+
+                                user = new User(id, username, email, password, address);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            return user;
+        }
+        public void InsertUserAddress(int userId, string address)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Update the user's address
+                    string query = @"UPDATE [user] 
+                             SET address = @Address 
+                             WHERE user_id = @UserId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Add parameters to prevent SQL injection
+                        command.Parameters.AddWithValue("@Address", address);
+                        command.Parameters.AddWithValue("@UserId", userId);
+
+                        // Execute the update query
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
 
     }
 }

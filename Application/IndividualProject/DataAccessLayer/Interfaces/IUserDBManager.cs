@@ -11,5 +11,7 @@ namespace DataAccessLayer.Interfaces
     {
         public void InsertUser(string username,string email,string hashedPassword);
         public User GetUserByUsername(string username);
+        public User GetUserById(int userId);
+        public void InsertUserAddress(int userId, string address);
     }
 }
