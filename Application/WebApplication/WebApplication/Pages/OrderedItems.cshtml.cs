@@ -10,6 +10,11 @@ namespace WebApplication.Pages
     public class OrderedItemsModel : PageModel
     {
         public List<Product> orderedItems {  get; set; }
+        
+        public OrderedItemsModel()
+        {
+            orderedItems = new List<Product>();
+        }
         public void OnGet()
         {
             FillList();
@@ -30,7 +35,7 @@ namespace WebApplication.Pages
 
             foreach (int productId in orderedItemsId)
             {
-                //orderedItems.Add(productManager.GetProductById(productId));
+                orderedItems.Add(productManager.GetProductById(productId));
             }
         }
     }
