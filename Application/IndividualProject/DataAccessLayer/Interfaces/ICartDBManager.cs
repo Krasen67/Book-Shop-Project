@@ -13,5 +13,6 @@ namespace DataAccessLayer.Interfaces
         public void RemoveProductFromCart(int userId, int productId);
         public int GetProductQuantityById(int userId, int productId);
         public void AddQuantityToProduct(int userId, int productId, int quantityToAdd);
+        public void DeleteProductFromCart(int userId, int productId);
     }
 }

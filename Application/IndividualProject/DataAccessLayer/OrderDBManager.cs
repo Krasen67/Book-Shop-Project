@@ -21,8 +21,8 @@ namespace DataAccessLayer
 
                     // Insert into Orders table
                     string query = @"INSERT INTO [order] (user_id, address) 
-                                     VALUES (@userId, @address);
-                                     SELECT SCOPE_IDENTITY();"; 
+                             VALUES (@userId, @address);
+                             SELECT SCOPE_IDENTITY();";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -32,10 +32,15 @@ namespace DataAccessLayer
                         // Execute the insert command and get the new order ID
                         int newOrderId = Convert.ToInt32(command.ExecuteScalar());
 
-                        // Insert each product into the OrderItems table
-                        foreach (Product product in order.GetProducts())
+                        // Insert each product into the OrderItems table using the quantities from the order
+                        List<Product> products = order.GetProducts();
+                        List<int> quantities = order.GetQuantityOfProducts();
+
+                        for (int i = 0; i < products.Count; i++)
                         {
-                            InsertOrderItem(newOrderId, product.GetId(), product.GetQuantity(), connection);
+                            Product product = products[i];
+                            int quantity = quantities[i]; // Get the correct quantity for this product
+                            InsertOrderItem(newOrderId, product.GetId(), quantity, connection);
                         }
                     }
                 }
@@ -52,7 +57,7 @@ namespace DataAccessLayer
             try
             {
                 // Insert into OrderItems table
-                string query = @"INSERT INTO OrderItems (order_id, product_id, quantity) 
+                string query = @"INSERT INTO orderItem (order_id, product_id, quantity) 
                                  VALUES (@orderId, @productId, @quantity);";
 
                 using (SqlCommand command = new SqlCommand(query, connection))

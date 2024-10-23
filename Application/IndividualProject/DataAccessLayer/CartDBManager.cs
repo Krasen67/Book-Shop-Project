@@ -175,5 +175,38 @@ namespace DataAccessLayer
                 throw new Exception("An error occurred while adding quantity to the product.", ex);
             }
         }
+        public void DeleteProductFromCart(int userId, int productId)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Query to delete the row with the specified user_id and product_id
+                    string query = @"DELETE FROM cart WHERE user_id = @UserId AND product_id = @ProductId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", userId);
+                        command.Parameters.AddWithValue("@ProductId", productId);
+
+                        // Execute the delete command
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected == 0)
+                        {
+                            throw new Exception("No product found with the specified user_id and product_id.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle exceptions (log, rethrow, etc.)
+                throw new Exception("An error occurred while deleting the product from the cart.", ex);
+            }
+        }
+
     }
 }

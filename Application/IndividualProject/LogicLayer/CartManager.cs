@@ -36,5 +36,10 @@ namespace LogicLayer
         {
             _cartDBManager.AddQuantityToProduct(userId, productId, quantityToAdd);
         }
+        public void DeleteProductFromCart(int userId, int productId)
+        {
+            _cartDBManager.DeleteProductFromCart(userId, productId);
+        }
+
     }
 }
