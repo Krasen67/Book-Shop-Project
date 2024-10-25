@@ -33,6 +33,10 @@ namespace LogicLayer
         {
             _userDBManager.InsertUserAddress(userId,address);
         }
+        public void UpdateUserDetails(int userId, string newUsername, string newEmail, string newAddress)
+        {
+            _userDBManager.UpdateUserDetails(userId,newUsername,newEmail,newAddress);
+        }
 
     }
 }

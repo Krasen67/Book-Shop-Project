@@ -150,6 +150,38 @@ namespace DataAccessLayer
                 Console.WriteLine(ex.Message);
             }
         }
+        public void UpdateUserDetails(int userId, string newUsername, string newEmail, string newAddress)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
 
+                    // Update the user's username, email, and address
+                    string query = @"UPDATE [user]
+                                     SET username = @NewUsername,
+                                         email = @NewEmail,
+                                         address = @NewAddress
+                                     WHERE user_id = @UserId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Add parameters to prevent SQL injection
+                        command.Parameters.AddWithValue("@NewUsername", newUsername);
+                        command.Parameters.AddWithValue("@NewEmail", newEmail);
+                        command.Parameters.AddWithValue("@NewAddress", newAddress);
+                        command.Parameters.AddWithValue("@UserId", userId);
+
+                        // Execute the update query
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
     }
 }

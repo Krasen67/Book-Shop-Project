@@ -263,19 +263,49 @@ p {
     width: 500px;
     margin: 0 auto;
     margin-top: 40px;
-    text-align: center;
+    text-align: left;
 }
-/* Styling for the eye icon */
-.toggle-password {
-    position: absolute;
-    right: 10px;
-    top: 50%;
-    transform: translateY(-50%);
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: #6c757d;
+
+.form-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
 }
+
+.position-relative .d-flex {
+    display: flex;
+    align-items: center;
+}
+
+#togglePassword {
+    padding: 0;
+    color: #007bff;
+    text-decoration: none;
+}
+
+    #togglePassword:hover {
+        text-decoration: underline;
+    }
+#profileTXT{
+    text-align:center;
+}
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top:135px;
+    
+}
+.login-div {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    width: 600px;
+    height: 420px;
+}
+
 
 
 
