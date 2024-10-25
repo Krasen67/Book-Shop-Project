@@ -255,9 +255,28 @@ p {
 .form-group {
     margin-bottom: 1rem;
 }
-
-.signup-text {
-    margin-top: 1rem;
+.profile-container {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+    width: 500px;
+    margin: 0 auto;
+    margin-top: 40px;
+    text-align: center;
 }
+/* Styling for the eye icon */
+.toggle-password {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #6c757d;
+}
+
+
 
 
