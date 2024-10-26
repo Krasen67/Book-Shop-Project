@@ -8,8 +8,8 @@ var builder = Microsoft.AspNetCore.Builder.WebApplication.CreateBuilder(args);
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
-        options.LoginPath = new PathString("/Error");
-        options.AccessDeniedPath = new PathString("/Error");
+        options.LoginPath = new PathString("/AccessDenied");
+        options.AccessDeniedPath = new PathString("/AccessDenied");
     });
 
 // Add services to the container.

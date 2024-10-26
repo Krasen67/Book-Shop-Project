@@ -3,6 +3,13 @@
 @{
 }
 
+@if (ViewData["Message"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @ViewData["Message"]
+    </div>
+}
+
 <div class="cart-layout">
     <div class="cart-items-section">
         @if (Model.products != null && Model.products.Count > 0)
@@ -30,19 +37,18 @@
             <p>Your cart is empty.</p> 
         }
     </div>
-
     <div class="cart-summary-section">
         @if (Model.products == null || Model.products.Count == 0)
         {
-            <p>No items in the cart</p> 
+            <p>No items in the cart</p>
         }
         else
         {
             <p>Total Items: @Model.quantityOfAllProducts</p>
-@*          <p>Total Price: @Model.products.Sum(p => p.GetPrice() * p.GetQuantity())</p>
- *@         <form method="post">
+            <p>Total Price: @* @Model.products.Sum(p => p.GetPrice() * p.GetQuantity()) *@</p>
+            <div class="FinalizeOrderbutton-container">
                 <button asp-page-handler="FinalizeOrder" type="submit" class="btn btn-success">Finalize order</button>
-            </form>
-     }
+            </div>
+        }
     </div>
 </div>

@@ -73,7 +73,7 @@ namespace DataAccessLayer
 
         private void InsertAudioBook(int productId, AudioBook audioBook, SqlConnection connection)
         {
-            string query = @"INSERT INTO audiobook (audioBook_id, narrator, duration)
+            string query = @"INSERT INTO audioBook (audioBook_id, narrator, duration)
                       VALUES (@audioBookID, @narrator, @duration);";
 
             using (SqlCommand command = new SqlCommand(query, connection))

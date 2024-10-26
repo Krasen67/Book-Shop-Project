@@ -38,6 +38,8 @@ namespace WebApplication.Pages
                 cartManager.AddQuantityToProduct(userID, id, quantity);
             }
 
+            ViewData["Message"] = "Product added to the cart successfully!";
+
             return Page();
         }
         public void GetAudioBook(int id)

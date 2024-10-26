@@ -1,12 +1,14 @@
 using DataAccessLayer;
 using EntityClassesLayer;
 using LogicLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
 
 namespace WebApplication.Pages
 {
+    [Authorize]
     public class CartModel : PageModel
     {
         public List<Product> products { get; set; }
@@ -52,7 +54,8 @@ namespace WebApplication.Pages
             cartManager.RemoveProductFromCart(userID, id);
 
 
-
+            ViewData["Message"] = "Product removed from the cart successfully!";
+            OnGet();
             return Page();
         }
         public IActionResult OnPostFinalizeOrder()

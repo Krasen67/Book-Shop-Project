@@ -6,26 +6,53 @@
     <link rel="stylesheet" href="~/css/site.css">
     <title>@Model.audioBook.GetTitle()</title>
 </head>
+
+@if (ViewData["Message"] != null)
+{
+    <div class="alert alert-success" role="alert">
+        @ViewData["Message"]
+    </div>
+}
+
 <body>
-    <div class="container">
-        <h1>@Model.audioBook.GetTitle()</h1>
-        <h2>Author: @Model.audioBook.GetAuthor()</h2>
-        <div class="col-md-6 d-flex align-items-center">
-            <img src="https://placehold.co/600x400" alt="Placeholder image" class="img-fluid me-3" />
-            <div class="button-container d-flex flex-column" style="flex-grow: 1;">
+    <h1>@Model.audioBook.GetTitle()</h1>
+    <h2>Author: @Model.audioBook.GetAuthor()</h2>
+    <div class="product-detail-layout d-flex">
+        <!-- Image container -->
+        <div class="image-container me-4">
+            <img src="https://placehold.co/600x400" alt="Placeholder image" class="img-fluid" />
+        </div>
+
+        <div class="product-info d-flex flex-column flex-grow-1">
+            <div class="price-container mb-3">
                 <p id="priceTXT" class="price-text">Price: @Model.audioBook.GetPrice() €</p>
-                <p id="availabilityTXT" class="availability-text">Availability: @Model.audioBook.GetAvailiabilityAsString()</p>
+            </div>
+
+            <div class="availability-container mb-3">
+                <p id="availavilityTXT" class="availability-text">Availability: @Model.audioBook.GetAvailiabilityAsString()</p>
+            </div>
+
+            <div class="button-container">
                 <form method="post">
-                    <input type="hidden" name="audioBookId" value="@Model.audioBook.GetId()" />
-                    <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg mt-2">Buy</button>
+                    <input type="hidden" name="id" value="@Model.audioBook.GetId()" />
+                    <div class="dropdown-container mb-3">
+                        <select id="quantityDropdown" name="quantity" class="form-select" required>
+                            <option value="" disabled selected>Quantity</option>
+                            @for (int i = 1; i <= 10; i++)
+                            {
+                                <option value="@i">@i</option>
+                            }
+                        </select>
+                    </div>
+                    <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg">Buy</button>
                 </form>
             </div>
         </div>
+    </div>
 
         <h4>Main characteristics:</h4>
         <p>Genres: @Model.audioBook.GetGenres()</p>
         <p>Description: @Model.audioBook.GetDescription()</p>
         <p>Narrator: @Model.audioBook.GetNarrator()</p>
         <p>Duration: @Model.audioBook.GetDuration()</p>
-    </div>
 </body>

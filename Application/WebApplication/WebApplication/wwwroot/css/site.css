@@ -179,6 +179,7 @@ p {
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
+
 .remove-btn {
     position: absolute;
     bottom: 10px;
@@ -236,20 +237,29 @@ p {
     display: flex;
     justify-content: center; /* Center the dropdown and button horizontally */
 }
-.order-box {
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    height:700px;
-    width:500px;
+.order-wrapper {
+    display: flex; /* Use flexbox for alignment */
+    justify-content: center; /* Center the order box */
+    margin: 20px; /* Margin around the order wrapper */
 }
 
-.order-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+.order-box {
+    padding: 20px;
+    margin: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 0.5rem;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    width: auto; /* Allow the width to adjust automatically */
+    max-width: 600px; /* Optional: Set a maximum width */
+    text-align: center; /* Center-align text */
+}
+    .order-box h3, .order-box p {
+        color: #3D246C; /* Change to your desired color */
+    }
+.table {
+    width: 100%; /* Full width for tables */
+    margin-bottom: 20px; /* Spacing between tables */
 }
 
 .form-group {
@@ -305,6 +315,277 @@ p {
     width: 600px;
     height: 420px;
 }
+h6 {
+    color: #3D246C;
+    text-align: center;
+    font-family: "Verdana, Geneva, Tahoma, sans-serif";
+    text-align: center;
+    font-size: 100px;
+}
+.order-row {
+    display: flex;
+    align-items: center; /* Center text and loader vertically */
+    justify-content: center; /* Center the entire row horizontally */
+    gap: 10px; /* Space between text and loader */
+    padding: 10px; /* Optional padding for spacing within the container */
+    margin-top: 230px;
+}
+
+
+.loader {
+    width: 80px; /* Increase width for bigger dots */
+    height: 40px; /* Increase height for bigger dots */
+    aspect-ratio: 2; /* Maintain aspect ratio */
+    --_g: no-repeat radial-gradient(circle closest-side, #3D246C 90%, #0000); /* Change dot color to red */
+    background: var(--_g) 0% 50%, var(--_g) 50% 50%, var(--_g) 100% 50%;
+    background-size: calc(100% / 3 * 2 + 80px) 50%; /* Increase space between dots */
+    animation: l3 1s infinite linear;
+}
+
+
+@keyframes l3 {
+    20% {
+        background-position: 0% 0%, 50% 50%,100% 50%
+    }
+
+    40% {
+        background-position: 0% 100%, 50% 0%,100% 50%
+    }
+
+    60% {
+        background-position: 0% 50%, 50% 100%,100% 0%
+    }
+
+    80% {
+        background-position: 0% 50%, 50% 50%,100% 100%
+    }
+}
+
+.TruckLoader {
+    position: relative;
+    width: 150px;
+    height: 40px;
+    background: #444;
+    animation: put-put 2s infinite, move-truck 10s infinite;
+    background-size: 100% auto;
+    border-radius: 4px;
+    -webkit-box-reflect: below 15px -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(0.1, transparent), to(rgba(255, 255, 255, 0.1)));
+}
+
+    .TruckLoader:before,
+    .TruckLoader:after {
+        content: '';
+        display: block;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #fff;
+        background: #333;
+        position: absolute;
+        bottom: -10px;
+    }
+
+    .TruckLoader:before {
+        left: 6px; /* Left wheel */
+    }
+
+    .TruckLoader:after {
+        right: 6px; /* Right wheel */
+    }
+
+.TruckLoader-cab {
+    position: absolute;
+    right: -30px; /* Right positioning */
+    bottom: 0;
+    width: 30px; /* Adjusted width */
+    height: 25px;
+    background: #333;
+    border-radius: 20% 0 0 20%; /* Adjusted to create a front */
+    transform: scaleX(-1); /* Flipped to face the right direction */
+    -webkit-box-reflect: below 15px -webkit-gradient(linear, left top, left bottom, from(transparent), color-stop(0.1, transparent), to(rgba(255, 255, 255, 0.1)));
+}
+
+    .TruckLoader-cab:before,
+    .TruckLoader-cab:after {
+        position: absolute;
+        content: '';
+        display: block;
+        background: #333;
+    }
+
+    .TruckLoader-cab:before {
+        width: 10px; /* Adjusted width */
+        height: 15px;
+        top: -15px;
+        right: 0;
+        border-radius: 100% 0 0 0;
+    }
+
+    .TruckLoader-cab:after {
+        /* Make the front wheel match the back wheels */
+        width: 16px; /* Same size as back wheels */
+        height: 16px; /* Same size as back wheels */
+        border: 2px solid #fff; /* Add border like back wheels */
+        background: #333;
+        position: absolute;
+        left: 5px;
+        bottom: -10px;
+        border-radius: 50%; /* Make it round */
+    }
+
+.TruckLoader-smoke {
+    position: absolute;
+    content: '';
+    display: block;
+    width: 10px;
+    height: 10px;
+    left: -1px; /* Adjusted for left positioning */
+    bottom: -5px;
+    border-radius: 50%;
+    background: #333;
+    animation: smoke-1 2s infinite;
+}
+
+    .TruckLoader-smoke:after {
+        animation: smoke-2 3s infinite;
+    }
+
+    .TruckLoader-smoke:before {
+        animation: smoke-3 4s infinite;
+    }
+
+@-webkit-keyframes put-put {
+    0% {
+        margin-top: 0px;
+        height: 50px;
+    }
+
+    5% {
+        margin-top: -2px;
+        height: 52px;
+    }
+
+    20% {
+        margin-top: -1px;
+        height: 50px;
+    }
+
+    35% {
+        margin-top: 1px;
+        height: 49px;
+    }
+
+    40% {
+        margin-top: -1px;
+        height: 51px;
+    }
+
+    60% {
+        margin-top: 1px;
+        height: 49px;
+    }
+
+    75% {
+        margin-top: 0px;
+        height: 50px;
+    }
+
+    80% {
+        margin-top: -4px;
+        height: 52px;
+    }
+
+    100% {
+        margin-top: 1px;
+        height: 49px;
+    }
+}
+
+@-webkit-keyframes smoke-1 {
+    0% {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        left: -30px; /* Adjusted for left movement */
+        bottom: 5px;
+        width: 30px;
+        height: 30px;
+        opacity: 0;
+    }
+}
+
+@-webkit-keyframes smoke-2 {
+    0% {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        left: -60px; /* Adjusted for left movement */
+        bottom: 8px;
+        width: 25px;
+        height: 25px;
+        opacity: 0;
+    }
+}
+
+@-webkit-keyframes smoke-3 {
+    0% {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.9;
+    }
+
+    100% {
+        left: -40px; /* Adjusted for left movement */
+        bottom: 2px;
+        width: 35px;
+        height: 35px;
+        opacity: 0;
+    }
+}
+
+@-webkit-keyframes move-truck {
+    0% {
+        margin-left: -150px; /* Start off-screen left */
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        margin-left: 45%; /* Move to the center */
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        margin-left: 100%; /* Move off-screen right */
+        opacity: 0;
+    }
+}
+.FinalizeOrderbutton-container {
+    display: flex;
+    justify-content: flex-start; /* Align to the left */
+    margin-top: 20px; /* Space above the button */
+    text-align: center; /* Centering text inside */
+    margin-top:100px;
+}
+
 
 
 

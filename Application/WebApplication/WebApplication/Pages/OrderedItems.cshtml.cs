@@ -2,6 +2,7 @@ using DataAccessLayer;
 using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
 using LogicLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
@@ -9,6 +10,7 @@ using System.Security.Claims;
 
 namespace WebApplication.Pages
 {
+    [Authorize]
     public class OrderedItemsModel : PageModel
     {
         public List<Product> orderedItems {  get; set; }= new List<Product>();
@@ -54,7 +56,7 @@ namespace WebApplication.Pages
                 cartManager.DeleteProductFromCart(userID, product);
             }
 
-            return Page();
+            return RedirectToPage("OrderIsComing");
         }
         private void FillList()
         {

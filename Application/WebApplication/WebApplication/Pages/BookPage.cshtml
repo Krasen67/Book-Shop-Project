@@ -7,7 +7,7 @@
 
 @if (ViewData["Message"] != null)
 {
-    <div class="alert alert-danger custom-alert" role="alert">
+    <div class="alert alert-success" role="alert">
         @ViewData["Message"]
     </div>
 }
@@ -32,7 +32,7 @@
 
             <div class="button-container">
                 <form method="post">
-                    <input type="hidden" name="bookId" value="@Model.book.GetId()" />
+                    <input type="hidden" name="id" value="@Model.book.GetId()" />
                     <div class="dropdown-container mb-3">
                         <select id="quantityDropdown" name="quantity" class="form-select" required>
                             <option value="" disabled selected>Quantity</option>
