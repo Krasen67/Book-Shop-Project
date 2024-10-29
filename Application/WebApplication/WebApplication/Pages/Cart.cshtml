@@ -46,9 +46,12 @@
         {
             <p>Total Items: @Model.quantityOfAllProducts</p>
             <p>Total Price: @* @Model.products.Sum(p => p.GetPrice() * p.GetQuantity()) *@</p>
-            <div class="FinalizeOrderbutton-container">
-                <button asp-page-handler="FinalizeOrder" type="submit" class="btn btn-success">Finalize order</button>
-            </div>
+            <form method="post">
+                <div class="FinalizeOrderbutton-container">
+                    <button asp-page-handler="FinalizeOrder" type="submit" class="btn btn-success">Finalize order</button>
+                </div>
+            </form>
+
         }
     </div>
 </div>
