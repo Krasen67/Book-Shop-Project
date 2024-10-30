@@ -13,6 +13,12 @@
         @ViewData["Message"]
     </div>
 }
+@if (ViewData["Error"] != null)
+{
+    <div class="alert alert-danger custom-alert" role="alert">
+        @ViewData["Error"]
+    </div>
+}
 
 <body>
     <h1>@Model.audioBook.GetTitle()</h1>

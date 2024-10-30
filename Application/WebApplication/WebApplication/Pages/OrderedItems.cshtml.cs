@@ -32,31 +32,35 @@ namespace WebApplication.Pages
         public IActionResult OnPostPlaceORder()
         {
             FillList();
-
-            OrderDBManager orderDBManager = new OrderDBManager();
-            OrderManager orderManager = new OrderManager(orderDBManager);
-
-            UserDBManager userDBManager = new UserDBManager();
-            UserManager userManager = new UserManager(userDBManager);
-
-            CartDBManager cartDBManager = new CartDBManager();
-            CartManager cartManager = new CartManager(cartDBManager);
-
-            var userIdClaim = User.FindFirstValue("ID");
-            int userID = int.Parse(userIdClaim);
-
-            userManager.InsertUserAddress(userID, address);
-
-            Order order = new Order(userID, orderedItems,quantitiesOfProducts, address);
-
-            orderManager.InsertOrder(order);
-
-            foreach (var product in productIds)
+            if (orderedItems.Count == 0)
             {
-                cartManager.DeleteProductFromCart(userID, product);
+                ViewData["BackendError"] = "You dont have any items in the cart.";
+                return Page();
             }
+                OrderDBManager orderDBManager = new OrderDBManager();
+                OrderManager orderManager = new OrderManager(orderDBManager);
 
-            return RedirectToPage("OrderIsComing");
+                UserDBManager userDBManager = new UserDBManager();
+                UserManager userManager = new UserManager(userDBManager);
+
+                CartDBManager cartDBManager = new CartDBManager();
+                CartManager cartManager = new CartManager(cartDBManager);
+
+                var userIdClaim = User.FindFirstValue("ID");
+                int userID = int.Parse(userIdClaim);
+
+                userManager.InsertUserAddress(userID, address);
+
+                Order order = new Order(userID, orderedItems, quantitiesOfProducts, address);
+
+                orderManager.InsertOrder(order);
+
+                foreach (var product in productIds)
+                {
+                    cartManager.DeleteProductFromCart(userID, product);
+                }
+
+                return RedirectToPage("OrderIsComing");
         }
         private void FillList()
         {

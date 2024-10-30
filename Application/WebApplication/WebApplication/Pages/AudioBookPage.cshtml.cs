@@ -27,7 +27,15 @@ namespace WebApplication.Pages
             CartManager cartManager = new CartManager(cartDBManager);
 
             var userIdClaim = User.FindFirstValue("ID");
-            int userID = int.Parse(userIdClaim);
+            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userID))
+            {
+                ViewData["Error"] = "You need to be logged in to an account to buy a product!";
+                return Page();
+            }
+            else
+            {
+                userID = int.Parse(userIdClaim);
+            }
 
             if (cartManager.GetProductsByUserId(userID).Count == 0)
             {
