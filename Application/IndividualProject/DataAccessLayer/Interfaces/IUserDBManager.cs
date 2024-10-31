@@ -14,5 +14,6 @@ namespace DataAccessLayer.Interfaces
         public User GetUserById(int userId);
         public void InsertUserAddress(int userId, string address);
         public void UpdateUserDetails(int userId, string newUsername, string newEmail, string newAddress);
+        public List<User> GetAllUsers();
     }
 }

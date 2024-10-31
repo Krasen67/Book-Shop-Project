@@ -183,5 +183,42 @@ namespace DataAccessLayer
                 Console.WriteLine(ex.Message);
             }
         }
+        public List<User> GetAllUsers()
+        {
+            List<User> users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    string query = @"SELECT user_id, username, email, password, address FROM [user];";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = int.Parse(reader["user_id"].ToString());
+                                string username = reader["username"].ToString();
+                                string email = reader["email"].ToString();
+                                string password = reader["password"].ToString();
+                                string address = reader["address"].ToString();
+
+                                users.Add(new User(id, username, email, password, address));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+
+            return users;
+        }
     }
 }

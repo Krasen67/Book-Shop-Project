@@ -37,6 +37,10 @@ namespace LogicLayer
         {
             _userDBManager.UpdateUserDetails(userId,newUsername,newEmail,newAddress);
         }
+        public List<User> GetAllUsers()
+        {
+            return _userDBManager.GetAllUsers();
+        }
 
     }
 }
