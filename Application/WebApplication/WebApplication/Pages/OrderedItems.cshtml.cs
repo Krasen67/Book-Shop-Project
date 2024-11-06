@@ -44,7 +44,7 @@ namespace WebApplication.Pages
                 UserManager userManager = new UserManager(userDBManager);
 
                 CartDBManager cartDBManager = new CartDBManager();
-                CartManager cartManager = new CartManager(cartDBManager);
+                Cart cartManager = new Cart(cartDBManager);
 
                 var userIdClaim = User.FindFirstValue("ID");
                 int userID = int.Parse(userIdClaim);
@@ -65,7 +65,7 @@ namespace WebApplication.Pages
         private void FillList()
         {
             CartDBManager cartDBManager = new CartDBManager();
-            CartManager cartManager = new CartManager(cartDBManager);
+            Cart cartManager = new Cart(cartDBManager);
 
 
             var userIdClaim = User.FindFirstValue("ID");

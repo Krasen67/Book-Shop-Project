@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Interfaces
 {
-    public interface IAccountServiceDBManager
+    public interface ICredentialServiceDBManager
     {
         public bool CheckNameExistance(string name);
         public string GetPasswordByUsername(string name);

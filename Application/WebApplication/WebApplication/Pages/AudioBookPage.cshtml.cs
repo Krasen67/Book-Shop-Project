@@ -24,7 +24,7 @@ namespace WebApplication.Pages
         {
             GetAudioBook(id);
             CartDBManager cartDBManager = new CartDBManager();
-            CartManager cartManager = new CartManager(cartDBManager);
+            Cart cartManager = new Cart(cartDBManager);
 
             var userIdClaim = User.FindFirstValue("ID");
             if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userID))

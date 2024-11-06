@@ -14,7 +14,7 @@ namespace DesktopApplication
 {
     public partial class LogIn : Form
     {
-        private AccountService accountService=new AccountService(new AccountServiceDBManager());
+        private CredentialService accountService=new CredentialService(new CredentialServiceDBManager());
         public LogIn()
         {
             InitializeComponent();

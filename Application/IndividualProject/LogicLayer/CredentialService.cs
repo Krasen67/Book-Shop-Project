@@ -9,11 +9,11 @@ using EntityClassesLayer;
 
 namespace LogicLayer
 {
-    public class AccountService
+    public class CredentialService
     {
-        IAccountServiceDBManager dbManager;
+        ICredentialServiceDBManager dbManager;
 
-        public AccountService(IAccountServiceDBManager accountServiceDBManager) 
+        public CredentialService(ICredentialServiceDBManager accountServiceDBManager) 
         { 
             dbManager = accountServiceDBManager;
         }

@@ -80,67 +80,37 @@ namespace EntityClassesLayer
                     throw new InvalidPropertiesException("Invalid genre provided.");
             }
         }
-
-        private void CheckTitle(string title)
+        public virtual void CheckProperties(string title,string author,string description,string availbility,
+            decimal price,string genre,int quantity)
         {
             if (string.IsNullOrEmpty(title))
             {
                 throw new InvalidPropertiesException("Title cant be empty.");
             }
-        }
-        private void CheckAuthor(string author)
-        {
             if (string.IsNullOrEmpty(author))
             {
                 throw new InvalidPropertiesException("Author cant be empty.");
             }
-        }
-        private void CheckDescription(string description)
-        {
             if (string.IsNullOrEmpty(description))
             {
                 throw new InvalidPropertiesException("Description cant be empty");
             }
-        }
-        private void CheckAvailability(string available)
-        {
-            if (string.IsNullOrEmpty(available))
+            if (string.IsNullOrEmpty(availbility))
             {
                 throw new InvalidPropertiesException("Availiability cant be empty");
             }
-        }
-        private void CheckPrice(decimal price)
-        {
-            if(price <= 0)
+            if (price <= 0)
             {
                 throw new InvalidPropertiesException("Price cant be less or equal to 0");
             }
-        }
-        private void CheckGenre(string genre)
-        {
             if (string.IsNullOrEmpty(genre))
             {
                 throw new InvalidPropertiesException("Genre cant be empty");
             }
-        }
-        private void CheckQuantity(int quantity)
-        {
             if (quantity <= 0)
             {
                 throw new InvalidPropertiesException("Quantity cant be less or equa to 0");
             }
-        }
-
-        public virtual void CheckProperties(string title,string author,string description,string availbility,
-            decimal price,string genre,int quantity)
-        {
-            CheckTitle(title);
-            CheckAuthor(author);
-            CheckDescription(description);
-            CheckAvailability(availbility);
-            CheckPrice(price);
-            CheckGenre(genre);
-            CheckQuantity(quantity);
         }
 
         public int? GetId() 

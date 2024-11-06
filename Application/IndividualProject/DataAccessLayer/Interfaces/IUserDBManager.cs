@@ -9,11 +9,11 @@ namespace DataAccessLayer.Interfaces
 {
     public interface IUserDBManager
     {
-        public void InsertUser(string username,string email,string hashedPassword);
+        public void InsertUser(User user);
         public User GetUserByUsername(string username);
         public User GetUserById(int userId);
         public void InsertUserAddress(int userId, string address);
-        public void UpdateUserDetails(int userId, string newUsername, string newEmail, string newAddress);
+        public void UpdateUserDetails(User user);
         public List<User> GetAllUsers();
     }
 }

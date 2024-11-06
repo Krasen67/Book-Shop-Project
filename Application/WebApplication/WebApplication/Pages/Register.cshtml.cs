@@ -23,7 +23,7 @@ namespace WebApplication.Pages
             else
             {
                 UserManager userManager = new UserManager(new UserDBManager());
-                AccountService accountService = new AccountService(new AccountServiceDBManager());
+                CredentialService accountService = new CredentialService(new CredentialServiceDBManager());
 
 
                 bool isUsernameExists = accountService.CheckUsernameExistance(User.username);
@@ -32,7 +32,10 @@ namespace WebApplication.Pages
                 if (!isUsernameExists && !isEmailExists)
                 {
                     string password = accountService.HashPassword(User.password);
-                    userManager.InsertUser(User.username, User.email, password);
+
+                    User user = new User(User.username,password,User.email);
+
+                    userManager.InsertUser(user);
 
                     TempData["SuccessMessage"] = "Registration successful! Please log in.";
                     return new RedirectToPageResult("/LogIn");

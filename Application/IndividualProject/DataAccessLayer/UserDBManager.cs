@@ -11,7 +11,7 @@ namespace DataAccessLayer
 {
     public class UserDBManager : IUserDBManager
     {
-        public void InsertUser(string username,string email, string hashedPassword)
+        public void InsertUser(User user)
         {
             try
             {
@@ -26,9 +26,9 @@ namespace DataAccessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         // Use the properties of the User object to add parameters
-                        command.Parameters.AddWithValue("@username", username);
-                        command.Parameters.AddWithValue("@Email", email);
-                        command.Parameters.AddWithValue("@Password", hashedPassword);
+                        command.Parameters.AddWithValue("@username", user.GetUsername());
+                        command.Parameters.AddWithValue("@Email", user.GetEmail());
+                        command.Parameters.AddWithValue("@Password", user.GetPassword());
 
                         // Execute the query and get the inserted user's ID
                        command.ExecuteScalar();
@@ -150,7 +150,7 @@ namespace DataAccessLayer
                 Console.WriteLine(ex.Message);
             }
         }
-        public void UpdateUserDetails(int userId, string newUsername, string newEmail, string newAddress)
+        public void UpdateUserDetails(User user)
         {
             try
             {
@@ -168,10 +168,10 @@ namespace DataAccessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         // Add parameters to prevent SQL injection
-                        command.Parameters.AddWithValue("@NewUsername", newUsername);
-                        command.Parameters.AddWithValue("@NewEmail", newEmail);
-                        command.Parameters.AddWithValue("@NewAddress", newAddress);
-                        command.Parameters.AddWithValue("@UserId", userId);
+                        command.Parameters.AddWithValue("@NewUsername", user.GetUsername());
+                        command.Parameters.AddWithValue("@NewEmail", user.GetEmail());
+                        command.Parameters.AddWithValue("@NewAddress",user.GetAddress());
+                        command.Parameters.AddWithValue("@UserId", user.getId());
 
                         // Execute the update query
                         command.ExecuteNonQuery();

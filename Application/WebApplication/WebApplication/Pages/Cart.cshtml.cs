@@ -28,7 +28,7 @@ namespace WebApplication.Pages
             int userID = int.Parse(userIdClaim);
 
             CartDBManager cartDBManager = new CartDBManager();
-            CartManager cartManager=new CartManager(cartDBManager);
+            Cart cartManager=new Cart(cartDBManager);
 
             productIds = cartManager.GetProductsByUserId(userID);
 
@@ -46,7 +46,7 @@ namespace WebApplication.Pages
         public IActionResult OnPostRemoveProduct(int id)
         {
             CartDBManager cartDBManager = new CartDBManager();
-            CartManager cartManager = new CartManager(cartDBManager);
+            Cart cartManager = new Cart(cartDBManager);
 
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);

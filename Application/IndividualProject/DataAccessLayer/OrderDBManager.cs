@@ -57,7 +57,7 @@ namespace DataAccessLayer
             try
             {
                 // Insert into OrderItems table
-                string query = @"INSERT INTO orderItem (order_id, product_id, quantity) 
+                string query = @"INSERT INTO orderProduct (order_id, product_id, quantity) 
                                  VALUES (@orderId, @productId, @quantity);";
 
                 using (SqlCommand command = new SqlCommand(query, connection))

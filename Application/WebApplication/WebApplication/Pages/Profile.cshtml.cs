@@ -31,8 +31,8 @@ namespace WebApplication.Pages
             UserDBManager userDBManager = new UserDBManager();
             UserManager userManager = new UserManager(userDBManager);
 
-            AccountServiceDBManager accountServiceDBManager = new AccountServiceDBManager();
-            AccountService accountService = new AccountService(accountServiceDBManager);
+            CredentialServiceDBManager accountServiceDBManager = new CredentialServiceDBManager();
+            CredentialService accountService = new CredentialService(accountServiceDBManager);
 
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
@@ -49,7 +49,8 @@ namespace WebApplication.Pages
 
             if (!isUsernameExists && !isEmailExists)
             {
-                userManager.UpdateUserDetails(userID, currentUser.username, currentUser.email, currentUser.address);
+                User user=new User(userID,currentUser.username,currentUser.email,currentUser.password);
+                userManager.UpdateUserDetails(user);
                 ViewData["SuccessMessage"] = "Credentials changed successfully!";
                 return Page();
             }

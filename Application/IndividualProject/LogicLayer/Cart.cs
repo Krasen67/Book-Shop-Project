@@ -7,11 +7,11 @@ using System.Threading.Tasks;
 
 namespace LogicLayer
 {
-    public class CartManager
+    public class Cart
     {
         ICartDBManager _cartDBManager;
 
-        public CartManager(ICartDBManager cartDBManager)
+        public Cart(ICartDBManager cartDBManager)
         {
             _cartDBManager = cartDBManager;
         }

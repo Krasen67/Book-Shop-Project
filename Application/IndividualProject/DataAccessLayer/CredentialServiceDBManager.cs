@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer
 {
-    public class AccountServiceDBManager : IAccountServiceDBManager
+    public class CredentialServiceDBManager : ICredentialServiceDBManager
     {
         public bool CheckNameExistance(string name)
         {

@@ -25,7 +25,7 @@ namespace WebApplication.Pages
             }
             else
             {
-                AccountService accountService=new AccountService(new AccountServiceDBManager());
+                CredentialService accountService=new CredentialService(new CredentialServiceDBManager());
                 UserManager userManager = new UserManager(new UserDBManager());
 
                 bool usernameExists = accountService.CheckUsernameExistance(User.username);

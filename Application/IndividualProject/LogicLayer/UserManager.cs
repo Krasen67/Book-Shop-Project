@@ -17,9 +17,9 @@ namespace LogicLayer
             _userDBManager = userDBManager;
         }
 
-        public void InsertUser(string username,string email,string hashedPassword)
+        public void InsertUser(User user)
         {
-            _userDBManager.InsertUser(username,email,hashedPassword);
+            _userDBManager.InsertUser(user);
         }
         public User GetUserByUsername(string username)
         {
@@ -33,9 +33,9 @@ namespace LogicLayer
         {
             _userDBManager.InsertUserAddress(userId,address);
         }
-        public void UpdateUserDetails(int userId, string newUsername, string newEmail, string newAddress)
+        public void UpdateUserDetails(User user)
         {
-            _userDBManager.UpdateUserDetails(userId,newUsername,newEmail,newAddress);
+            _userDBManager.UpdateUserDetails(user);
         }
         public List<User> GetAllUsers()
         {
