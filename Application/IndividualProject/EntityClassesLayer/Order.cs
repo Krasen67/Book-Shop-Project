@@ -11,6 +11,7 @@ namespace EntityClassesLayer
         private int userId;
         private List<Product> products;
         private List<int> quantityOfProducts;
+        private List<OrderedProducts> orderedProducts;
         private string address;
 
         public Order(int userId, List<Product> products,List<int> quantityOfProducts, string address)
