@@ -33,26 +33,25 @@ namespace DataAccessLayer
                         int newOrderId = Convert.ToInt32(command.ExecuteScalar());
 
                         // Insert each product into the OrderItems table using the quantities from the order
-                        List<Product> products = order.GetProducts();
-                        List<int> quantities = order.GetQuantityOfProducts();
 
-                        for (int i = 0; i < products.Count; i++)
+                        List<OrderedProducts>orderItems=order.GetOrderedProducts();
+
+                        foreach(OrderedProducts orderedProducts in orderItems)
                         {
-                            Product product = products[i];
-                            int quantity = quantities[i]; // Get the correct quantity for this product
-                            InsertOrderItem(newOrderId, product.GetId(), quantity, connection);
+                            InsertOrderItem(newOrderId,orderedProducts,connection);
                         }
+
+
                     }
                 }
             }
             catch (Exception ex)
             {
-                // Handle the exception (log it, rethrow it, etc.)
                 Console.WriteLine($"Error inserting order: {ex.Message}");
             }
         }
 
-        private void InsertOrderItem(int orderId, int? productId, int quantity, SqlConnection connection)
+        private void InsertOrderItem(int orderId, OrderedProducts orderedProducts, SqlConnection connection)
         {
             try
             {
@@ -63,8 +62,8 @@ namespace DataAccessLayer
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@orderId", orderId);
-                    command.Parameters.AddWithValue("@productId", productId);
-                    command.Parameters.AddWithValue("@quantity", quantity);
+                    command.Parameters.AddWithValue("@productId", orderedProducts.GetProduct().GetId());
+                    command.Parameters.AddWithValue("@quantity", orderedProducts.GetQuantity());
 
                     command.ExecuteNonQuery(); // Execute the insert command
                 }

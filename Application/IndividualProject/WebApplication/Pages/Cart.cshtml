@@ -12,20 +12,16 @@
 
 <div class="cart-layout">
     <div class="cart-items-section">
-        @if (Model.products != null && Model.products.Count > 0)
+        @if (Model.orderedProducts != null && Model.orderedProducts.Count > 0)
         {
-            for (int i = 0; i < Model.products.Count; i++)
+            @foreach (var product in Model.orderedProducts)
             {
-                var product = Model.products[i];
-                int productId = Model.productIds[i]; 
-                int quantity = Model.quantities[i];  
-
                 <div class="cart-item">
-                    <h3>@product.GetTitle()</h3>
-                    <p>Price: @product.GetPrice()</p>
-                    <p>Quantity: @quantity</p> 
+                    <h3>@product.GetProduct().GetTitle()</h3>
+                    <p>Price: @product.GetProduct().GetPrice()</p>
+                    <p>Quantity: @product.GetQuantity()</p>
                     <form method="post">
-                        <input type="hidden" name="id" value="@product.GetId()" />
+                        <input type="hidden" name="id" value="@product.GetProduct().GetId()" />
                         <button asp-page-handler="RemoveProduct" class="remove-btn" type="submit">Remove</button>
                     </form>
                 </div>
@@ -38,7 +34,7 @@
         }
     </div>
     <div class="cart-summary-section">
-        @if (Model.products == null || Model.products.Count == 0)
+        @if (Model.orderedProducts == null || Model.orderedProducts.Count == 0)
         {
             <p>No items in the cart</p>
         }

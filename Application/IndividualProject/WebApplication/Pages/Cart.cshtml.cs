@@ -11,37 +11,26 @@ namespace WebApplication.Pages
     [Authorize]
     public class CartModel : PageModel
     {
-        public List<Product> products { get; set; }
-        public List<int> productIds {  get; set; }
-        public List<int> quantities { get; set; }
+        public List<OrderedProducts> orderedProducts { get; set; }
         public int quantityOfAllProducts { get; set; }
 
         public CartModel() 
         {
-            products = new List<Product>();
-            productIds = new List<int>();
-            quantities = new List<int>();
+            orderedProducts = new List<OrderedProducts>();
         }
         public void OnGet()
         {
-            var userIdClaim = User.FindFirstValue("ID");
-            int userID = int.Parse(userIdClaim);
+             FillList();
 
-            CartDBManager cartDBManager = new CartDBManager();
-            Cart cartManager=new Cart(cartDBManager);
 
-            productIds = cartManager.GetProductsByUserId(userID);
-
-            foreach (int productId in productIds)
+            foreach (OrderedProducts product in orderedProducts)
             {
-                int quantity = cartManager.GetProductQuantityById(userID, productId);
-                quantities.Add(quantity);
+                int quantity = product.GetQuantity();
 
                 quantityOfAllProducts = quantityOfAllProducts + quantity;
             }
 
 
-            FillList();
         }
         public IActionResult OnPostRemoveProduct(int id)
         {
@@ -65,14 +54,13 @@ namespace WebApplication.Pages
 
         public void FillList()
         {
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
+            CartDBManager cartDBManager = new CartDBManager();
+            Cart cartManager = new Cart(cartDBManager);
 
-            foreach (int productId in productIds)
-            {
-                Product product= productManager.GetProductById(productId);
-                products.Add(product);  
-            }
+            var userIdClaim = User.FindFirstValue("ID");
+            int userID = int.Parse(userIdClaim);
+
+           orderedProducts=cartManager.GetProductsByUserId(userID);
         }
     }
 }

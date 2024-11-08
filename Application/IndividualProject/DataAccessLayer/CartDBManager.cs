@@ -39,9 +39,9 @@ namespace DataAccessLayer
                 throw new Exception("An error occurred while inserting to the cart.", ex);
             }
         }
-        public List<int> GetProductsByUserId(int userId)
+        public List<OrderedProducts> GetProductsByUserId(int userId)
         {
-            List<int> productIds = new List<int>();
+            List<OrderedProducts> orderedProducts = new List<OrderedProducts>();
 
             try
             {
@@ -49,8 +49,20 @@ namespace DataAccessLayer
                 {
                     connection.Open();
 
-                    // Query to retrieve product_ids by user_id from the cart table
-                    string query = @"SELECT product_id FROM cart WHERE user_id = @UserId;";
+                    string query = @"
+                    SELECT p.id, 
+                           p.title, 
+                           p.author, 
+                           p.description, 
+                           p.availability, 
+                           p.price, 
+                           p.genre, 
+                           p.quantity AS product_quantity, 
+                           c.quantity AS cart_quantity
+                    FROM [dbi529535_soloprj2].[dbo].[product] p
+                    INNER JOIN [dbi529535_soloprj2].[dbo].[cart] c 
+                        ON p.id = c.product_id
+                    WHERE c.user_id = @UserId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -60,8 +72,22 @@ namespace DataAccessLayer
                         {
                             while (reader.Read())
                             {
-                                // Assuming product_id is an integer
-                                productIds.Add(reader.GetInt32(0));
+                                Product product = new Product
+                                (
+                                    reader.GetInt32(0),      // product_id
+                                    reader.GetString(1),    // title
+                                    reader.GetString(2),         // author
+                                    reader.GetString(3),    // description
+                                    reader.GetString(4),  // availability
+                                    reader.GetDecimal(5),         // price
+                                    reader.GetString(6),          // genre
+                                    reader.GetInt32(7)         // product_quantity
+                                );
+
+                                int cartQuantity = reader.GetInt32(8); // cart_quantity
+
+                                OrderedProducts orderedProduct = new OrderedProducts(product, cartQuantity);
+                                orderedProducts.Add(orderedProduct);
                             }
                         }
                     }
@@ -69,11 +95,10 @@ namespace DataAccessLayer
             }
             catch (Exception ex)
             {
-                // Handle exceptions as needed (logging, rethrowing, etc.)
                 throw new Exception("An error occurred while retrieving products from the cart.", ex);
             }
 
-            return productIds;
+            return orderedProducts;
         }
         public void RemoveProductFromCart(int userId, int productId)
         {

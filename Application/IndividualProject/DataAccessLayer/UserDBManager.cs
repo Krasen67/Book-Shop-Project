@@ -220,5 +220,35 @@ namespace DataAccessLayer
 
             return users;
         }
+        public bool IsUserAdmin(int userId)
+        {
+            bool isAdmin = false;
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+                    string query = @"SELECT user_id FROM [admin] WHERE user_id = @userId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@userId", userId);
+
+                        SqlDataReader reader = command.ExecuteReader();
+                        if (reader.Read())
+                        {
+                            isAdmin = true;
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
+
+            return isAdmin;
+        }
     }
 }

@@ -208,7 +208,7 @@ p {
     text-align: center;
 }
 
-.dropdown-container select {
+#quantityDropdown {
     width: 150px; /* Adjust width as needed */
     padding: 5px;
     font-size: 18px;
@@ -584,6 +584,10 @@ h6 {
     margin-top: 20px; /* Space above the button */
     text-align: center; /* Centering text inside */
     margin-top:100px;
+}
+#homePageTXT{
+    text-align:center;
+    margin-top:20px;
 }
 
 

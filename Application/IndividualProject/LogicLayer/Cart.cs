@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.Interfaces;
+using EntityClassesLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -20,17 +21,13 @@ namespace LogicLayer
         {
             _cartDBManager.InsertToCart(userId, productId, quantity);
         }
-        public List<int> GetProductsByUserId(int userId)
+        public List<OrderedProducts> GetProductsByUserId(int userId)
         {
             return _cartDBManager.GetProductsByUserId(userId);
         }
         public void RemoveProductFromCart(int userId, int productId)
         {
             _cartDBManager.RemoveProductFromCart(userId, productId);
-        }
-        public int GetProductQuantityById(int userId, int productId)
-        {
-            return _cartDBManager.GetProductQuantityById(userId, productId);
         }
         public void AddQuantityToProduct(int userId, int productId, int quantityToAdd)
         {

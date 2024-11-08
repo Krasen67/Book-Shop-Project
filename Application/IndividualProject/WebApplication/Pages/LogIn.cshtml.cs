@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
+using WebApplication.Model;
 
 namespace WebApplication.Pages
 {
@@ -25,11 +26,11 @@ namespace WebApplication.Pages
             }
             else
             {
-                CredentialService accountService=new CredentialService(new CredentialServiceDBManager());
+                CredentialService credentialService=new CredentialService(new CredentialServiceDBManager());
                 UserManager userManager = new UserManager(new UserDBManager());
 
-                bool usernameExists = accountService.CheckUsernameExistance(User.username);
-                bool passwordCorrect = accountService.CheckHashedPassword(User.password, accountService.GetPasswordByUsername(User.username));
+                bool usernameExists = credentialService.CheckUsernameExistance(User.username);
+                bool passwordCorrect = credentialService.CheckHashedPassword(User.password, credentialService.GetPasswordByUsername(User.username));
                 
                 if (usernameExists && passwordCorrect)
                 {
@@ -41,11 +42,26 @@ namespace WebApplication.Pages
                         new Claim(ClaimTypes.Name, user.GetUsername())
                     };
 
-                    var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                    HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+                    if (userManager.IsUserAdmin(user.getId()) == true)
+                    {
+                        claims.Add(new Claim(ClaimTypes.Role, "Admin"));
+                        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                        HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 
-                    TempData["SuccessMessage"] = "Log in successful!";
-                    return RedirectToPage("/Index");
+                        TempData["SuccessMessage"] = "Log in successful!";
+                        return new RedirectToPageResult("/Products");
+                    }
+                    else
+                    {
+                        claims.Add(new Claim(ClaimTypes.Role, "User"));
+                        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                        HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+
+                        TempData["SuccessMessage"] = "Log in successful!";
+                        return new RedirectToPageResult("/Index");
+                    }
+
+                   
                 }else if(!usernameExists & !passwordCorrect)
                 {
                     ViewData["BackendError"] = "Incorrect credentials.";

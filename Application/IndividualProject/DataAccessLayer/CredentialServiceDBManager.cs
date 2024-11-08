@@ -107,6 +107,5 @@ namespace DataAccessLayer
 
             return password;
         }
-
     }
 }

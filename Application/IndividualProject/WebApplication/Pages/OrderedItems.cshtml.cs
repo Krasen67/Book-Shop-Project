@@ -13,9 +13,7 @@ namespace WebApplication.Pages
     [Authorize]
     public class OrderedItemsModel : PageModel
     {
-        public List<Product> orderedItems {  get; set; }= new List<Product>();
-        public List<int> productIds { get; set; }
-        public List<int> quantitiesOfProducts { get; set; } = new List<int>();
+        public List<OrderedProducts> OrderedProducts { get; set; }
         public User user {  get; set; }
 
         [BindProperty]
@@ -23,6 +21,7 @@ namespace WebApplication.Pages
         
         public OrderedItemsModel()
         {
+            OrderedProducts = new List<OrderedProducts>();
         }
         public void OnGet()
         {
@@ -32,7 +31,7 @@ namespace WebApplication.Pages
         public IActionResult OnPostPlaceORder()
         {
             FillList();
-            if (orderedItems.Count == 0)
+            if (OrderedProducts.Count == 0)
             {
                 ViewData["BackendError"] = "You dont have any items in the cart.";
                 return Page();
@@ -51,13 +50,13 @@ namespace WebApplication.Pages
 
                 userManager.InsertUserAddress(userID, address);
 
-                Order order = new Order(userID, orderedItems, quantitiesOfProducts, address);
+                Order order = new Order(userID, OrderedProducts, address);
 
                 orderManager.InsertOrder(order);
 
-                foreach (var product in productIds)
+                foreach (var product in OrderedProducts)
                 {
-                    cartManager.DeleteProductFromCart(userID, product);
+                    cartManager.DeleteProductFromCart(userID, (int)product.GetProduct().GetId());
                 }
 
                 return RedirectToPage("OrderIsComing");
@@ -71,23 +70,8 @@ namespace WebApplication.Pages
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            productIds = cartManager.GetProductsByUserId(userID);
+            OrderedProducts = cartManager.GetProductsByUserId(userID);
 
-            foreach (int productId in productIds)
-            {
-                int quantity = cartManager.GetProductQuantityById(userID, productId);
-                quantitiesOfProducts.Add(quantity);
-            }
-
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
-
-            List<int> orderedItemsId = cartManager.GetProductsByUserId(userID);
-
-            foreach (int productId in orderedItemsId)
-            {
-                orderedItems.Add(productManager.GetProductById(productId));
-            }
         }
         private IActionResult CheckUserAddress()
         {

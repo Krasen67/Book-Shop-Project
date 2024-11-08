@@ -1,6 +1,12 @@
 ﻿@page
 @model WebApplication.Pages.AccessDeniedModel
 @{
+    ViewData["Title"] = "Access Denied";
 }
-<h1>Access Denied</h1>
-<p>You do not have permission to view this page.</p>
+<head>
+    <link rel="stylesheet" href="~/css/site.css">
+</head>
+<h1>Oops! Access Denied</h1>
+<p id="homePageTXT">It looks like you don't have permission to view this page.</p>
+<p id="homePageTXT">To continue, please <a asp-page="/LogIn">log in</a> if you already have an account, or <a asp-page="/Register">register</a> to join us!</p>
+<p id="homePageTXT">If you believe this is an error, please contact support.</p>

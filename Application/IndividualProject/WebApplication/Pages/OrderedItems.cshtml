@@ -15,33 +15,33 @@
     <div class="order-box white-bg">
         <h3>Complete Your Order</h3>
         <p>Items in your order:</p>
-            @for (int i = 0; i < Model.orderedItems.Count; i++)
-            {
-                var product = Model.orderedItems[i];
-                int productId = Model.productIds[i];
-                int quantity = Model.quantitiesOfProducts[i];
 
-                <table class="table table-striped table-hover table-sm">
-                    <thead>
-                        <tr>
-                            <th scope="col">#</th>
-                            <th scope="col">Title</th>
-                            <th scope="col">Price</th>
-                            <th scope="col">Quantity</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">@index</th>
-                            <td>@product.GetTitle()</td>
-                            <td>@product.GetPrice()</td>
-                            <td>@quantity</td>
-                        </tr>
 
-                    </tbody>
-                </table>
-                index++;
-            }
+        <table class="table table-striped table-hover table-sm">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Price</th>
+                    <th scope="col">Quantity</th>
+                </tr>
+            </thead>
+
+        @foreach(var orderedProduct in Model.OrderedProducts)
+        {
+            
+                <tbody>
+                    <tr>
+                        <th scope="row">@index</th>
+                        <td>@orderedProduct.GetProduct().GetTitle()</td>
+                        <td>@orderedProduct.GetProduct().GetPrice()</td>
+                        <td>@orderedProduct.GetQuantity()</td>
+                    </tr>
+
+                </tbody>
+            index++;
+        }
+        </table>
         <form method="post">
             <div class="mb-3">
                 <label asp-for=address for="exampleInputAddress" class="form-label">Delivery address:</label>
