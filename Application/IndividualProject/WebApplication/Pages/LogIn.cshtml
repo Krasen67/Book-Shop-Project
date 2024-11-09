@@ -30,9 +30,15 @@
                 <span asp-validation-for="User.password" class="text-danger"></span>
                 <input asp-for="User.password" type="password" class="form-control" id="exampleInputPassword1">
             </div>
+            <div class="mb-3 form-check">
+                <input asp-for="User.IsRememberMe" type="checkbox" class="form-check-input">
+                <label class="form-check-label" asp-for="User.IsRememberMe">Remember me</label>
+            </div>
             <button type="submit" class="btn btn-primary">Submit</button>
         </form>
-        <p class="account-text">Dont have an account? <a href="/Register" class="link-danger">Register</a></p>
+        <div class="account-text-container">
+            <p class="account-text">Dont have an account? <a href="/Register" class="link-danger">Register</a></p>
+        </div>
     </div>
 </div>
 @section Scripts {

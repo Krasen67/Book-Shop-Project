@@ -120,11 +120,7 @@ p {
     height: 500px;
 }
 
-.account-text {
-    display: inline-block;
-    margin-top: 20px;
-    margin-bottom: 0px;
-}
+
 
 .button-container {
     display: flex;
@@ -304,17 +300,31 @@ p {
     justify-content: center;
     align-items: center;
     width: 100%;
-    margin-top:135px;
-    
+    padding: 0;
+    margin: 0;
+    margin-top: 135px;
+    height: auto;
 }
+
 .login-div {
     background-color: white;
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-    width: 600px;
-    height: 420px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: auto; /* Adjusts to fit the content */
+    margin: auto;
 }
+.account-text-container {
+    display: flex; /* Make it a flex container */
+    justify-content: center; /* Horizontally center content */
+    align-items: center; /* Vertically center content */
+    width: 100%; /* Ensure it takes the full width */
+    margin-top: 10px; /* Optional: Add some spacing from the form */
+}
+
+
+
+
 h6 {
     color: #3D246C;
     text-align: center;

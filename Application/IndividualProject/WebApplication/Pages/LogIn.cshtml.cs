@@ -34,6 +34,13 @@ namespace WebApplication.Pages
                 
                 if (usernameExists && passwordCorrect)
                 {
+                    if (User.IsRememberMe)
+                    {
+                        CookieOptions cookieOptions = new CookieOptions();
+                        cookieOptions.Expires = DateTime.Now.AddDays(3);
+                        Response.Cookies.Append(nameof(User.username), User.username, cookieOptions);
+                    }
+
                     User user = userManager.GetUserByUsername(User.username);
                     List<Claim> claims = new List<Claim>
                     {
