@@ -15,8 +15,17 @@ namespace WebApplication.Pages
     {
         [BindProperty]
         public Model.LoginDTO User {get; set;}
+
+        public LogInModel()
+        {
+            User = new Model.LoginDTO();
+        }
         public void OnGet()
         {
+            if (Request.Cookies.ContainsKey(nameof(User.username)))
+            {
+                User.username = Request.Cookies[nameof(User.username)];
+            }
         }
         public IActionResult OnPost()
         {
