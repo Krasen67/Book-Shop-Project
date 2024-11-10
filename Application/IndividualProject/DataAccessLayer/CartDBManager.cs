@@ -11,7 +11,7 @@ namespace DataAccessLayer
 {
     public class CartDBManager : ICartDBManager
     {
-        public void InsertToCart(int userId, int productId,int quantity)
+        public void InsertToCart(int userId, OrderedProducts orderedProducts)
         {
             try
             {
@@ -24,8 +24,8 @@ namespace DataAccessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@UserId", userId);
-                        command.Parameters.AddWithValue("@ProductId", productId);
-                        command.Parameters.AddWithValue("@Quantity", quantity);
+                        command.Parameters.AddWithValue("@ProductId", orderedProducts.GetProduct().GetId());
+                        command.Parameters.AddWithValue("@Quantity", orderedProducts.GetQuantity());
 
 
                         // Execute the command
@@ -161,7 +161,7 @@ namespace DataAccessLayer
 
             return quantity;
         }
-        public void AddQuantityToProduct(int userId, int productId, int quantityToAdd)
+        public void AddQuantityToProduct(int userId, OrderedProducts orderedProducts)
         {
             try
             {
@@ -170,7 +170,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Check if the product is already in the cart
-                    int currentQuantity = GetProductQuantityById(userId, productId);
+                    int currentQuantity = GetProductQuantityById(userId,(int)orderedProducts.GetProduct().GetId());
 
                     if (currentQuantity > 0)
                     {
@@ -180,8 +180,8 @@ namespace DataAccessLayer
                         using (SqlCommand command = new SqlCommand(updateQuery, connection))
                         {
                             command.Parameters.AddWithValue("@UserId", userId);
-                            command.Parameters.AddWithValue("@ProductId", productId);
-                            command.Parameters.AddWithValue("@QuantityToAdd", quantityToAdd);
+                            command.Parameters.AddWithValue("@ProductId", orderedProducts.GetProduct().GetId());
+                            command.Parameters.AddWithValue("@QuantityToAdd", orderedProducts.GetQuantity());
 
                             // Execute the update command
                             command.ExecuteNonQuery();
@@ -190,7 +190,7 @@ namespace DataAccessLayer
                     else
                     {
                         // If it doesn't exist, insert it
-                        InsertToCart(userId, productId, quantityToAdd);
+                        InsertToCart(userId, orderedProducts);
                     }
                 }
             }

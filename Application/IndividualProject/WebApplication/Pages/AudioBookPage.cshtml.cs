@@ -26,6 +26,9 @@ namespace WebApplication.Pages
             CartDBManager cartDBManager = new CartDBManager();
             Cart cartManager = new Cart(cartDBManager);
 
+            ProductDBManager productDBManager = new ProductDBManager();
+            ProductManager productManager = new ProductManager(productDBManager);
+
             var userIdClaim = User.FindFirstValue("ID");
             if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userID))
             {
@@ -37,13 +40,15 @@ namespace WebApplication.Pages
                 userID = int.Parse(userIdClaim);
             }
 
+            OrderedProducts orderedProducts= new OrderedProducts(productManager.GetProductById(id),quantity);
+
             if (cartManager.GetProductsByUserId(userID).Count == 0)
             {
-                cartManager.InsertToCart(userID, id, quantity);
+                cartManager.InsertToCart(userID, orderedProducts);
             }
             else
             {
-                cartManager.AddQuantityToProduct(userID, id, quantity);
+                cartManager.AddQuantityToProduct(userID, orderedProducts);
             }
 
             ViewData["Message"] = "Product added to the cart successfully!";

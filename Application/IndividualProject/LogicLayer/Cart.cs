@@ -17,9 +17,9 @@ namespace LogicLayer
             _cartDBManager = cartDBManager;
         }
 
-        public void InsertToCart(int userId, int productId, int quantity)
+        public void InsertToCart(int userId, OrderedProducts orderedProducts)
         {
-            _cartDBManager.InsertToCart(userId, productId, quantity);
+            _cartDBManager.InsertToCart(userId, orderedProducts);
         }
         public List<OrderedProducts> GetProductsByUserId(int userId)
         {
@@ -29,9 +29,9 @@ namespace LogicLayer
         {
             _cartDBManager.RemoveProductFromCart(userId, productId);
         }
-        public void AddQuantityToProduct(int userId, int productId, int quantityToAdd)
+        public void AddQuantityToProduct(int userId, OrderedProducts orderedProducts)
         {
-            _cartDBManager.AddQuantityToProduct(userId, productId, quantityToAdd);
+            _cartDBManager.AddQuantityToProduct(userId, orderedProducts);
         }
         public void DeleteProductFromCart(int userId, int productId)
         {
