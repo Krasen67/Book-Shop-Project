@@ -11,5 +11,6 @@ namespace DataAccessLayer.Interfaces
     public interface IOrderDBManager
     {
         public void InsertOrder(Order order);
+        public List<Order> GetOrdersByUserId(int userId);
     }
 }

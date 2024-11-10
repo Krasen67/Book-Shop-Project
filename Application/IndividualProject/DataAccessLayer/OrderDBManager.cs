@@ -74,5 +74,104 @@ namespace DataAccessLayer
                 Console.WriteLine($"Error inserting order item: {ex.Message}");
             }
         }
+        public List<Order> GetOrdersByUserId(int userId)
+        {
+            List<Order> orders = new List<Order>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Query to get all orders by userId
+                    string query = @"SELECT order_id, user_id, address
+                                     FROM [order]
+                                     WHERE user_id = @userId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@userId", userId);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                // Create a new Order object and add it to the list
+                                int orderId = reader.GetInt32(0);
+                                string address = reader.GetString(2);
+
+
+                                // Optionally, you can load ordered products for this order as well
+                                List<OrderedProducts> orderedProducts = GetOrderItems(orderId, connection);
+
+                                Order order = new Order(userId,orderedProducts ,address);
+
+
+                                orders.Add(order);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving orders: {ex.Message}");
+            }
+
+            return orders;
+        }
+
+        private List<OrderedProducts> GetOrderItems(int orderId, SqlConnection connection)
+        {
+            List<OrderedProducts> orderItems = new List<OrderedProducts>();
+
+            try
+            {
+                // Update query to INNER JOIN with the product table to get product details
+                string query = @"
+                SELECT op.product_id, op.quantity, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity AS productQuantity
+                FROM orderProduct op
+                INNER JOIN product p ON op.product_id = p.id
+                WHERE op.order_id = @orderId;";
+
+                using (SqlCommand command = new SqlCommand(query, connection))
+                {
+                    command.Parameters.AddWithValue("@orderId", orderId);
+
+                    using (SqlDataReader reader = command.ExecuteReader())
+                    {
+                        while (reader.Read())
+                        {
+                            int productId = reader.GetInt32(0);
+                            int quantity = reader.GetInt32(1);
+                            string title = reader.GetString(2);
+                            string author = reader.GetString(3);
+                            string description = reader.GetString(4);
+                            string availability = reader.GetString(5);
+                            decimal price = reader.GetDecimal(6);
+                            string genre = reader.GetString(7);
+                            int productQuantity = reader.GetInt32(8); 
+
+                            // Create a new Product object from the query result
+                            Product product = new Product(productId, title, author, description, availability, price, genre, productQuantity);
+
+                            // Create OrderedProducts object with the quantity and associated Product
+                            OrderedProducts orderedProduct = new OrderedProducts(product, quantity);
+
+                            // Add OrderedProducts to the list
+                            orderItems.Add(orderedProduct);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error retrieving order items: {ex.Message}");
+            }
+
+            return orderItems;
+        }
+
     }
 }

@@ -10,28 +10,87 @@ namespace LogicLayer
 {
     public class Recommendation_algorithm
     {
-        private List<Product> allBooks=new List<Product>();
+        UserManager userManager = new UserManager(new UserDBManager());
+        OrderManager orderManager = new OrderManager(new OrderDBManager());
+        ProductManager productManager = new ProductManager(new ProductDBManager());
+
+
+        private List<Product> allProducts=new List<Product>();
+        private List<User> allUsers = new List<User>();
+        private List<Order> allOrders = new List<Order>();
+
+
         private List<Product> recommendedBooks=new List<Product>();
-        private List<User> allUsers=new List<User>();
-        private ProductManager productManager=new ProductManager(new ProductDBManager());
-        UserManager userManager=new UserManager(new UserDBManager());
+
+        private List<Order> currentUserOrders = new List<Order>();
+
+
 
 
         public void FillRecomendedBooks(int userId)
         {
-            allBooks=productManager.GetAllProducts();
-            allUsers = userManager.GetAllUsers();
             User currentUser=userManager.GetUserById(userId);
-            foreach (Product product in allBooks)
-            {
+            
                 foreach(User user in allUsers)
                 {
-                    if (userId != user.getId())
+                    if(user.getId() != userId)
                     {
-
+                       allOrders= GetOrdersByUserId(user.getId());
                     }
-                } 
+                }
+                currentUserOrders=CurrentUserOrders(userId);
+            
+
+
+
+        }
+        private List<Order> GetOrdersByUserId(int userId)
+        {
+            foreach (User user in allUsers)
+            {
+               return orderManager.GetOrdersByUserId(user.getId());
             }
+
+            return null;
+        }
+        private List<Order> CurrentUserOrders(int userId)
+        {
+            return orderManager.GetOrdersByUserId(userId);
+        }
+        private void RemoveRepeatingProducts(int userId)
+        {
+            currentUserOrders=CurrentUserOrders(userId);
+            List<OrderedProducts> currentUserOrderedProduct;
+            List<OrderedProducts> allUsersOrderedProduct;
+
+            foreach (Order order in allOrders)
+            {
+                foreach(Order order1 in currentUserOrders)
+                {
+                    currentUserOrderedProduct = order.GetOrderedProducts();
+                    allUsersOrderedProduct=order1.GetOrderedProducts();
+
+                    foreach(OrderedProducts product in currentUserOrderedProduct)
+                    {
+                        foreach(OrderedProducts product2 in allUsersOrderedProduct)
+                        {
+                            if (product.GetProduct().GetId() == product2.GetProduct().GetId())
+                            {
+                               allUsersOrderedProduct.Remove(product);
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+        private void GetAllUsers()
+        {
+            allUsers = userManager.GetAllUsers();
+        }
+        private void GetAllPRoducts()
+        {
+            allProducts = productManager.GetAllProducts();
         }
     }
 }

@@ -22,6 +22,10 @@ namespace EntityClassesLayer
         public int GetUserId() { return userId; }
         public List<OrderedProducts> GetOrderedProducts() { return orderedProducts; }
         public string GetAddress() { return address; }
+        public void AddProduct(OrderedProducts product)
+        {
+            orderedProducts.Add(product);
+        }
 
     }
 }
