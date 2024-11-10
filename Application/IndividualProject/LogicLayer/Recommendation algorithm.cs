@@ -1,96 +1,145 @@
 ﻿using DataAccessLayer;
 using EntityClassesLayer;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+
 
 namespace LogicLayer
 {
     public class Recommendation_algorithm
     {
-        UserManager userManager = new UserManager(new UserDBManager());
-        OrderManager orderManager = new OrderManager(new OrderDBManager());
-        ProductManager productManager = new ProductManager(new ProductDBManager());
+        private UserManager userManager = new UserManager(new UserDBManager());
+        private OrderManager orderManager = new OrderManager(new OrderDBManager());
+        private ProductManager productManager = new ProductManager(new ProductDBManager());
 
-
-        private List<Product> allProducts=new List<Product>();
-        private List<User> allUsers = new List<User>();
-        private List<Order> allOrders = new List<Order>();
-
-
-        private List<Product> recommendedBooks=new List<Product>();
-
-        private List<Order> currentUserOrders = new List<Order>();
+        private List<Product> recommendedBooks = new List<Product>();
 
 
 
-
-        public void FillRecomendedBooks(int userId)
+        public List<Product> FillRecommendedBooks(int userId)
         {
-            User currentUser=userManager.GetUserById(userId);
-            
-                foreach(User user in allUsers)
-                {
-                    if(user.getId() != userId)
-                    {
-                       allOrders= GetOrdersByUserId(user.getId());
-                    }
-                }
-                currentUserOrders=CurrentUserOrders(userId);
-            
+            List<User>allUsers=GetAllUsersExceptCurrentOne(userId);
+            List<OrderedProducts>allOrderedProducts= FilterOutPreviouslyPurchasedProducts(userId,allUsers);
+            recommendedBooks=GetRecommendedProducts(allUsers, allOrderedProducts);
 
-
-
+            return recommendedBooks;
         }
-        private List<Order> GetOrdersByUserId(int userId)
+        public List<Product> GetRecommendedProducts() { return recommendedBooks; }
+        private List<User> GetAllUsersExceptCurrentOne(int userId)
         {
+            List<User> allUsers = userManager.GetAllUsers();
+            List<User> allUsersExceptCurrentOne = new List<User>();
+
+            User currentUser = userManager.GetUserById(userId);
+
             foreach (User user in allUsers)
             {
-               return orderManager.GetOrdersByUserId(user.getId());
+                if (user.getId() != userId)
+                {
+                    allUsersExceptCurrentOne.Add(user);
+                }
+            }
+            return allUsersExceptCurrentOne;
+        }
+        private List<Order> GetOrdersByUserId(int userId,List<User>allUsers)
+        {
+            List<Order> allOrders = new List<Order>();  
+            foreach (User user in allUsers)
+            {
+                if (user.getId() != userId)
+                {
+                    allOrders.AddRange(orderManager.GetOrdersByUserId(user.getId()));
+                }
             }
 
-            return null;
+            return allOrders;
         }
-        private List<Order> CurrentUserOrders(int userId)
+        private List<OrderedProducts> FilterOutPreviouslyPurchasedProducts(int userId, List<User> allUsers)
         {
-            return orderManager.GetOrdersByUserId(userId);
-        }
-        private void RemoveRepeatingProducts(int userId)
-        {
-            currentUserOrders=CurrentUserOrders(userId);
-            List<OrderedProducts> currentUserOrderedProduct;
-            List<OrderedProducts> allUsersOrderedProduct;
+            List<Order> currentUserOrders = orderManager.GetOrdersByUserId(userId);
+            List<Order> otherUsersOrders = GetOrdersByUserId(userId,allUsers);
+            List<OrderedProducts> currentUserOrderedProduct=new List<OrderedProducts>();
+            List<OrderedProducts> allUsersOrderedProduct= new List<OrderedProducts>();
+            List<OrderedProducts> allUsersOrderedProductWIthoutRepetiotion=new List<OrderedProducts>();
 
-            foreach (Order order in allOrders)
+            foreach (Order order in otherUsersOrders)
             {
-                foreach(Order order1 in currentUserOrders)
+                foreach (Order order1 in currentUserOrders)
                 {
                     currentUserOrderedProduct = order.GetOrderedProducts();
-                    allUsersOrderedProduct=order1.GetOrderedProducts();
+                    allUsersOrderedProduct = order1.GetOrderedProducts();
 
-                    foreach(OrderedProducts product in currentUserOrderedProduct)
+                    foreach (OrderedProducts product in currentUserOrderedProduct)
                     {
-                        foreach(OrderedProducts product2 in allUsersOrderedProduct)
+                        foreach (OrderedProducts product2 in allUsersOrderedProduct)
                         {
-                            if (product.GetProduct().GetId() == product2.GetProduct().GetId())
+                            if (product.GetProduct().GetId() != product2.GetProduct().GetId())
                             {
-                               allUsersOrderedProduct.Remove(product);
+                               allUsersOrderedProductWIthoutRepetiotion.Add(product2);
                             }
                         }
                     }
                 }
             }
+            return allUsersOrderedProductWIthoutRepetiotion;
 
         }
-        private void GetAllUsers()
+        private List<Product> GetRecommendedProducts(List<User> users,List<OrderedProducts> allProducts)
         {
-            allUsers = userManager.GetAllUsers();
+            Dictionary<Product,int> productCount = new Dictionary<Product,int>();
+
+            foreach(User user in users)
+            {
+                foreach(Order order in orderManager.GetOrdersByUserId(user.getId()))
+                {
+                    foreach(OrderedProducts orderedProducts in order.GetOrderedProducts())
+                    {
+                        if (allProducts.Contains(orderedProducts))
+                        {
+                            if (productCount.ContainsKey(orderedProducts.GetProduct()))
+                            {
+                                productCount[orderedProducts.GetProduct()]++;
+                            }
+                            else
+                            {
+                                productCount[orderedProducts.GetProduct()] = 1;
+                            }
+                        }
+                    }
+                }
+                
+            }
+           return GetTop10Products(productCount);
         }
-        private void GetAllPRoducts()
+
+        private List<Product> GetTop10Products(Dictionary<Product,int> productCount)
         {
-            allProducts = productManager.GetAllProducts();
+            List<Product> topProducts = new List<Product>();
+
+            for (int i = 0; i < 10; i++)
+            {
+                int highestCount = 0;
+                Product topProduct = null;
+
+                foreach (var entry in productCount)
+                {
+                    if (entry.Value > highestCount)
+                    {
+                        highestCount = entry.Value;
+                        topProduct = entry.Key;
+                    }
+                }
+                if (topProduct == null)
+                {
+                    break;
+                }
+                    
+
+                topProducts.Add(topProduct);
+
+                productCount[topProduct] = 0;
+            }
+            
+            return topProducts; 
+
         }
     }
 }
