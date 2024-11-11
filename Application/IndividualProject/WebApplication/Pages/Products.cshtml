@@ -26,8 +26,14 @@
                             }
                         }else if(product is AudioBook)
                         {
-                            
-                            <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            @if (User.IsInRole("User"))
+                            {
+                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }
+                            else if (User.IsInRole("Admin"))
+                            {
+                                <a asp-page="/AudioBookPageAdmin" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }
                         }
                     </div>
                 </div>

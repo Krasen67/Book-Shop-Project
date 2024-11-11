@@ -10,7 +10,7 @@ using System.Security.Claims;
 
 namespace WebApplication.Pages
 {
-    [Authorize]
+    [Authorize(Roles = "User")]
     public class OrderedItemsModel : PageModel
     {
         public List<OrderedProducts> OrderedProducts { get; set; }

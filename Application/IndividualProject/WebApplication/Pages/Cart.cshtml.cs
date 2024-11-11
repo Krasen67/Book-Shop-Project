@@ -8,7 +8,7 @@ using System.Security.Claims;
 
 namespace WebApplication.Pages
 {
-    [Authorize]
+    [Authorize(Roles = "User")]
     public class CartModel : PageModel
     {
         public List<OrderedProducts> orderedProducts { get; set; }

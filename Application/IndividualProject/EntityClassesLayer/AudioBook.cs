@@ -44,5 +44,9 @@ namespace EntityClassesLayer
         {
             return duration;
         }
+        public int GetDurationAsInt()
+        {
+            return (int)duration.TotalHours;
+        }
     }
 }

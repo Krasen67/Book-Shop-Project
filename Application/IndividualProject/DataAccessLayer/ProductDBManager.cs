@@ -80,7 +80,7 @@ namespace DataAccessLayer
             {
                 command.Parameters.AddWithValue("@audioBookID", productId);
                 command.Parameters.AddWithValue("@narrator", audioBook.GetNarrator());
-                command.Parameters.AddWithValue("@duration", audioBook.GetDuration()); // Adjust according to your database design
+                command.Parameters.AddWithValue("@duration", audioBook.GetDurationAsInt()); // Adjust according to your database design
 
                 command.ExecuteNonQuery(); // Execute the insert command
             }
@@ -131,7 +131,9 @@ namespace DataAccessLayer
                         else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
                         {
                             string narrator = reader.GetString(reader.GetOrdinal("narrator"));
-                            TimeSpan duration = reader.GetTimeSpan(reader.GetOrdinal("duration"));
+                            int durationInHours = reader.GetInt32(reader.GetOrdinal("duration"));
+                            TimeSpan duration = TimeSpan.FromHours(durationInHours);
+
 
                             // Create a Book object
                             AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
@@ -202,7 +204,7 @@ namespace DataAccessLayer
             using (SqlCommand command = new SqlCommand(query, connection, transaction))
             {
                 command.Parameters.AddWithValue("@bookID", book.GetId()); // Assuming you have an ID for the book
-                command.Parameters.AddWithValue("@bookCover", book.GetCover());
+                command.Parameters.AddWithValue("@bookCover", book.GetCover().ToString());
                 command.Parameters.AddWithValue("@pages", book.GetPages());
 
                 command.ExecuteNonQuery();
@@ -219,7 +221,7 @@ namespace DataAccessLayer
             {
                 command.Parameters.AddWithValue("@audioBookID", audioBook.GetId()); // Assuming you have an ID for the audiobook
                 command.Parameters.AddWithValue("@narrator", audioBook.GetNarrator());
-                command.Parameters.AddWithValue("@duration", audioBook.GetDuration()); // Adjust according to your database design
+                command.Parameters.AddWithValue("@duration", audioBook.GetDurationAsInt()); // Adjust according to your database design
 
                 command.ExecuteNonQuery();
             }

@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace WebApplication.Pages
 {
-    [Authorize]
+    [Authorize(Roles = "User")]
     public class OrderIsComingModel : PageModel
     {
         public void OnGet()

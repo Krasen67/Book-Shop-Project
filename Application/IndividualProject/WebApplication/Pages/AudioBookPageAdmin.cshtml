@@ -1,0 +1,87 @@
+﻿@page
+@model WebApplication.Pages.AudioBookPageAdminModel
+@{
+}
+<head>
+    <link rel="stylesheet" href="~/css/site.css">
+    <title>@Model.product.GetTitle()</title>
+</head>
+
+<body>
+   <form method="post">
+    <div class="mb-3">
+        <label for="titleTXT" class="form-label">Title:</label>
+        <input asp-for=audioBookDTO.title type="text" class="form-control" id="titleTXT" />
+    </div>
+
+    <div class="mb-3">
+        <label for="authorTXT" class="form-label">Author:</label>
+            <input asp-for=audioBookDTO.author type="text" class="form-control" id="authorTXT" />
+    </div>
+
+    <div class="product-detail-layout d-flex">
+        <!-- Image container -->
+        <div class="image-container me-4">
+            <img src="https://placehold.co/600x400" alt="Placeholder image" class="img-fluid" />
+        </div>
+
+        <div class="mb-3">
+            <div class="mb-3">
+                <label for="priceTXT" class="form-label">Price:</label>
+                    <input asp-for=audioBookDTO.price € type="text" class="form-control" id="priceTXT" />
+            </div>
+
+            <div class="mb-3">
+                <label for="availabilitySelect" class="form-label">Select Availability:</label>
+                    <select asp-for="audioBookDTO.availability" class="form-select" id="availabilitySelect" aria-label="Availability selection" required>
+                    <option value="" disabled selected>Choose Availability</option>
+                    <option value="In stock">In stock</option>
+                    <option value="Out of stock">Out of stock</option>
+                </select>
+            </div>
+
+
+            <div class="button-container">
+                    <input type="hidden" name="id" value="@Model.audioBook.GetId()" />
+                    <button asp-page-handler="SaveChanges" id="buyButton" type="submit" class="btn btn-primary btn-lg">Save changes</button>
+                
+            </div>
+        </div>
+        </div>
+
+        <h4>Main characteristics:</h4>
+        <div class="mb-3">
+            <label for="genreSelect" class="form-label">Select Genre:</label>
+            <select asp-for="audioBookDTO.genre" class="form-select" id="genreSelect" aria-label="Genre selection" required>
+                <option value="" disabled selected>Choose a Genre</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Mystery">Mystery</option>
+                <option value="Romance">Romance</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Science-Fiction">Science-Fiction</option>
+                <option value="Historical-Fiction">Historical-Fiction</option>
+                <option value="Non-Fiction">Non-Fiction</option>
+                <option value="Horror">Horror</option>
+                <option value="Biography">Biography</option>
+                <option value="Self-Help">Self-Help</option>
+            </select>
+        </div>
+
+
+        <div class="mb-3">
+            <label for="descriptionTXT" class="form-label">Description:</label>
+            <input asp-for=audioBookDTO.description type="text" class="form-control" id="descriptionTXT" />
+        </div>
+        <div class="mb-3">
+            <label for="narratorTXT" class="form-label">Narrator:</label>
+            <input asp-for=audioBookDTO.narrator type="text" class="form-control" id="narratorTXT" />
+        </div>
+        <div class="mb-3">
+            <label for="durationTXT" class="form-label">Duration:</label>
+            <input asp-for=audioBookDTO.duration type="text" class="form-control" id="durationTXT" />
+        </div>
+    </form>
+
+
+
+</body>

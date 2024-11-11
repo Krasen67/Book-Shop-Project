@@ -1,17 +1,19 @@
 using DataAccessLayer;
 using EntityClassesLayer;
 using LogicLayer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using WebApplication.Model;
 
 namespace WebApplication.Pages
 {
+    [Authorize(Roles = "Admin")]
+
     public class BookPageAdminModel : PageModel
     {
         public Product product { get; set; }
         public Book book { get; set; }
-        public Book editedBook { get; set; }
 
         [BindProperty]
         public BookDTO bookDTO { get; set; }    
@@ -20,6 +22,18 @@ namespace WebApplication.Pages
         {
             GetBook(id);
             CheckProduct(product);  
+        }
+        
+        public IActionResult OnPostSaveChanges(int id)
+        {
+
+            ProductDBManager productDBManager = new ProductDBManager();
+            ProductManager productManager = new ProductManager(productDBManager);
+
+            CreateEditedBookObject(bookDTO,id);
+
+            productManager.EditProduct(book);
+            return RedirectToPage("/AudioBookPageAdmin", new { id = id });
         }
         private void GetBook(int id)
         {
@@ -30,17 +44,6 @@ namespace WebApplication.Pages
             book = (Book)product;
             bookDTO = new BookDTO(book);
         }
-        public void OnPostSaveChanges(int id)
-        {
-            GetBook(id);
-
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
-
-            CreateEditedBookObject(bookDTO);
-
-            productManager.EditProduct(editedBook);
-        }
 
         private IActionResult CheckProduct(Product product)
         {
@@ -50,9 +53,9 @@ namespace WebApplication.Pages
             }
             return Page();
         }
-        private void CreateEditedBookObject(BookDTO bookDTO)
+        private void CreateEditedBookObject(BookDTO bookDTO,int id)
         {
-            editedBook=new Book(bookDTO.pages,bookDTO.cover,bookDTO.id,bookDTO.title,
+            book=new Book(bookDTO.pages,bookDTO.cover,id,bookDTO.title,
                 bookDTO.author,bookDTO.description,bookDTO.availability,bookDTO.price,
                 bookDTO.genre,bookDTO.quantity);
         }

@@ -8,14 +8,15 @@
 </head>
 
 <body>
+   <form method="post">
     <div class="mb-3">
         <label for="titleTXT" class="form-label">Title:</label>
-        <input asp-for=bookDTO.title type="text" class="form-control" id="titleTXT" value="@Model.book.GetTitle()" />
+        <input asp-for=bookDTO.title type="text" class="form-control" id="titleTXT" />
     </div>
 
     <div class="mb-3">
         <label for="authorTXT" class="form-label">Author:</label>
-        <input asp-for=bookDTO.author type="text" class="form-control" id="authorTXT" value="@Model.book.GetAuthor()" />
+        <input asp-for=bookDTO.author type="text" class="form-control" id="authorTXT" />
     </div>
 
     <div class="product-detail-layout d-flex">
@@ -27,12 +28,12 @@
         <div class="mb-3">
             <div class="mb-3">
                 <label for="priceTXT" class="form-label">Price:</label>
-                <input asp-for=bookDTO.price type="text" class="form-control" id="priceTXT" value="@Model.book.GetPrice() €" />
+                <input asp-for=bookDTO.price € type="text" class="form-control" id="priceTXT"  />
             </div>
 
             <div class="mb-3">
                 <label for="availabilitySelect" class="form-label">Select Availability:</label>
-                <select class="form-select" id="availabilitySelect" aria-label="Availability selection" asp-for="bookDTO.availability" required>
+                <select asp-for="bookDTO.availability" class="form-select" id="availabilitySelect" aria-label="Availability selection"  required>
                     <option value="" disabled selected>Choose Availability</option>
                     <option value="In stock">In stock</option>
                     <option value="Out of stock">Out of stock</option>
@@ -41,10 +42,8 @@
 
 
             <div class="button-container">
-              <form method="post">
                     <input type="hidden" name="id" value="@Model.book.GetId()" />
                     <button asp-page-handler="SaveChanges" id="buyButton" type="submit" class="btn btn-primary btn-lg">Save changes</button>
-              </form>
                 
             </div>
         </div>
@@ -53,7 +52,7 @@
     <h4>Main characteristics:</h4>
     <div class="mb-3">
         <label for="genreSelect" class="form-label">Select Genre:</label>
-        <select class="form-select" id="genreSelect" aria-label="Genre selection" asp-for="bookDTO.genre" required>
+        <select asp-for="bookDTO.genre" class="form-select" id="genreSelect" aria-label="Genre selection"  required>
             <option value="" disabled selected>Choose a Genre</option>
             <option value="Fiction">Fiction</option>
             <option value="Mystery">Mystery</option>
@@ -71,12 +70,12 @@
 
     <div class="mb-3">
         <label for="descriptionTXT" class="form-label">Description:</label>
-        <input asp-for=bookDTO.description type="text" class="form-control" id="descriptionTXT" value="@Model.book.GetDescription()" />
+        <input asp-for=bookDTO.description type="text" class="form-control" id="descriptionTXT"  />
     </div>
 
     <div class="mb-3">
         <label for="pagesTXT" class="form-label">Pages:</label>
-        <input asp-for=bookDTO.pages type="text" class="form-control" id="pagesTXT" value="@Model.book.GetPages()" />
+        <input asp-for=bookDTO.pages type="text" class="form-control" id="pagesTXT" />
     </div>
 
    <div class="mb-3">
@@ -86,6 +85,7 @@
         <option value="Hardcover">Hardcover</option>
         <option value="Papercover">Papercover</option>
     </select>
+   </form>
 </div>
 
 

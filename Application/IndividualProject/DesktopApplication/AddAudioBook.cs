@@ -32,7 +32,10 @@ namespace DesktopApplication
                 string genre = genreCBX.Text;
                 string availability = availabilityCBX.Text;
                 string narrator = narratorTXT.Text;
-                TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
+                int hours = (int)Math.Round(hoursNUD.Value);
+                int minutes = (int)Math.Round(minutesNUD.Value);
+                TimeSpan duration = new TimeSpan(hours, minutes, 0);
+                double totalHours = duration.TotalHours;
 
                 decimal price;
                 if (!decimal.TryParse(priceTXT.Text, out price))
