@@ -24,6 +24,15 @@
                             {
                                 <a asp-page="/BookPageAdmin" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
                             }
+                            else
+                            {
+                                <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }
+
+
+
+
+                    
                         }else if(product is AudioBook)
                         {
                             @if (User.IsInRole("User"))
@@ -33,6 +42,9 @@
                             else if (User.IsInRole("Admin"))
                             {
                                 <a asp-page="/AudioBookPageAdmin" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }else
+                            {
+                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
                             }
                         }
                     </div>

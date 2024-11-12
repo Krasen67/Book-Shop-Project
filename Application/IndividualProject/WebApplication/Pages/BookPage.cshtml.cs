@@ -1,6 +1,7 @@
 using DataAccessLayer;
 using EntityClassesLayer;
 using LogicLayer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
@@ -32,6 +33,14 @@ namespace WebApplication.Pages
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
+            //if (!int.TryParse(userID, out userIdClaim))
+            //{
+                
+            //}
+
+
+            CheckUser(userID);
+
             OrderedProducts orderedProducts = new OrderedProducts(productManager.GetProductById(id), quantity);
 
             if (cartManager.GetProductsByUserId(userID).Count==0) 
@@ -55,6 +64,15 @@ namespace WebApplication.Pages
             product = productManager.GetProductById(id);
 
             book = (Book)product;
+        }
+        private IActionResult CheckUser(int id)
+        {
+            if (id == null)
+            {
+                ViewData["BackendError"] = "You need to login to add a product to the cart";
+                return Page();
+            }
+            return Page();
         }
 
     }

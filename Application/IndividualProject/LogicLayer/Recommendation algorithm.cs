@@ -12,18 +12,24 @@ namespace LogicLayer
 
         private List<Product> recommendedBooks = new List<Product>();
 
-
-
-        public List<Product> FillRecommendedBooks(int userId)
+        public Recommendation_algorithm(User user)
         {
-            List<User>allUsers=GetAllUsersExceptCurrentOne(userId);
-            List<OrderedProducts>allOrderedProducts= FilterOutPreviouslyPurchasedProducts(userId,allUsers);
-            recommendedBooks=GetRecommendedProducts(allUsers, allOrderedProducts);
-
-            return recommendedBooks;
+            List<User> allOtherUsers = GetAllOtherUsers(user.getId());
+            List<OrderedProducts> allOrderedProducts = FilterOutPreviouslyPurchasedProducts(user.getId(), allOtherUsers);
+            recommendedBooks = GetRecommendedProducts(allOtherUsers, allOrderedProducts);
         }
-        public List<Product> GetRecommendedProducts() { return recommendedBooks; }
-        private List<User> GetAllUsersExceptCurrentOne(int userId)
+
+
+        //public List<Product> FillRecommendedBooks(User )
+        //{
+        //    List<User> allOtherUsers = GetAllOtherUsers(userId);
+        //    List<OrderedProducts> allOrderedProducts = FilterOutPreviouslyPurchasedProducts(userId,allOtherUsers);
+        //    recommendedBooks=GetRecommendedProducts(allOtherUsers, allOrderedProducts);
+
+        //    return recommendedBooks;
+        //}
+        public List<Product> GetRecommentedBooks() { return recommendedBooks; }
+        private List<User> GetAllOtherUsers(int userId)
         {
             List<User> allUsers = userManager.GetAllUsers();
             List<User> allUsersExceptCurrentOne = new List<User>();
@@ -44,7 +50,7 @@ namespace LogicLayer
             List<Order> allOrders = new List<Order>();  
             foreach (User user in allUsers)
             {
-                if (user.getId() != userId)
+                if (user.getId() != userId) //remove this if
                 {
                     allOrders.AddRange(orderManager.GetOrdersByUserId(user.getId()));
                 }
@@ -58,6 +64,10 @@ namespace LogicLayer
             List<Order> otherUsersOrders = GetOrdersByUserId(userId,allUsers);
             List<OrderedProducts> currentUserOrderedProduct=new List<OrderedProducts>();
             List<OrderedProducts> allUsersOrderedProduct= new List<OrderedProducts>();
+            // HashSet<OrderedProducts> allUsersOrderedProduct= new HashSet<OrderedProducts>();
+            //use disjoin,negation
+            //a.ExceptWith
+
             List<OrderedProducts> allUsersOrderedProductWIthoutRepetiotion=new List<OrderedProducts>();
 
             foreach (Order order in otherUsersOrders)
@@ -79,7 +89,7 @@ namespace LogicLayer
                     }
                 }
             }
-            return allUsersOrderedProductWIthoutRepetiotion;
+            return allUsersOrderedProductWIthoutRepetiotion; // hashset has .ToArray() method.
 
         }
         private List<Product> GetRecommendedProducts(List<User> users,List<OrderedProducts> allProducts)
