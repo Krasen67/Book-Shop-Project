@@ -1,5 +1,5 @@
 ﻿using EntityClassesLayer;
-using LogicLayer;
+using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;

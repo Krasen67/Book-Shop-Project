@@ -1,5 +1,5 @@
 ﻿using EntityClassesLayer;
-using LogicLayer;
+using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -52,7 +52,7 @@ namespace DesktopApplication
             narratorTXT.Text=audioBook.GetNarrator();
             descriptionTXT.Text=audioBook.GetDescription();
             TimeSpan duration = audioBook.GetDuration();
-            hoursNUD.Value = duration.Hours;  
+            hoursNUD.Value = duration.Days * 24 + duration.Hours;
             minutesNUD.Value = duration.Minutes;
 
         }

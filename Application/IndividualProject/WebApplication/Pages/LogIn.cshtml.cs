@@ -1,13 +1,13 @@
 using DataAccessLayer;
 using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
-using LogicLayer;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System.Security.Claims;
 using WebApplication.Model;
+using LogicLayer.Managers;
 
 namespace WebApplication.Pages
 {

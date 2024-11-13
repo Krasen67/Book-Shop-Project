@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LogicLayer
+namespace LogicLayer.Managers
 {
     public class ProductManager
     {
@@ -14,7 +14,7 @@ namespace LogicLayer
 
         public ProductManager(IProductDBManager dbManager)
         {
-            this._dbManager = dbManager;
+            _dbManager = dbManager;
         }
         public int InsertProduct(Product product)
         {
@@ -26,7 +26,7 @@ namespace LogicLayer
         }
         public void EditProduct(Product product)
         {
-             _dbManager.EditProduct(product);
+            _dbManager.EditProduct(product);
         }
         public void DeleteProduct(Product product)
         {
@@ -34,14 +34,15 @@ namespace LogicLayer
         }
         public List<Product> GetProductsByName(string searchText)
         {
-           return _dbManager.GetProductByName(searchText);
+            return _dbManager.GetProductByName(searchText);
         }
         public List<Product> GetPRoductsByFilter(string filter)
         {
             if (filter == "Book")
             {
                 return _dbManager.GetAllBooks();
-            }else if (filter == "Audio book")
+            }
+            else if (filter == "Audio book")
             {
                 return _dbManager.GetAllAudioBooks();
             }
@@ -50,6 +51,10 @@ namespace LogicLayer
         public Product GetProductById(int id)
         {
             return _dbManager.GetProductById(id);
+        }
+        public List<Product> GetProductsByGenre(string genre)
+        {
+            return _dbManager.GetProductsByGenre(genre);
         }
 
 

@@ -11,7 +11,7 @@ using DataAccessLayer;
 using EntityClassesLayer;
 using EntityClassesLayer.Enums;
 using EntityClassesLayer.Exceptions;
-using LogicLayer;
+using LogicLayer.Managers;
 
 namespace DesktopApplication
 {

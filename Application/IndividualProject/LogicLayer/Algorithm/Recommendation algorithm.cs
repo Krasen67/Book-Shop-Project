@@ -1,8 +1,9 @@
 ﻿using DataAccessLayer;
 using EntityClassesLayer;
+using LogicLayer.Managers;
 
 
-namespace LogicLayer
+namespace LogicLayer.Algorithm
 {
     public class Recommendation_algorithm
     {
@@ -15,8 +16,8 @@ namespace LogicLayer
         public Recommendation_algorithm(User user)
         {
             List<User> allOtherUsers = GetAllOtherUsers(user.getId());
-            List<OrderedProducts> allOrderedProducts = FilterOutPreviouslyPurchasedProducts(user.getId(), allOtherUsers);
-            recommendedBooks = GetRecommendedProducts(allOtherUsers, allOrderedProducts);
+            OrderedProducts[] allOtherOrderedProducts = FilterOutPreviouslyPurchasedProducts(user.getId(), allOtherUsers);
+            recommendedBooks = GetRecommendedProducts(allOtherUsers, allOtherOrderedProducts);
         }
 
 
@@ -45,64 +46,72 @@ namespace LogicLayer
             }
             return allUsersExceptCurrentOne;
         }
-        private List<Order> GetOrdersByUserId(int userId,List<User>allUsers)
+        private List<Order> GetAllOtherOrders(List<User> allOtherUsers)
         {
-            List<Order> allOrders = new List<Order>();  
-            foreach (User user in allUsers)
+            List<Order> allOrders = new List<Order>();
+            foreach (User user in allOtherUsers)
             {
-                if (user.getId() != userId) //remove this if
-                {
-                    allOrders.AddRange(orderManager.GetOrdersByUserId(user.getId()));
-                }
+                allOrders.AddRange(orderManager.GetOrdersByUserId(user.getId()));
             }
 
             return allOrders;
         }
-        private List<OrderedProducts> FilterOutPreviouslyPurchasedProducts(int userId, List<User> allUsers)
+        private OrderedProducts[] FilterOutPreviouslyPurchasedProducts(int userId, List<User> allOtherUsers)
         {
             List<Order> currentUserOrders = orderManager.GetOrdersByUserId(userId);
-            List<Order> otherUsersOrders = GetOrdersByUserId(userId,allUsers);
-            List<OrderedProducts> currentUserOrderedProduct=new List<OrderedProducts>();
-            List<OrderedProducts> allUsersOrderedProduct= new List<OrderedProducts>();
+            List<Order> otherUsersOrders = GetAllOtherOrders(allOtherUsers);
+            //List<OrderedProducts> currentUserOrderedProduct=new List<OrderedProducts>();
+            //List<OrderedProducts> allUsersOrderedProduct= new List<OrderedProducts>();
+            HashSet<OrderedProducts> currentUserOrderedProduct = new HashSet<OrderedProducts>();
+            HashSet<OrderedProducts> allOtherUsersOrderedProduct = new HashSet<OrderedProducts>();
+
             // HashSet<OrderedProducts> allUsersOrderedProduct= new HashSet<OrderedProducts>();
             //use disjoin,negation
             //a.ExceptWith
 
-            List<OrderedProducts> allUsersOrderedProductWIthoutRepetiotion=new List<OrderedProducts>();
+            foreach (Order order in currentUserOrders)
+            {
+                foreach (OrderedProducts product in order.GetOrderedProducts())
+                {
+                    currentUserOrderedProduct.Add(product);
+                }
+            }
 
             foreach (Order order in otherUsersOrders)
             {
-                foreach (Order order1 in currentUserOrders)
+                foreach (OrderedProducts product in order.GetOrderedProducts())
                 {
-                    currentUserOrderedProduct = order.GetOrderedProducts();
-                    allUsersOrderedProduct = order1.GetOrderedProducts();
-
-                    foreach (OrderedProducts product in currentUserOrderedProduct)
-                    {
-                        foreach (OrderedProducts product2 in allUsersOrderedProduct)
-                        {
-                            if (product.GetProduct().GetId() != product2.GetProduct().GetId())
-                            {
-                               allUsersOrderedProductWIthoutRepetiotion.Add(product2);
-                            }
-                        }
-                    }
+                    allOtherUsersOrderedProduct.Add(product);
                 }
             }
-            return allUsersOrderedProductWIthoutRepetiotion; // hashset has .ToArray() method.
+
+            //foreach (Order order in otherUsersOrders)
+            //{
+            //    foreach (Order order1 in currentUserOrders)
+            //    {
+            //        currentUserOrderedProduct = order.GetOrderedProducts().ToHashSet();
+            //        allOtherUsersOrderedProduct = order1.GetOrderedProducts().ToHashSet();
+            //    }
+            //}
+
+            allOtherUsersOrderedProduct.ExceptWith(currentUserOrderedProduct);
+
+
+            return allOtherUsersOrderedProduct.ToArray(); // hashset has .ToArray() method.
 
         }
-        private List<Product> GetRecommendedProducts(List<User> users,List<OrderedProducts> allProducts)
+        private List<Product> GetRecommendedProducts(List<User> users, OrderedProducts[] allProducts)
         {
-            Dictionary<Product,int> productCount = new Dictionary<Product,int>();
+            Dictionary<Product, int> productCount = new Dictionary<Product, int>();
+            List<OrderedProducts> products = allProducts.ToList();
 
-            foreach(User user in users)
+            foreach (User user in users)
             {
-                foreach(Order order in orderManager.GetOrdersByUserId(user.getId()))
+                foreach (Order order in orderManager.GetOrdersByUserId(user.getId()))
                 {
-                    foreach(OrderedProducts orderedProducts in order.GetOrderedProducts())
+                    foreach (OrderedProducts orderedProducts in order.GetOrderedProducts())
                     {
-                        if (allProducts.Contains(orderedProducts))
+                        if (products.Contains(orderedProducts))
                         {
                             if (productCount.ContainsKey(orderedProducts.GetProduct()))
                             {
@@ -115,12 +124,12 @@ namespace LogicLayer
                         }
                     }
                 }
-                
+
             }
-           return GetTop10Products(productCount);
+            return GetTop10Products(productCount);
         }
 
-        private List<Product> GetTop10Products(Dictionary<Product,int> productCount)
+        private List<Product> GetTop10Products(Dictionary<Product, int> productCount)
         {
             List<Product> topProducts = new List<Product>();
 
@@ -141,14 +150,14 @@ namespace LogicLayer
                 {
                     break;
                 }
-                    
+
 
                 topProducts.Add(topProduct);
 
                 productCount[topProduct] = 0;
             }
-            
-            return topProducts; 
+
+            return topProducts;
 
         }
     }

@@ -1,7 +1,7 @@
 ﻿using DataAccessLayer;
 using EntityClassesLayer;
-using LogicLayer;
 using EntityClassesLayer.Exceptions;
+using LogicLayer.Managers;
 
 namespace DesktopApplication
 {
@@ -43,7 +43,7 @@ namespace DesktopApplication
                     MessageBox.Show("Please enter a valid price.");
                     return; 
                 }
-
+                
                 AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity);
 
                 audioBook.CheckProperties(title,author,description,availability,price, genre, quantity);

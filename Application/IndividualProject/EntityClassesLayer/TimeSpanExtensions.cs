@@ -10,7 +10,7 @@ namespace EntityClassesLayer
     {
         public static string ShowAsHoursAndMinutes(this TimeSpan value)
         {
-            return $"{value.Days * 24 + value.Hours}:{value.Minutes}";
+            return $"{value.Days * 24 + value.Hours} hours :{value.Minutes} minutes";
         }
     }
 }

@@ -7,14 +7,14 @@ using DataAccessLayer;
 using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
 
-namespace LogicLayer
+namespace LogicLayer.Managers
 {
     public class CredentialService
     {
         ICredentialServiceDBManager dbManager;
 
-        public CredentialService(ICredentialServiceDBManager accountServiceDBManager) 
-        { 
+        public CredentialService(ICredentialServiceDBManager accountServiceDBManager)
+        {
             dbManager = accountServiceDBManager;
         }
 
@@ -44,7 +44,7 @@ namespace LogicLayer
         }
         public bool CheckUsernameExistance(string username)
         {
-           return dbManager.CheckNameExistance(username);
+            return dbManager.CheckNameExistance(username);
         }
         public bool CheckEmailExistance(string email)
         {

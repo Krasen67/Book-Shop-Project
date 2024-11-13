@@ -1,6 +1,6 @@
 using DataAccessLayer;
 using EntityClassesLayer;
-using LogicLayer;
+using LogicLayer.Managers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -49,7 +49,7 @@ namespace WebApplication.Pages
 
             if (!isUsernameExists && !isEmailExists)
             {
-                User user=new User(userID,currentUser.username,currentUser.email,currentUser.password);
+                User user=new User(userID,currentUser.username,currentUser.email,currentUser.password,currentUser.address);
                 userManager.UpdateUserDetails(user);
                 ViewData["SuccessMessage"] = "Credentials changed successfully!";
                 return Page();

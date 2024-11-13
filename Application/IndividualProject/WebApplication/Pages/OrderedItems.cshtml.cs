@@ -1,7 +1,7 @@
 using DataAccessLayer;
 using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
-using LogicLayer;
+using LogicLayer.Managers;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

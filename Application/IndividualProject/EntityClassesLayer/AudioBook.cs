@@ -7,7 +7,6 @@ namespace EntityClassesLayer
     {
        private string narrator;
        private TimeSpan duration;
-
         public AudioBook(string narrator, TimeSpan duration,int? id,string title,string author,string description,
         string availabilty,decimal price,string genre,int quantity) : base(id,title,author,description,
         availabilty,price,genre,quantity)
@@ -35,7 +34,10 @@ namespace EntityClassesLayer
             CheckNarrator(narrator);
             CheckDuration(duration);
         }
-
+        public string ShowTimeSpanAsHoursAndMinutes(TimeSpan duration)
+        {
+           return TimeSpanExtensions.ShowAsHoursAndMinutes(duration);
+        }
         public string GetNarrator()
         {
             return narrator;

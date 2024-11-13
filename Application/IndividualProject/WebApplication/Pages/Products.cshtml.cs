@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using EntityClassesLayer;
-using LogicLayer;
 using DataAccessLayer;
+using LogicLayer.Managers;
 
 namespace WebApplication.Pages
 {

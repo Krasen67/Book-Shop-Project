@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LogicLayer
+namespace LogicLayer.Managers
 {
     public class UserManager
     {
@@ -23,7 +23,7 @@ namespace LogicLayer
         }
         public User GetUserByUsername(string username)
         {
-           return _userDBManager.GetUserByUsername(username);
+            return _userDBManager.GetUserByUsername(username);
         }
         public User GetUserById(int userId)
         {
@@ -31,7 +31,7 @@ namespace LogicLayer
         }
         public void InsertUserAddress(int userId, string address)
         {
-            _userDBManager.InsertUserAddress(userId,address);
+            _userDBManager.InsertUserAddress(userId, address);
         }
         public void UpdateUserDetails(User user)
         {

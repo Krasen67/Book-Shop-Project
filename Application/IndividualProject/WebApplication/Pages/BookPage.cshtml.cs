@@ -1,6 +1,6 @@
 using DataAccessLayer;
 using EntityClassesLayer;
-using LogicLayer;
+using LogicLayer.Managers;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -31,15 +31,17 @@ namespace WebApplication.Pages
             ProductManager productManager = new ProductManager(productDBManager);
 
             var userIdClaim = User.FindFirstValue("ID");
-            int userID = int.Parse(userIdClaim);
+            if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userID))
+            {
+                ViewData["Error"] = "You need to be logged in to an account to buy a product!";
+                return Page();
+            }
+            else
+            {
+                userID = int.Parse(userIdClaim);
+            }
 
-            //if (!int.TryParse(userID, out userIdClaim))
-            //{
-                
-            //}
 
-
-            CheckUser(userID);
 
             OrderedProducts orderedProducts = new OrderedProducts(productManager.GetProductById(id), quantity);
 
@@ -65,15 +67,7 @@ namespace WebApplication.Pages
 
             book = (Book)product;
         }
-        private IActionResult CheckUser(int id)
-        {
-            if (id == null)
-            {
-                ViewData["BackendError"] = "You need to login to add a product to the cart";
-                return Page();
-            }
-            return Page();
-        }
+
 
     }
 }

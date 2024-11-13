@@ -32,21 +32,26 @@
                 <p id="availavilityTXT" class="availability-text">Availability: @Model.book.GetAvailiabilityAsString()</p>
             </div>
 
-            <div class="button-container">
-                <form method="post">
-                    <input type="hidden" name="id" value="@Model.book.GetId()" />
-                    <div class="dropdown-container mb-3">
-                        <select id="quantityDropdown" name="quantity" class="form-select" required>
-                            <option value="" disabled selected>Quantity</option>
-                            @for (int i = 1; i <= 10; i++)
-                            {
-                                <option value="@i">@i</option>
-                            }
-                        </select>
-                    </div>
-                    <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg">Buy</button>
-                </form>
-            </div>
+@*             @if (User.IsInRole("User"))
+ *@                <div class="button-container">
+                    <form method="post">
+                        <input type="hidden" name="id" value="@Model.book.GetId()" />
+                        <div class="dropdown-container mb-3">
+                            <select id="quantityDropdown" name="quantity" class="form-select" required>
+                                <option value="" selected>Quantity</option>
+                                @for (int i = 1; i <= 10; i++)
+                                {
+                                    <option value="@i">@i</option>
+                                }
+                            </select>
+                        </div>
+                        <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg">Buy</button>
+                    </form>
+                </div>
+
+
+
+            
         </div>
     </div>
 

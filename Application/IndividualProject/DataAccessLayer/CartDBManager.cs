@@ -19,7 +19,7 @@ namespace DataAccessLayer
                 {
                     connection.Open();
 
-                    string query = @"INSERT INTO cart (user_id, product_id,quantity) VALUES (@UserId, @ProductId,@Quantity);";
+                    string query = @"INSERT INTO cartProduct (user_id, product_id,quantity) VALUES (@UserId, @ProductId,@Quantity);";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -60,7 +60,7 @@ namespace DataAccessLayer
                            p.quantity AS product_quantity, 
                            c.quantity AS cart_quantity
                     FROM [dbi529535_soloprj2].[dbo].[product] p
-                    INNER JOIN [dbi529535_soloprj2].[dbo].[cart] c 
+                    INNER JOIN [dbi529535_soloprj2].[dbo].[cartProduct] c 
                         ON p.id = c.product_id
                     WHERE c.user_id = @UserId;";
 
@@ -109,7 +109,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Query to remove the product from the cart for the specific user
-                    string query = @"DELETE FROM cart WHERE user_id = @UserId AND product_id = @ProductId;";
+                    string query = @"DELETE FROM cartProduct WHERE user_id = @UserId AND product_id = @ProductId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -138,7 +138,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Query to retrieve the quantity of a specific product for a user
-                    string query = @"SELECT quantity FROM cart WHERE user_id = @UserId AND product_id = @ProductId;";
+                    string query = @"SELECT quantity FROM cartProduct WHERE user_id = @UserId AND product_id = @ProductId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -175,7 +175,7 @@ namespace DataAccessLayer
                     if (currentQuantity > 0)
                     {
                         // If it exists, update the quantity
-                        string updateQuery = @"UPDATE cart SET quantity = quantity + @QuantityToAdd WHERE user_id = @UserId AND product_id = @ProductId;";
+                        string updateQuery = @"UPDATE cartProduct SET quantity = quantity + @QuantityToAdd WHERE user_id = @UserId AND product_id = @ProductId;";
 
                         using (SqlCommand command = new SqlCommand(updateQuery, connection))
                         {
@@ -209,7 +209,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Query to delete the row with the specified user_id and product_id
-                    string query = @"DELETE FROM cart WHERE user_id = @UserId AND product_id = @ProductId;";
+                    string query = @"DELETE FROM cartProduct WHERE user_id = @UserId AND product_id = @ProductId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {

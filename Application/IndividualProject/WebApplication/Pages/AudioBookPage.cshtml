@@ -60,5 +60,5 @@
         <p>Genres: @Model.audioBook.GetGenres()</p>
         <p>Description: @Model.audioBook.GetDescription()</p>
         <p>Narrator: @Model.audioBook.GetNarrator()</p>
-        <p>Duration: @Model.audioBook.GetDuration()</p>
+    <p>Duration: @Model.audioBook.ShowTimeSpanAsHoursAndMinutes(@Model.audioBook.GetDuration())</p>
 </body>
