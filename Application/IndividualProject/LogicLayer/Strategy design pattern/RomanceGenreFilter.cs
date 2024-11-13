@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace LogicLayer.Strategy_design_pattern
 {
-    public class RomanceGenreFilter : IFilterByGenre
+    public class RomanceGenreFilter : IFilterByGenreStrategy
     {
         ProductManager productManager = new ProductManager(new ProductDBManager());
         public List<Product> GetFilteredProducts(string genre)

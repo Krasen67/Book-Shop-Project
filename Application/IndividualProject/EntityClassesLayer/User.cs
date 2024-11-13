@@ -13,6 +13,7 @@ namespace EntityClassesLayer
         private string password;
         private string email;
         private string address;
+        private IFilterByGenreStrategy filterByGenreStrategy;
 
         public User(string username, string password, string email)
         {
@@ -35,6 +36,22 @@ namespace EntityClassesLayer
             this.email = email;
             this.password = password;
             this.address = address;
+        }
+
+        public User(int id, string username, string password, string email, string address, IFilterByGenreStrategy filterByGenreStrategy) : this(id, username, password, email, address)
+        {
+            this.id = id;
+            this.username = username;
+            this.email = email;
+            this.password = password;
+            this.address = address;
+            this.filterByGenreStrategy = filterByGenreStrategy;
+        }
+
+
+        public void SetStrategy(IFilterByGenreStrategy strategy)
+        {
+            this.filterByGenreStrategy=strategy;
         }
 
         public int getId() { return id; }   

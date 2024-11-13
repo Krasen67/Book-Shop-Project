@@ -1,13 +1,12 @@
-﻿using EntityClassesLayer;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace LogicLayer.Strategy_design_pattern
+namespace EntityClassesLayer
 {
-    public interface IFilterByGenre
+    public interface IFilterByGenreStrategy
     {
         public List<Product> GetFilteredProducts(string genre);
     }
