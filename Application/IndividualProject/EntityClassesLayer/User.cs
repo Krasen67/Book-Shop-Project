@@ -38,7 +38,7 @@ namespace EntityClassesLayer
             this.address = address;
         }
 
-        public User(int id, string username, string password, string email, string address, IFilterByGenreStrategy filterByGenreStrategy) : this(id, username, password, email, address)
+        public User(int id, string username, string password, string email, string address, IFilterByGenreStrategy filterByGenreStrategy)
         {
             this.id = id;
             this.username = username;
