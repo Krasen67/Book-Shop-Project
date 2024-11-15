@@ -47,9 +47,6 @@ namespace EntityClassesLayer
 
             switch (normalizedGenre.Trim()) 
             {
-                case "Fiction":
-                    return Genres.Fiction;
-
                 case "Mystery":
                     return Genres.Mystery;
 
@@ -58,24 +55,14 @@ namespace EntityClassesLayer
 
                 case "Fantasy":
                     return Genres.Fantasy;
-
-                case "Science Fiction":
-                    return Genres.Science_Fiction;
-
-                case "Historical Fiction":
-                    return Genres.Historical_Fiction;
-
-                case "Non Fiction":
-                    return Genres.Non_Fiction;
-
                 case "Horror":
                     return Genres.Horror;
 
                 case "Biography":
                     return Genres.Biography;
 
-                case "Self Help":
-                    return Genres.Self_Help;
+                case "Adventure":
+                    return Genres.Adventure;
                 default:
                     throw new InvalidPropertiesException("Invalid genre provided.");
             }

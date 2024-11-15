@@ -21,6 +21,10 @@ namespace DesktopApplication
             InitializeComponent();
             this.audioBook = audioBook;
             this.productManager = productManager;
+
+            quantityNUD.Maximum = 10001;
+            hoursNUD.Maximum = 10000;
+            minutesNUD.Maximum = 60;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)

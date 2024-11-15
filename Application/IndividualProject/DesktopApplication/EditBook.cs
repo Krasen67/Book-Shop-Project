@@ -21,6 +21,9 @@ namespace DesktopApplication
             InitializeComponent();
             this.book = book;
             this.productManager = productManager;
+
+            quantityNUD.Maximum = 10001;
+            pagesNUD.Maximum = 10000;
         }
 
         private void confirmBTN_Click(object sender, EventArgs e)

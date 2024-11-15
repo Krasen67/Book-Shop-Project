@@ -11,7 +11,11 @@ namespace LogicLayer.Strategy_design_pattern
 {
     public class RomanceGenreFilter : IFilterByGenreStrategy
     {
-        ProductManager productManager = new ProductManager(new ProductDBManager());
+        private ProductManager productManager;
+        public RomanceGenreFilter(ProductManager productManager)
+        {
+            this.productManager = productManager;
+        }
         public List<Product> GetFilteredProducts(string genre)
         {
             return productManager.GetPRoductsByFilter("Romance");

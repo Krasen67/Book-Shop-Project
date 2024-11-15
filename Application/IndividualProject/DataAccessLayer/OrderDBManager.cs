@@ -50,7 +50,6 @@ namespace DataAccessLayer
                 Console.WriteLine($"Error inserting order: {ex.Message}");
             }
         }
-
         private void InsertOrderItem(int orderId, OrderedProducts orderedProducts, SqlConnection connection)
         {
             try
@@ -121,7 +120,6 @@ namespace DataAccessLayer
 
             return orders;
         }
-
         private List<OrderedProducts> GetOrderItems(int orderId, SqlConnection connection)
         {
             List<OrderedProducts> orderItems = new List<OrderedProducts>();

@@ -10,9 +10,14 @@ using System.Threading.Tasks;
 namespace LogicLayer.Strategy_design_pattern
 {
     public class FantasyGenreFilter : IFilterByGenreStrategy
-
     {
-        ProductManager productManager = new ProductManager(new ProductDBManager());
+        private ProductManager productManager;
+
+        public FantasyGenreFilter(ProductManager productManager)
+        {
+            this.productManager = productManager;
+        }
+
         public List<Product> GetFilteredProducts(string genre)
         {
             return productManager.GetPRoductsByFilter("Fantasy");

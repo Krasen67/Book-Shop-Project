@@ -13,9 +13,9 @@ namespace LogicLayer.Managers
     {
         ICredentialServiceDBManager dbManager;
 
-        public CredentialService(ICredentialServiceDBManager accountServiceDBManager)
+        public CredentialService(ICredentialServiceDBManager credentialService)
         {
-            dbManager = accountServiceDBManager;
+            dbManager = credentialService;
         }
 
         public string HashPassword(string password)

@@ -55,7 +55,6 @@ namespace DataAccessLayer
                 return -1;
             }
         }
-
         private void InsertBook(int productId, Book book, SqlConnection connection)
         {
             string query = @"INSERT INTO book (book_id, cover, pages)
@@ -70,7 +69,6 @@ namespace DataAccessLayer
                 command.ExecuteNonQuery(); // Execute the insert command
             }
         }
-
         private void InsertAudioBook(int productId, AudioBook audioBook, SqlConnection connection)
         {
             string formattedDuration = audioBook.GetDuration().ToString(@"d\.hh\:mm\:ss");
@@ -87,7 +85,6 @@ namespace DataAccessLayer
                 command.ExecuteNonQuery(); // Execute the insert command
             }
         }
-
         public List<Product> GetAllProducts()
         {
             List<Product> products = new List<Product>();
@@ -147,7 +144,6 @@ namespace DataAccessLayer
             }
             return products;
         }
-
         public void EditProduct(Product product)
         {
             using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
@@ -196,7 +192,6 @@ namespace DataAccessLayer
                 }
             }
         }
-
         private void EditBook(Book book, SqlConnection connection, SqlTransaction transaction)
         {
             string query = @"UPDATE book 
@@ -212,9 +207,10 @@ namespace DataAccessLayer
                 command.ExecuteNonQuery();
             }
         }
-
         private void EditAudioBook(AudioBook audioBook, SqlConnection connection, SqlTransaction transaction)
         {
+            string formattedDuration = audioBook.GetDuration().ToString(@"d\.hh\:mm\:ss");
+
             string query = @"UPDATE audiobook 
                              SET narrator = @narrator, duration = @duration 
                              WHERE audioBook_id = @audioBookID;";
@@ -223,12 +219,11 @@ namespace DataAccessLayer
             {
                 command.Parameters.AddWithValue("@audioBookID", audioBook.GetId()); // Assuming you have an ID for the audiobook
                 command.Parameters.AddWithValue("@narrator", audioBook.GetNarrator());
-                command.Parameters.AddWithValue("@duration", audioBook.GetDurationAsInt()); // Adjust according to your database design
+                command.Parameters.AddWithValue("@duration", formattedDuration); // Adjust according to your database design
 
                 command.ExecuteNonQuery();
             }
         }
-
         public void DeleteProduct(int productId)
         {
             using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
@@ -275,7 +270,6 @@ namespace DataAccessLayer
                 command.ExecuteNonQuery();
             }
         }
-
         private void DeleteAudioBook(int productId, SqlConnection connection, SqlTransaction transaction)
         {
             string query = @"DELETE FROM audiobook WHERE audioBook_id = @audioBookID;";
@@ -297,7 +291,6 @@ namespace DataAccessLayer
                 return count > 0; // Returns true if the count is greater than 0, false otherwise
             }
         }
-
         private bool IsAudioBook(int productId, SqlConnection connection, SqlTransaction transaction = null)
         {
             string query = @"SELECT COUNT(*) FROM audiobook WHERE audioBook_id = @productID";
@@ -570,7 +563,6 @@ namespace DataAccessLayer
 
             return book; // Return the book object with the additional details
         }
-
         private Product GetAudioBookById(int productId, Product product, SqlConnection connection, SqlTransaction transaction)
         {
             AudioBook audioBook = null;

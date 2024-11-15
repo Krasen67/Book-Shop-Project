@@ -14,7 +14,7 @@ namespace DesktopApplication
             InitializeComponent();
             this.productManager = productManager;
 
-            quantityNUD.Maximum = 10000;
+            quantityNUD.Maximum = 10001;
             hoursNUD.Maximum = 10000;
             minutesNUD.Maximum = 60;
         }

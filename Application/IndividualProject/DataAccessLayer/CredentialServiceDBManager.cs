@@ -76,7 +76,6 @@ namespace DataAccessLayer
 
             return emailExists;
         }
-
         public string GetPasswordByUsername(string name)
         {
             string password = null;

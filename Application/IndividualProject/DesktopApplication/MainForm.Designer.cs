@@ -30,8 +30,6 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             sideMenu = new Panel();
-            iconButton5 = new FontAwesome.Sharp.IconButton();
-            iconButton4 = new FontAwesome.Sharp.IconButton();
             statisticsBTN = new FontAwesome.Sharp.IconButton();
             bookBTN = new FontAwesome.Sharp.IconButton();
             panelLogo = new Panel();
@@ -57,8 +55,6 @@
             // sideMenu
             // 
             sideMenu.BackColor = Color.FromArgb(92, 75, 153);
-            sideMenu.Controls.Add(iconButton5);
-            sideMenu.Controls.Add(iconButton4);
             sideMenu.Controls.Add(statisticsBTN);
             sideMenu.Controls.Add(bookBTN);
             sideMenu.Controls.Add(panelLogo);
@@ -67,46 +63,6 @@
             sideMenu.Name = "sideMenu";
             sideMenu.Size = new Size(250, 635);
             sideMenu.TabIndex = 0;
-            // 
-            // iconButton5
-            // 
-            iconButton5.Dock = DockStyle.Top;
-            iconButton5.FlatAppearance.BorderSize = 0;
-            iconButton5.FlatStyle = FlatStyle.Flat;
-            iconButton5.ForeColor = Color.FromArgb(24, 28, 20);
-            iconButton5.IconChar = FontAwesome.Sharp.IconChar.Book;
-            iconButton5.IconColor = Color.Gainsboro;
-            iconButton5.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            iconButton5.ImageAlign = ContentAlignment.MiddleLeft;
-            iconButton5.Location = new Point(0, 356);
-            iconButton5.Name = "iconButton5";
-            iconButton5.Padding = new Padding(10, 0, 10, 0);
-            iconButton5.Size = new Size(250, 77);
-            iconButton5.TabIndex = 4;
-            iconButton5.Text = "iconButton5";
-            iconButton5.TextAlign = ContentAlignment.MiddleLeft;
-            iconButton5.TextImageRelation = TextImageRelation.ImageBeforeText;
-            iconButton5.UseVisualStyleBackColor = true;
-            // 
-            // iconButton4
-            // 
-            iconButton4.Dock = DockStyle.Top;
-            iconButton4.FlatAppearance.BorderSize = 0;
-            iconButton4.FlatStyle = FlatStyle.Flat;
-            iconButton4.ForeColor = SystemColors.ActiveCaptionText;
-            iconButton4.IconChar = FontAwesome.Sharp.IconChar.Book;
-            iconButton4.IconColor = Color.Gainsboro;
-            iconButton4.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            iconButton4.ImageAlign = ContentAlignment.MiddleLeft;
-            iconButton4.Location = new Point(0, 279);
-            iconButton4.Name = "iconButton4";
-            iconButton4.Padding = new Padding(10, 0, 10, 0);
-            iconButton4.Size = new Size(250, 77);
-            iconButton4.TabIndex = 3;
-            iconButton4.Text = "iconButton4";
-            iconButton4.TextAlign = ContentAlignment.MiddleLeft;
-            iconButton4.TextImageRelation = TextImageRelation.ImageBeforeText;
-            iconButton4.UseVisualStyleBackColor = true;
             // 
             // statisticsBTN
             // 
@@ -307,8 +263,6 @@
         private Panel sideMenu;
         private FontAwesome.Sharp.IconButton bookBTN;
         private Panel panelLogo;
-        private FontAwesome.Sharp.IconButton iconButton5;
-        private FontAwesome.Sharp.IconButton iconButton4;
         private FontAwesome.Sharp.IconButton statisticsBTN;
         private PictureBox logoBTN;
         private Panel titleBarPanel;
