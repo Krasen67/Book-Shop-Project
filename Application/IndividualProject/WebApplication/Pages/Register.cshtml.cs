@@ -9,8 +9,18 @@ namespace WebApplication.Pages
 {
     public class RegisterModel : PageModel
     {
+        private readonly CredentialService _credentialService;
+        private readonly UserManager _userManager;
+
         [BindProperty]
         public Model.RegisterDTO User { get; set; }
+
+        public RegisterModel(CredentialService credentialService, UserManager userManager)
+        {
+            _credentialService = credentialService;
+            _userManager = userManager;
+        }
+
         public void OnGet()
         {
         }
@@ -22,20 +32,16 @@ namespace WebApplication.Pages
             }
             else
             {
-                UserManager userManager = new UserManager(new UserDBManager());
-                CredentialService accountService = new CredentialService(new CredentialServiceDBManager());
-
-
-                bool isUsernameExists = accountService.CheckUsernameExistance(User.username);
-                bool isEmailExists = accountService.CheckEmailExistance(User.email);
+                bool isUsernameExists = _credentialService.CheckUsernameExistance(User.username);
+                bool isEmailExists = _credentialService.CheckEmailExistance(User.email);
 
                 if (!isUsernameExists && !isEmailExists)
                 {
-                    string password = accountService.HashPassword(User.password);
+                    string password = _credentialService.HashPassword(User.password);
 
                     User user = new User(User.username,password,User.email);
 
-                    userManager.InsertUser(user);
+                    _userManager.InsertUser(user);
 
                     TempData["SuccessMessage"] = "Registration successful! Please log in.";
                     return new RedirectToPageResult("/LogIn");

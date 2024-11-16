@@ -13,12 +13,17 @@ namespace WebApplication.Pages
 {
     public class LogInModel : PageModel
     {
+        private readonly CredentialService _credentialService;
+        private readonly UserManager _userManager;
+
         [BindProperty]
         public Model.LoginDTO User {get; set;}
 
-        public LogInModel()
+        public LogInModel(CredentialService credentialService,UserManager userManager)
         {
             User = new Model.LoginDTO();
+            _credentialService = credentialService;
+            _userManager = userManager;
         }
         public void OnGet()
         {
@@ -35,11 +40,8 @@ namespace WebApplication.Pages
             }
             else
             {
-                CredentialService credentialService=new CredentialService(new CredentialServiceDBManager());
-                UserManager userManager = new UserManager(new UserDBManager());
-
-                bool usernameExists = credentialService.CheckUsernameExistance(User.username);
-                bool passwordCorrect = credentialService.CheckHashedPassword(User.password, credentialService.GetPasswordByUsername(User.username));
+                bool usernameExists = _credentialService.CheckUsernameExistance(User.username);
+                bool passwordCorrect = _credentialService.CheckHashedPassword(User.password, _credentialService.GetPasswordByUsername(User.username));
                 
                 if (usernameExists && passwordCorrect)
                 {
@@ -50,7 +52,7 @@ namespace WebApplication.Pages
                         Response.Cookies.Append(nameof(User.username), User.username, cookieOptions);
                     }
 
-                    User user = userManager.GetUserByUsername(User.username);
+                    User user = _userManager.GetUserByUsername(User.username);
                     List<Claim> claims = new List<Claim>
                     {
                         new Claim("ID", user.getId().ToString()),
@@ -58,7 +60,7 @@ namespace WebApplication.Pages
                         new Claim(ClaimTypes.Name, user.GetUsername())
                     };
 
-                    if (userManager.IsUserAdmin(user.getId()) == true)
+                    if (_userManager.IsUserAdmin(user.getId()) == true)
                     {
                         claims.Add(new Claim(ClaimTypes.Role, "Admin"));
                         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);

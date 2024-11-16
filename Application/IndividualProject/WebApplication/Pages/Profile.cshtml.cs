@@ -11,46 +11,47 @@ namespace WebApplication.Pages
     [Authorize(Roles = "User")]
     public class ProfileModel : PageModel
     {
+        private readonly CredentialService _credentialService;
+        private readonly UserManager _userManager;
+
         [BindProperty]
         public Model.UserDTO currentUser {  get; set; }
+
+        public ProfileModel(CredentialService credentialService, UserManager userManager)
+        {
+            this._credentialService = credentialService;
+            this._userManager = userManager;
+        }
+
         public void OnGet()
         {
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            UserDBManager userDBManager = new UserDBManager();
-            UserManager userManager = new UserManager(userDBManager);
-
-            User user=userManager.GetUserById(userID);
+            User user=_userManager.GetUserById(userID);
 
             currentUser = new Model.UserDTO(user.GetEmail(), user.GetUsername(), user.GetAddress().Trim(), user.GetPassword());
 
         }
         public IActionResult OnPostSave()
         {
-            UserDBManager userDBManager = new UserDBManager();
-            UserManager userManager = new UserManager(userDBManager);
-
-            CredentialServiceDBManager accountServiceDBManager = new CredentialServiceDBManager();
-            CredentialService accountService = new CredentialService(accountServiceDBManager);
-
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            User currentUserDetails = userManager.GetUserById(userID);
+            User currentUserDetails = _userManager.GetUserById(userID);
 
             // Check if the username or email is being changed
             bool isUsernameChanged = currentUser.username != currentUserDetails.GetUsername();
             bool isEmailChanged = currentUser.email != currentUserDetails.GetEmail();
 
             // Check if the new username or email exists only if they are changed
-            bool isUsernameExists = isUsernameChanged && accountService.CheckUsernameExistance(currentUser.username);
-            bool isEmailExists = isEmailChanged && accountService.CheckEmailExistance(currentUser.email);
+            bool isUsernameExists = isUsernameChanged && _credentialService.CheckUsernameExistance(currentUser.username);
+            bool isEmailExists = isEmailChanged && _credentialService.CheckEmailExistance(currentUser.email);
 
             if (!isUsernameExists && !isEmailExists)
             {
                 User user=new User(userID,currentUser.username,currentUser.email,currentUser.password,currentUser.address);
-                userManager.UpdateUserDetails(user);
+                _userManager.UpdateUserDetails(user);
                 ViewData["SuccessMessage"] = "Credentials changed successfully!";
                 return Page();
             }

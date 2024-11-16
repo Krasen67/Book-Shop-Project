@@ -13,15 +13,22 @@ namespace WebApplication.Pages
     [Authorize(Roles = "User")]
     public class OrderedItemsModel : PageModel
     {
+        private readonly Cart _cartManager;
+        private readonly OrderManager _orderManager;
+        private readonly UserManager  _userManager;
+
         public List<OrderedProducts> OrderedProducts { get; set; }
         public User user {  get; set; }
 
         [BindProperty]
         public string address {  get; set; }    
         
-        public OrderedItemsModel()
+        public OrderedItemsModel(Cart cartManager,OrderManager orderManager,UserManager userManager)
         {
             OrderedProducts = new List<OrderedProducts>();
+            _cartManager = cartManager;
+            _orderManager = orderManager;
+            _userManager = userManager;
         }
         public void OnGet()
         {
@@ -36,52 +43,37 @@ namespace WebApplication.Pages
                 ViewData["BackendError"] = "You dont have any items in the cart.";
                 return Page();
             }
-                OrderDBManager orderDBManager = new OrderDBManager();
-                OrderManager orderManager = new OrderManager(orderDBManager);
-
-                UserDBManager userDBManager = new UserDBManager();
-                UserManager userManager = new UserManager(userDBManager);
-
-                CartDBManager cartDBManager = new CartDBManager();
-                Cart cartManager = new Cart(cartDBManager);
 
                 var userIdClaim = User.FindFirstValue("ID");
                 int userID = int.Parse(userIdClaim);
 
-                userManager.InsertUserAddress(userID, address);
+                _userManager.InsertUserAddress(userID, address);
 
                 Order order = new Order(userID, OrderedProducts, address);
 
-                orderManager.InsertOrder(order);
+                _orderManager.InsertOrder(order);
 
                 foreach (var product in OrderedProducts)
                 {
-                    cartManager.DeleteProductFromCart(userID, (int)product.GetProduct().GetId());
+                    _cartManager.DeleteProductFromCart(userID, (int)product.GetProduct().GetId());
                 }
 
                 return RedirectToPage("OrderIsComing");
         }
         private void FillList()
         {
-            CartDBManager cartDBManager = new CartDBManager();
-            Cart cartManager = new Cart(cartDBManager);
-
-
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            OrderedProducts = cartManager.GetProductsByUserId(userID);
+            OrderedProducts = _cartManager.GetProductsByUserId(userID);
 
         }
         private IActionResult CheckUserAddress()
         {
-            UserDBManager userDBManager = new UserDBManager();
-            UserManager userManager = new UserManager(userDBManager);
-
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            User user=userManager.GetUserById(userID);
+            User user=_userManager.GetUserById(userID);
 
             if (user.GetAddress() == null)
             {

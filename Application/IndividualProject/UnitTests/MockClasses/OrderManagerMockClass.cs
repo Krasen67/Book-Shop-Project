@@ -1,0 +1,32 @@
+﻿using DataAccessLayer.Interfaces;
+using EntityClassesLayer;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace UnitTests.MockClasses
+{
+    public class OrderManagerMockClass : IOrderDBManager
+    {
+        private List<Order> orders=new List<Order>();   
+        public List<Order> GetOrdersByUserId(int userId)
+        {
+            List<Order> ordersResult = new List<Order>();
+            foreach (Order order in orders)
+            {
+                if(order.GetUserId() == userId)
+                {
+                    ordersResult.Add(order);
+                }
+            }
+            return ordersResult;
+        }
+
+        public void InsertOrder(Order order)
+        {
+            orders.Add(order);
+        }
+    }
+}

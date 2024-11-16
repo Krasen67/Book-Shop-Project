@@ -9,8 +9,18 @@ namespace WebApplication.Pages
 {
     public class AudioBookPageModel : PageModel
     {
+        private readonly Cart _cartManager;
+        private readonly ProductManager _productManager;
+
         public Product product { get; set; }
         public AudioBook audioBook { get; set; }
+
+        public AudioBookPageModel(Cart cartManager, ProductManager productManager)
+        {
+            _cartManager = cartManager;
+            _productManager = productManager;
+        }
+
         public IActionResult OnGet(int id)
         {
             GetAudioBook(id);
@@ -23,11 +33,6 @@ namespace WebApplication.Pages
         public IActionResult OnPostBuyBtn(int id,int quantity)
         {
             GetAudioBook(id);
-            CartDBManager cartDBManager = new CartDBManager();
-            Cart cartManager = new Cart(cartDBManager);
-
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
 
             var userIdClaim = User.FindFirstValue("ID");
             if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userID))
@@ -40,15 +45,15 @@ namespace WebApplication.Pages
                 userID = int.Parse(userIdClaim);
             }
 
-            OrderedProducts orderedProducts= new OrderedProducts(productManager.GetProductById(id),quantity);
+            OrderedProducts orderedProducts= new OrderedProducts(_productManager.GetProductById(id),quantity);
 
-            if (cartManager.GetProductsByUserId(userID).Count == 0)
+            if (_cartManager.GetProductsByUserId(userID).Count == 0)
             {
-                cartManager.InsertToCart(userID, orderedProducts);
+                _cartManager.InsertToCart(userID, orderedProducts);
             }
             else
             {
-                cartManager.AddQuantityToProduct(userID, orderedProducts);
+                _cartManager.AddQuantityToProduct(userID, orderedProducts);
             }
 
             ViewData["Message"] = "Product added to the cart successfully!";
@@ -57,10 +62,7 @@ namespace WebApplication.Pages
         }
         public void GetAudioBook(int id)
         {
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
-
-            product = productManager.GetProductById(id);
+            product = _productManager.GetProductById(id);
 
             audioBook = (AudioBook)product;
         }

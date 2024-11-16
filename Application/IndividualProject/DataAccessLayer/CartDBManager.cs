@@ -100,33 +100,6 @@ namespace DataAccessLayer
 
             return orderedProducts;
         }
-        public void RemoveProductFromCart(int userId, int productId)
-        {
-            try
-            {
-                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
-                {
-                    connection.Open();
-
-                    // Query to remove the product from the cart for the specific user
-                    string query = @"DELETE FROM cartProduct WHERE user_id = @UserId AND product_id = @ProductId;";
-
-                    using (SqlCommand command = new SqlCommand(query, connection))
-                    {
-                        command.Parameters.AddWithValue("@UserId", userId);
-                        command.Parameters.AddWithValue("@ProductId", productId);
-
-                        // Execute the delete command
-                        command.ExecuteNonQuery();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                // Handle exceptions as needed (logging, rethrowing, etc.)
-                throw new Exception("An error occurred while removing the product from the cart.", ex);
-            }
-        }
         public int GetProductQuantityById(int userId, int productId)
         {
             int quantity = 0;

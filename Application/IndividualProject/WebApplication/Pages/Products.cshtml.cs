@@ -8,17 +8,18 @@ namespace WebApplication.Pages
 {
     public class ProductsModel : PageModel
     {
+        private readonly ProductManager _productManager;
+
         public List<Product> products {  get; set; }
 
-        public ProductsModel()
+        public ProductsModel(ProductManager productManager)
         {
             products = new List<Product>();
+            this._productManager = productManager;
         }
         public void OnGet()
         {
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
-            products= productManager.GetAllProducts();
+            products= _productManager.GetAllProducts();
         }
     }
 }

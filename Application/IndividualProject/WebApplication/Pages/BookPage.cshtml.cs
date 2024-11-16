@@ -10,8 +10,18 @@ namespace WebApplication.Pages
 {
     public class ProductPageModel : PageModel
     {
+        private readonly ProductManager _productManager;
+        private readonly Cart _cart;
+
         public Product product { get; set; }
         public Book book { get; set; }
+
+        public ProductPageModel(ProductManager productManager, Cart cart)
+        {
+            _productManager = productManager;
+            _cart = cart;
+        }
+
         public IActionResult OnGet(int id)
         {
             GetBook(id);
@@ -24,11 +34,6 @@ namespace WebApplication.Pages
         public IActionResult OnPostBuyBtn(int id,int quantity)
         {
             GetBook(id);
-            CartDBManager cartDBManager = new CartDBManager();
-            Cart cartManager = new Cart(cartDBManager);
-
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
 
             var userIdClaim = User.FindFirstValue("ID");
             if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userID))
@@ -43,15 +48,15 @@ namespace WebApplication.Pages
 
 
 
-            OrderedProducts orderedProducts = new OrderedProducts(productManager.GetProductById(id), quantity);
+            OrderedProducts orderedProducts = new OrderedProducts(_productManager.GetProductById(id), quantity);
 
-            if (cartManager.GetProductsByUserId(userID).Count==0) 
+            if (_cart.GetProductsByUserId(userID).Count==0) 
             {
-                cartManager.InsertToCart(userID, orderedProducts);
+                _cart.InsertToCart(userID, orderedProducts);
             }
             else
             {
-                cartManager.AddQuantityToProduct(userID,orderedProducts);
+                _cart.AddQuantityToProduct(userID,orderedProducts);
             }
 
 
@@ -60,10 +65,7 @@ namespace WebApplication.Pages
         }
         private void GetBook(int id)
         {
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
-
-            product = productManager.GetProductById(id);
+            product = _productManager.GetProductById(id);
 
             book = (Book)product;
         }

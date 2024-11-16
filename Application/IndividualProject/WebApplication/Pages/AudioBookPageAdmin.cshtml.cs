@@ -11,10 +11,17 @@ namespace WebApplication.Pages
     [Authorize(Roles = "Admin")]
     public class AudioBookPageAdminModel : PageModel
     {
+        private readonly ProductManager _productManager;
+
         public Product product { get; set; }
         public AudioBook audioBook { get; set; }
         [BindProperty]
         public AudioBookDTO audioBookDTO { get; set; }
+
+        public AudioBookPageAdminModel(ProductManager productManager)
+        {
+            _productManager = productManager;
+        }
 
         public void OnGet(int id)
         {
@@ -23,20 +30,14 @@ namespace WebApplication.Pages
         }
         public IActionResult OnPostSaveChanges(int id)
         {
-
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
-
             CreateEditedBookObject(audioBookDTO, id);
 
-            productManager.EditProduct(audioBook);
+            _productManager.EditProduct(audioBook);
             return RedirectToPage("/AudioBookPageAdmin", new { id = id });
         }
         private void GetBook(int id)
         {
-            ProductDBManager productDBManager = new ProductDBManager();
-            ProductManager productManager = new ProductManager(productDBManager);
-            product = productManager.GetProductById(id);
+            product = _productManager.GetProductById(id);
 
             audioBook = (AudioBook)product;
             audioBookDTO = new AudioBookDTO(audioBook);

@@ -1,0 +1,96 @@
+﻿using DataAccessLayer.Interfaces;
+using EntityClassesLayer;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace UnitTests.MockClasses
+{
+    public class UserManagerMockClass : IUserDBManager
+    {
+        private List<User> _users = new List<User>();
+        private List<User> admins = new List<User>();
+        public List<User> GetAllUsers()
+        {
+            return _users;
+        }
+
+        public User GetUserById(int userId)
+        {
+            foreach (User user in _users)
+            {
+                if(user.getId() == userId)
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
+
+        public User GetUserByUsername(string username)
+        {
+            foreach (User user in _users)
+            {
+                if (user.GetUsername() == username)
+                {
+                    return user;
+                }
+            }
+            return null;
+        }
+
+        public void InsertUser(User user)
+        {
+            _users.Add(user);
+        }
+
+        public void InsertUserAddress(int userId, string address)
+        {
+            foreach (User user in _users)
+            {
+                if (user.getId() == userId)
+                {
+                    _users.Remove(user);
+                    User userWithUpdatedAddress=new User(user.getId(),user.GetUsername(),user.GetEmail(),user.GetPassword(), address);
+                    _users.Add(userWithUpdatedAddress);
+                    break;
+                }
+            }
+        }
+        public void InsertAdminUser(User user)
+        {
+            admins.Add(user);
+        }
+        public bool IsUserAdmin(int userId)
+        {
+            foreach (User user in _users)
+            {
+                if (user.getId() == userId)
+                {
+                    if (admins.Contains(user))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        public void UpdateUserDetails(User user)
+        {
+            foreach (User user1 in _users)
+            {
+                if (user.getId() == user1.getId())
+                {
+                    _users.Remove(user1);
+                    User editedUser = new User(user.getId(), user.GetUsername(), user.GetEmail(), user.GetPassword(), user.GetAddress());
+                    _users.Add(editedUser);
+                    break;
+                }
+            }
+        }
+    }
+}
