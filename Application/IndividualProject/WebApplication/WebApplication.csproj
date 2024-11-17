@@ -7,6 +7,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="wwwroot\Images\r_audible - Three sets of images in total but I might be able to add a few more to the last set later if I read some more, will edit this later with the last image set once it hits next year.png\**" />
+    <Content Remove="wwwroot\Images\r_audible - Three sets of images in total but I might be able to add a few more to the last set later if I read some more, will edit this later with the last image set once it hits next year.png\**" />
+    <EmbeddedResource Remove="wwwroot\Images\r_audible - Three sets of images in total but I might be able to add a few more to the last set later if I read some more, will edit this later with the last image set once it hits next year.png\**" />
+    <None Remove="wwwroot\Images\r_audible - Three sets of images in total but I might be able to add a few more to the last set later if I read some more, will edit this later with the last image set once it hits next year.png\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Content Remove="App.config" />
   </ItemGroup>
 
@@ -17,6 +24,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\IndividualProject\EntityClassesLayer\EntityClassesLayer.csproj" />
     <ProjectReference Include="..\..\IndividualProject\LogicLayer\LogicLayer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="wwwroot\Images\" />
   </ItemGroup>
 
 </Project>

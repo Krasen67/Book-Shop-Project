@@ -22,140 +22,58 @@
 <div class="container">
     <h2>Books:</h2>
     <div class="row justify-content-center">
+    @foreach(var product in Model.top5Books)
+    {
         <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
             <div class="card fixed-card">
                 <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 1 image">
                 <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card One</h5>
-                    <p class="card-text">Some quick example text for Card One.</p>
+                    <h5 class="card-title">@product.GetTitle()</h5>
+                    <p class="card-text">Author: @product.GetAuthor()</p>
+                    <p class="card-text">Price: @product.GetPrice()</p>
                     <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
+                            @if (product is Book)
+                            {
+                                <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }
+                            else if (product is AudioBook)
+                            {
+                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }
                     </div>
                 </div>
             </div>
         </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 2 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Two</h5>
-                    <p class="card-text">Some quick example text for Card Two.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 3 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Three</h5>
-                    <p class="card-text">Some quick example text for Card Three.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 4 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Four</h5>
-                    <p class="card-text">Some quick example text for Card Four.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 5 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Five</h5>
-                    <p class="card-text">Some quick example text for Card Five.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+    }
     </div>
 </div>
 
 <div class="container">
     <h2>Audio books:</h2>
     <div class="row justify-content-center">
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 1 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card One</h5>
-                    <p class="card-text">Some quick example text for Card One.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
+        @foreach (var product in Model.top5AudioBooks)
+        {
+            <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
+                <div class="card fixed-card">
+                    <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 1 image">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@product.GetTitle()</h5>
+                        <p class="card-text">Author: @product.GetAuthor()</p>
+                        <p class="card-text">Price: @product.GetPrice()</p>
+                        <div class="mt-auto">
+                            @if (product is Book)
+                            {
+                                <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }
+                            else if (product is AudioBook)
+                            {
+                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                            }
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 2 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Two</h5>
-                    <p class="card-text">Some quick example text for Card Two.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 3 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Three</h5>
-                    <p class="card-text">Some quick example text for Card Three.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 4 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Four</h5>
-                    <p class="card-text">Some quick example text for Card Four.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 5 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">Card Five</h5>
-                    <p class="card-text">Some quick example text for Card Five.</p>
-                    <div class="mt-auto">
-                        <a href="#" class="btn btn-primary float-end">Go somewhere</a>
-                    </div>
-                </div>
-            </div>
-        </div>
+        }
     </div>
 </div>
 
@@ -163,14 +81,14 @@
 
 
 
-@if (User.IsInRole("User") || Model.RecommendedProducts.Count>0)
+@if (User.IsInRole("User") || Model.recommendedProducts.Count>0)
 {
     <h2>Some suggestions you might like:</h2>
 
     <div class="container">
         <div class="row justify-content-center">
 
-            @foreach (var product in Model.RecommendedProducts)
+            @foreach (var product in Model.recommendedProducts)
             {
                 <div class="col-lg-3 col-md-3 col-sm-6 mb-4">
                     <div class="card">

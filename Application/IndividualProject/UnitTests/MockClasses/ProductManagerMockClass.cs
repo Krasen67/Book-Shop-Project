@@ -107,6 +107,16 @@ namespace UnitTests.MockClasses
             return productsFound;
         }
 
+        public List<Product> GetTop5PopularAudioBooks()
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<Product> GetTop5PopularBooks()
+        {
+            throw new NotImplementedException();
+        }
+
         public int InsertProduct(Product product)
         {
             products.Add(product);

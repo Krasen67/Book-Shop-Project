@@ -8,7 +8,6 @@ using EntityClassesLayer;
 
 namespace WebApplication.Pages
 {
-    [Authorize]
     public class IndexModel : PageModel
     {
         private readonly UserManager userManager;
@@ -16,24 +15,35 @@ namespace WebApplication.Pages
         private readonly ProductManager productManager;
         private readonly ILogger<IndexModel> _logger;
 
-        public List<Product> RecommendedProducts { get; set; }
+        public List<Product> recommendedProducts { get; set; }
+        public List<Product> top5Books { get; set; }
+        public List<Product> top5AudioBooks { get; set; }
         public IndexModel(ILogger<IndexModel> logger,UserManager userManager,OrderManager orderManager,ProductManager productManager)
         {
             _logger = logger;
             this.userManager = userManager;
             this.orderManager = orderManager;
             this.productManager = productManager;
+            recommendedProducts= new List<Product>();   
+            top5Books= new List<Product>();
+            top5AudioBooks= new List<Product>();
         }
 
         public void OnGet()
         {
-            var userIdClaim = User.FindFirstValue("ID");
-            int userID = int.Parse(userIdClaim);
+            if (User.IsInRole("User"))
+            {
+                var userIdClaim = User.FindFirstValue("ID");
+                int userID = int.Parse(userIdClaim);
 
-            User user=userManager.GetUserById(userID);
+                User user = userManager.GetUserById(userID);
 
-            RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(user,userManager,orderManager,productManager);
-            RecommendedProducts=recommendationAlgorithm.GetRecommentedBooks();
+                RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(user, userManager, orderManager, productManager);
+                recommendedProducts = recommendationAlgorithm.GetRecommentedBooks();
+
+                top5Books=productManager.GetTop5PopularBooks();
+                top5AudioBooks=productManager.GetTop5PopularAudioBooks();
+            }
         }
 
     }

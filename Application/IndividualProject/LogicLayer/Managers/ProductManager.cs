@@ -56,6 +56,14 @@ namespace LogicLayer.Managers
         {
             return _dbManager.GetProductsByGenre(genre);
         }
+        public List<Product> GetTop5PopularBooks()
+        {
+            return _dbManager.GetTop5PopularBooks();
+        }
+        public List<Product> GetTop5PopularAudioBooks()
+        {
+            return _dbManager.GetTop5PopularAudioBooks();
+        }
 
 
     }

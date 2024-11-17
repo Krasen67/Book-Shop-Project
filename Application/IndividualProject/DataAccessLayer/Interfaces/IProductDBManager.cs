@@ -1,6 +1,7 @@
 ﻿using EntityClassesLayer;
 using System;
 using System.Collections.Generic;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,6 +19,9 @@ namespace DataAccessLayer.Interfaces
         public List<Product> GetAllAudioBooks();
         public Product GetProductById(int productId);
         public List<Product> GetProductsByGenre(string genre);
+        public List<Product> GetTop5PopularBooks();
+        public List<Product> GetTop5PopularAudioBooks();
+
 
     }
 }

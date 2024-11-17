@@ -657,6 +657,101 @@ namespace DataAccessLayer
             }
             return products;
         }
+        public List<Product> GetTop5PopularBooks()
+        {
+            List<Product> products = new List<Product>();
+
+            using (SqlConnection con = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                string query = @"
+            SELECT TOP 5 
+                p.id, p.title, p.author, p.description, p.availability, 
+                p.price, p.genre, p.quantity, 
+                COUNT(DISTINCT o.user_id) AS unique_users, 
+                b.pages, b.cover
+            FROM product p
+            INNER JOIN orderProduct op ON p.id = op.product_id
+            INNER JOIN [order] o ON op.order_id = o.order_id
+            INNER JOIN book b ON b.book_id = p.id
+            GROUP BY p.id, p.title, p.author, p.description, 
+                     p.availability, p.price, p.genre, p.quantity, 
+                     b.pages, b.cover
+            ORDER BY unique_users DESC;";
+
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    while (reader.Read())
+                    {
+                        int id = reader.GetInt32(reader.GetOrdinal("id"));
+                        string title = reader.GetString(reader.GetOrdinal("title"));
+                        string author = reader.GetString(reader.GetOrdinal("author"));
+                        string description = reader.GetString(reader.GetOrdinal("description"));
+                        string availability = reader.GetString(reader.GetOrdinal("availability"));
+                        decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
+                        string genre = reader.GetString(reader.GetOrdinal("genre"));
+                        int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                        int pages = reader.GetInt32(reader.GetOrdinal("pages"));
+                        string cover = reader.GetString(reader.GetOrdinal("cover"));
+
+                        Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                        products.Add(book);
+                    }
+                }
+            }
+            return products;
+        }
+        public List<Product> GetTop5PopularAudioBooks()
+        {
+            List<Product> products = new List<Product>();
+
+            using (SqlConnection con = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                string query = @"
+            SELECT TOP 5 
+                p.id, p.title, p.author, p.description, p.availability, 
+                p.price, p.genre, p.quantity, 
+                COUNT(DISTINCT o.user_id) AS unique_users, 
+                AB.narrator, AB.duration
+            FROM product p
+            INNER JOIN orderProduct op ON p.id = op.product_id
+            INNER JOIN [order] o ON op.order_id = o.order_id
+            INNER JOIN audioBook AB ON AB.audioBook_id = p.id
+            GROUP BY p.id, p.title, p.author, p.description, 
+                     p.availability, p.price, p.genre, p.quantity, 
+                     AB.narrator, AB.duration
+            ORDER BY unique_users DESC;";
+
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    while (reader.Read())
+                    {
+                        int id = reader.GetInt32(reader.GetOrdinal("id"));
+                        string title = reader.GetString(reader.GetOrdinal("title"));
+                        string author = reader.GetString(reader.GetOrdinal("author"));
+                        string description = reader.GetString(reader.GetOrdinal("description"));
+                        string availability = reader.GetString(reader.GetOrdinal("availability"));
+                        decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
+                        string genre = reader.GetString(reader.GetOrdinal("genre"));
+                        int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                        string narrator = reader.GetString(reader.GetOrdinal("narrator"));
+                        string durationStr = reader.GetString(reader.GetOrdinal("duration"));
+                        TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
+
+                        AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                        products.Add(audioBook);
+                    }
+                }
+            }
+            return products;
+        }
+
+
 
     }
 }
