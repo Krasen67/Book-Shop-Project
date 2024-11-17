@@ -452,7 +452,8 @@ namespace DataAccessLayer
                                 string genre = reader.GetString(reader.GetOrdinal("genre"));
                                 int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
                                 string narrator = reader.GetString(reader.GetOrdinal("narrator"));
-                                TimeSpan duration = reader.GetTimeSpan(reader.GetOrdinal("duration"));
+                                string durationStr = reader.GetString(reader.GetOrdinal("Duration"));
+                                TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
 
                                 // Create an AudioBook object and add it to the list
                                 AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);

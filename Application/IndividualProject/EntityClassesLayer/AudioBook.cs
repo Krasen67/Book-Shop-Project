@@ -34,6 +34,17 @@ namespace EntityClassesLayer
             CheckNarrator(narrator);
             CheckDuration(duration);
         }
+        //public override int GetHashCode()
+        //{
+        //    if (base.GetId().HasValue)
+        //        return base.GetId().Value;
+        //    return -1;
+        //}
+        //public override bool Equals(object obj)
+        //{
+        //    return obj is AudioBook other && base.GetId() == other.GetId();
+        //}
+
         public string ShowTimeSpanAsHoursAndMinutes(TimeSpan duration)
         {
            return TimeSpanExtensions.ShowAsHoursAndMinutes(duration);

@@ -46,7 +46,14 @@ namespace EntityClassesLayer
             CheckPages(pages);
             CheckCover(cover.ToString());
         }
-
+        //public override int GetHashCode()
+        //{
+        //   return base.GetHashCode();
+        //}
+        //public override bool Equals(object obj)
+        //{
+        //    return obj is Product other && base.GetId() == other.GetId();
+        //}
         public int GetPages()
         {
             return pages;

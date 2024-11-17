@@ -102,7 +102,7 @@ namespace DataAccessLayer
 
 
                                 // Optionally, you can load ordered products for this order as well
-                                List<OrderedProducts> orderedProducts = GetOrderItems(orderId, connection);
+                                List<OrderedProducts> orderedProducts = GetOrderItems(orderId);
 
                                 Order order = new Order(userId,orderedProducts ,address);
 
@@ -120,45 +120,80 @@ namespace DataAccessLayer
 
             return orders;
         }
-        private List<OrderedProducts> GetOrderItems(int orderId, SqlConnection connection)
+        private List<OrderedProducts> GetOrderItems(int orderId)
         {
             List<OrderedProducts> orderItems = new List<OrderedProducts>();
 
             try
             {
-                // Update query to INNER JOIN with the product table to get product details
-                string query = @"
-                SELECT op.product_id, op.quantity, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity AS productQuantity
-                FROM orderProduct op
-                INNER JOIN product p ON op.product_id = p.id
-                WHERE op.order_id = @orderId;";
-
-                using (SqlCommand command = new SqlCommand(query, connection))
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
                 {
-                    command.Parameters.AddWithValue("@orderId", orderId);
+                    connection.Open();
 
-                    using (SqlDataReader reader = command.ExecuteReader())
+                    string query = @"
+                    SELECT 
+                        op.product_id, 
+                        op.quantity, 
+                        p.title, 
+                        p.author, 
+                        p.description, 
+                        p.availability, 
+                        p.price, 
+                        p.genre, 
+                        p.quantity AS productQuantity
+                    FROM 
+                        orderProduct op
+                    INNER JOIN 
+                        product p
+                    ON 
+                        op.product_id = p.id
+                    WHERE 
+                        op.order_id = @orderId";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        while (reader.Read())
+                        command.Parameters.AddWithValue("@orderId", orderId);
+
+                        using (SqlDataReader reader = command.ExecuteReader())
                         {
-                            int productId = reader.GetInt32(0);
-                            int quantity = reader.GetInt32(1);
-                            string title = reader.GetString(2);
-                            string author = reader.GetString(3);
-                            string description = reader.GetString(4);
-                            string availability = reader.GetString(5);
-                            decimal price = reader.GetDecimal(6);
-                            string genre = reader.GetString(7);
-                            int productQuantity = reader.GetInt32(8); 
+                            while (reader.Read())
+                            {
+                                int productId = reader.GetInt32(0);
+                                int quantity = reader.GetInt32(1);
+                                string title = reader.GetString(2);
+                                string author = reader.GetString(3);
+                                string description = reader.GetString(4);
+                                string availability = reader.GetString(5);
+                                decimal price = reader.GetDecimal(6);
+                                string genre = reader.GetString(7);
+                                int productQuantity = reader.GetInt32(8);
 
-                            // Create a new Product object from the query result
-                            Product product = new Product(productId, title, author, description, availability, price, genre, productQuantity);
+                                Product product = new Product(productId, title, author, description, availability, price, genre, quantity);
+                                OrderedProducts orderedProduct = new OrderedProducts(product, quantity);
+                                orderItems.Add(orderedProduct);
 
-                            // Create OrderedProducts object with the quantity and associated Product
-                            OrderedProducts orderedProduct = new OrderedProducts(product, quantity);
+                                //if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
+                                //{
+                                //    int pages = reader.GetInt32(reader.GetOrdinal("pages"));
+                                //    string cover = reader.GetString(reader.GetOrdinal("cover"));
 
-                            // Add OrderedProducts to the list
-                            orderItems.Add(orderedProduct);
+                                //    Book book = new Book(pages, cover, productId, title, author, description, availability, price, genre, quantity);
+                                //    OrderedProducts orderedProduct = new OrderedProducts(book, quantity);
+                                //    orderItems.Add(orderedProduct);
+
+                                //}
+                                //else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
+                                //{
+                                //    string narrator = reader.GetString(reader.GetOrdinal("narrator"));
+                                //    string durationStr = reader.GetString(reader.GetOrdinal("duration"));
+                                //    TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
+
+
+                                //    AudioBook audioBook = new AudioBook(narrator, duration, productId, title, author, description, availability, price, genre, quantity);
+                                //    OrderedProducts orderedProduct = new OrderedProducts(audioBook, quantity);
+                                //    orderItems.Add(orderedProduct);
+                                //}
+                            }
                         }
                     }
                 }
@@ -170,6 +205,5 @@ namespace DataAccessLayer
 
             return orderItems;
         }
-
     }
 }

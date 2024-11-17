@@ -100,6 +100,17 @@ namespace EntityClassesLayer
             }
         }
 
+        public override int GetHashCode()
+        {
+            if (id.HasValue)
+                return id.Value;
+            return -1;
+        }
+        public override bool Equals(object obj)
+        {
+            return obj is Product other && this.id == other.id;
+        }
+
         public int? GetId() 
         { 
             return id; 
