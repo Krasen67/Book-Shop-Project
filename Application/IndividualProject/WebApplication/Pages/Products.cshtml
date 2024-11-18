@@ -8,53 +8,112 @@
         <h1 class="display-4">Products</h1>
     </div>
 </div>
-<div class="container">
-    <div class="row justify-content-center">
-        @foreach (var product in Model.products)
-        {
-            <div class="col-lg-3 col-md-3 col-sm-6 mb-4">
-                <div class="card">
-                    <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
-                    <div class="card-body">
-                        <h5 class="card-title">@product.GetTitle()</h5>
-                        <p class="card-text">Author: @product.GetAuthor()</p>
-                        <p class="card-text">Price: @product.GetPrice()</p>
-                        @if (product is Book)
-                        { 
-                            @if (User.IsInRole("User"))
-                            {
-                                <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
-                            else if (User.IsInRole("Admin"))
-                            {
-                                <a asp-page="/BookPageAdmin" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
-                            else
-                            {
-                                <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
+        @if (User.IsInRole("User"))
+{
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-3 col-md-4 col-sm-12 mb-4">
+                <div class="bg-white p-3 shadow-sm" id="filterDiv">
+                    <form id="genreForm" method="post" asp-page-handler="FilterByGenre">
+                        <div class="mb-3">
+                            <label for="exampleInputEmail1" class="form-label">Search:</label>
+                            <input name="searchTXT" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Search by name">
+                        </div>
+                        <button asp-page-handler="SearchBTN" id="searchBTN" type="submit" class="btn btn-primary">Search</button>
 
+                        <h5>Filters:</h5>
+                        <select class="form-select" name="selectedGenre" aria-label="Filter by genre" onchange="document.getElementById('genreForm').submit();">
+                            <option value="">Filter by genre</option>
+                            <option value="Mystery">Mystery</option>
+                            <option value="Romance">Romance</option>
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Biography">Biography</option>
+                            <option value="Adventure">Adventure</option>
+                        </select>
 
+                        <button asp-page-handler="ResetBTN" id="resetBTN" type="submit" class="btn btn-primary">Reset</button>
+                    </form>
 
-
-                    
-                        }else if(product is AudioBook)
-                        {
-                            @if (User.IsInRole("User"))
-                            {
-                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
-                            else if (User.IsInRole("Admin"))
-                            {
-                                <a asp-page="/AudioBookPageAdmin" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }else
-                            {
-                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
-                        }
-                    </div>
                 </div>
             </div>
-        }
+        <!-- The products section will always be rendered -->
+        <div class="col-lg-9">
+                <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                @foreach (var product in Model.products)
+                {
+                    <div class="col-lg-4">
+                        <div class="card">
+                            <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
+                            <div class="card-body">
+                                <h5 class="card-title">@product.GetTitle()</h5>
+                                <p class="card-text">Author: @product.GetAuthor()</p>
+                                <p class="card-text">Price: @product.GetPrice()</p>
+                                @if (product is Book)
+                                {
+                                    <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                                else if (product is AudioBook)
+                                {
+                                    <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+        </div>
     </div>
-</div>
+}
+else
+{
+    <div class="container">
+        <div class="row justify-content-center">
+            @foreach (var product in Model.products)
+            {
+                <div class="col-lg-3 col-md-3 col-sm-6 mb-4">
+                    <div class="card">
+                        <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card image cap">
+                        <div class="card-body">
+                            <h5 class="card-title">@product.GetTitle()</h5>
+                            <p class="card-text">Author: @product.GetAuthor()</p>
+                            <p class="card-text">Price: @product.GetPrice()</p>
+                            @if (product is Book)
+                            {
+                                @if (User.IsInRole("User"))
+                                {
+                                    <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                                else if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-page="/BookPageAdmin" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                                else
+                                {
+                                    <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                            }
+                            else if (product is AudioBook)
+                            {
+                                @if (User.IsInRole("User"))
+                                {
+                                    <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                                else if (User.IsInRole("Admin"))
+                                {
+                                    <a asp-page="/AudioBookPageAdmin" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                                else
+                                {
+                                    <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+

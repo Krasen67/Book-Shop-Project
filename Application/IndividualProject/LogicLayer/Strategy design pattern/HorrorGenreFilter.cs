@@ -18,7 +18,7 @@ namespace LogicLayer.Strategy_design_pattern
         }
         public List<Product> GetFilteredProducts(string genre)
         {
-            return productManager.GetPRoductsByFilter("Horror");
+            return productManager.GetProductsByGenre("Horror");
         }
     }
 }

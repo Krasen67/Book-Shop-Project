@@ -47,11 +47,13 @@ namespace EntityClassesLayer
             this.address = address;
             this.filterByGenreStrategy = filterByGenreStrategy;
         }
-
-
         public void SetStrategy(IFilterByGenreStrategy strategy)
         {
             this.filterByGenreStrategy=strategy;
+        }
+        public IFilterByGenreStrategy GetStartegy()
+        {
+            return filterByGenreStrategy;
         }
 
         public int getId() { return id; }   

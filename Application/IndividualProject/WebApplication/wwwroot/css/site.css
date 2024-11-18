@@ -152,6 +152,7 @@ p {
 .cart-layout {
     display: flex;
     justify-content: space-between;
+    align-items: flex-start;
 }
 
 .cart-items-section {
@@ -178,6 +179,7 @@ p {
     background-color: #f1f1f1;
     border-radius: 5px;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    align-self: flex-start;
 }
 
 
@@ -591,7 +593,12 @@ h6 {
     text-align:center;
     margin-top:20px;
 }
-
+#searchBTN{
+    margin-bottom:15px;
+}
+#resetBTN {
+    margin-top: 15px;
+}
 
 
 

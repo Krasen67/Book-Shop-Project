@@ -1,6 +1,7 @@
 ﻿@page
 @model WebApplication.Pages.CartModel
 @{
+    decimal price = 0;
 }
 
 @if (ViewData["Message"] != null)
@@ -47,7 +48,11 @@
         else
         {
             <p>Total Items: @Model.quantityOfAllProducts</p>
-            <p>Total Price: @* @Model.products.Sum(p => p.GetPrice() * p.GetQuantity()) *@</p>
+            @foreach (var product in Model.orderedProducts)
+            {
+                price = (product.GetProduct().GetPrice() * product.GetQuantity()) + price;
+            }
+            <p>Total Price: @price €</p>
             <form method="post">
                 <div class="FinalizeOrderbutton-container">
                     <button asp-page-handler="FinalizeOrder" type="submit" class="btn btn-success">Finalize order</button>

@@ -40,10 +40,9 @@ namespace WebApplication.Pages
 
                 RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(user, userManager, orderManager, productManager);
                 recommendedProducts = recommendationAlgorithm.GetRecommentedBooks();
-
-                top5Books=productManager.GetTop5PopularBooks();
-                top5AudioBooks=productManager.GetTop5PopularAudioBooks();
             }
+            top5Books = productManager.GetTop5PopularBooks();
+            top5AudioBooks = productManager.GetTop5PopularAudioBooks();
         }
 
     }
