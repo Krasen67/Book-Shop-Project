@@ -29,9 +29,9 @@ namespace LogicLayer.Managers
         {
             return _userDBManager.GetUserById(userId);
         }
-        public void InsertUserAddress(int userId, string address)
+        public void InsertUserAddress(User user)
         {
-            _userDBManager.InsertUserAddress(userId, address);
+            _userDBManager.InsertUserAddress(user);
         }
         public void UpdateUserDetails(User user)
         {

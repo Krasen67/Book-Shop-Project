@@ -16,7 +16,7 @@ namespace UnitTests.MockClasses
             List<Order> ordersResult = new List<Order>();
             foreach (Order order in orders)
             {
-                if(order.GetUserId() == userId)
+                if(order.GetUser().getId() == userId)
                 {
                     ordersResult.Add(order);
                 }

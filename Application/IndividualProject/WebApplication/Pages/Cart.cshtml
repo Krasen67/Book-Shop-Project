@@ -19,9 +19,9 @@
 
 <div class="cart-layout">
     <div class="cart-items-section">
-        @if (Model.orderedProducts != null && Model.orderedProducts.Count > 0)
+        @if (Model.cartItems != null && Model.cartItems.Count > 0)
         {
-            @foreach (var product in Model.orderedProducts)
+            @foreach (var product in Model.cartItems)
             {
                 <div class="cart-item">
                     <h3>@product.GetProduct().GetTitle()</h3>
@@ -41,14 +41,14 @@
         }
     </div>
     <div class="cart-summary-section">
-        @if (Model.orderedProducts == null || Model.orderedProducts.Count == 0)
+        @if (Model.cartItems == null || Model.cartItems.Count == 0)
         {
             <p>No items in the cart</p>
         }
         else
         {
             <p>Total Items: @Model.quantityOfAllProducts</p>
-            @foreach (var product in Model.orderedProducts)
+            @foreach (var product in Model.cartItems)
             {
                 price = (product.GetProduct().GetPrice() * product.GetQuantity()) + price;
             }

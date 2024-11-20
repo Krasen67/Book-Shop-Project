@@ -21,9 +21,9 @@ namespace LogicLayer.Managers
         {
             _orderDBManager.InsertOrder(order);
         }
-        public List<Order> GetOrdersByUserId(int userId)
+        public List<Order> GetOrdersByUserId(User user)
         {
-            return _orderDBManager.GetOrdersByUserId(userId);
+            return _orderDBManager.GetOrdersByUserId(user);
         }
     }
 }

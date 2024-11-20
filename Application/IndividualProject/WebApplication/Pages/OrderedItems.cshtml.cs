@@ -17,7 +17,7 @@ namespace WebApplication.Pages
         private readonly OrderManager _orderManager;
         private readonly UserManager  _userManager;
 
-        public List<OrderedProducts> OrderedProducts { get; set; }
+        public List<CartItem> CartItems { get; set; }
         public User user {  get; set; }
 
         [BindProperty]
@@ -25,7 +25,7 @@ namespace WebApplication.Pages
         
         public OrderedItemsModel(Cart cartManager,OrderManager orderManager,UserManager userManager)
         {
-            OrderedProducts = new List<OrderedProducts>();
+            CartItems = new List<CartItem>();
             _cartManager = cartManager;
             _orderManager = orderManager;
             _userManager = userManager;
@@ -38,7 +38,7 @@ namespace WebApplication.Pages
         public IActionResult OnPostPlaceORder()
         {
             FillList();
-            if (OrderedProducts.Count == 0)
+            if (CartItems.Count == 0)
             {
                 ViewData["BackendError"] = "You dont have any items in the cart.";
                 return Page();
@@ -46,14 +46,17 @@ namespace WebApplication.Pages
 
                 var userIdClaim = User.FindFirstValue("ID");
                 int userID = int.Parse(userIdClaim);
+                
+                User currentUser=_userManager.GetUserById(userID);
+                _userManager.InsertUserAddress(currentUser);
 
-                _userManager.InsertUserAddress(userID, address);
+                User user=_userManager.GetUserById(userID);
 
-                Order order = new Order(userID, OrderedProducts, address);
+                Order order = new Order(user, CartItems, address);
 
                 _orderManager.InsertOrder(order);
 
-                foreach (var product in OrderedProducts)
+                foreach (var product in CartItems)
                 {
                     _cartManager.DeleteProductFromCart(userID, (int)product.GetProduct().GetId());
                 }
@@ -65,7 +68,7 @@ namespace WebApplication.Pages
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            OrderedProducts = _cartManager.GetProductsByUserId(userID);
+            CartItems = _cartManager.GetProductsByUserId(userID);
 
         }
         private IActionResult CheckUserAddress()

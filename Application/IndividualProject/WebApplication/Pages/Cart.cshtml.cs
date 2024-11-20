@@ -13,13 +13,13 @@ namespace WebApplication.Pages
     {
         private readonly Cart _cartManager;
 
-        public List<OrderedProducts> orderedProducts { get; set; }
+        public List<CartItem> cartItems { get; set; }
         public int quantityOfAllProducts { get; set; }
 
         public CartModel(Cart cartManager)
         {
             this._cartManager = cartManager;
-            orderedProducts = new List<OrderedProducts>();
+            cartItems = new List<CartItem>();
         }
 
         public void OnGet()
@@ -27,7 +27,7 @@ namespace WebApplication.Pages
              FillList();
 
 
-            foreach (OrderedProducts product in orderedProducts)
+            foreach (CartItem product in cartItems)
             {
                 int quantity = product.GetQuantity();
 
@@ -58,7 +58,7 @@ namespace WebApplication.Pages
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-           orderedProducts=_cartManager.GetProductsByUserId(userID);
+           cartItems=_cartManager.GetProductsByUserId(userID);
         }
     }
 }

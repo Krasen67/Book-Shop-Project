@@ -8,19 +8,19 @@ namespace EntityClassesLayer
 {
     public class Order
     {
-        private int userId;
-        private List<OrderedProducts> orderedProducts;
+        private User user;
+        private List<CartItem> cartItems;
         private string address;
 
-        public Order(int userId, List<OrderedProducts>orderedProducts, string address)
+        public Order(User user, List<CartItem>cartItems, string address)
         {
-            this.userId = userId;
-            this.orderedProducts = orderedProducts;
+            this.user = user;
+            this.cartItems = cartItems;
             this.address = address;
         }
 
-        public int GetUserId() { return userId; }
-        public List<OrderedProducts> GetOrderedProducts() { return orderedProducts; }
+        public User GetUser() { return user; }
+        public List<CartItem> GetItemsInOrder() { return cartItems; }
         public string GetAddress() { return address; }
 
 

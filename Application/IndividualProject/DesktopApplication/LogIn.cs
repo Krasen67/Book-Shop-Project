@@ -31,7 +31,6 @@ namespace DesktopApplication
 
             if (usernameExists && passwordCorrect)
             {
-                MessageBox.Show("Successful login!");
                 this.Hide();
                 new MainForm().ShowDialog();
             }

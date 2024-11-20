@@ -11,7 +11,7 @@ namespace DataAccessLayer
 {
     public class CartDBManager : ICartDBManager
     {
-        public void InsertToCart(int userId, OrderedProducts orderedProducts)
+        public void InsertToCart(int userId, CartItem cartItems)
         {
             try
             {
@@ -24,8 +24,8 @@ namespace DataAccessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@UserId", userId);
-                        command.Parameters.AddWithValue("@ProductId", orderedProducts.GetProduct().GetId());
-                        command.Parameters.AddWithValue("@Quantity", orderedProducts.GetQuantity());
+                        command.Parameters.AddWithValue("@ProductId", cartItems.GetProduct().GetId());
+                        command.Parameters.AddWithValue("@Quantity", cartItems.GetQuantity());
 
 
                         // Execute the command
@@ -39,9 +39,9 @@ namespace DataAccessLayer
                 throw new Exception("An error occurred while inserting to the cart.", ex);
             }
         }
-        public List<OrderedProducts> GetProductsByUserId(int userId)
+        public List<CartItem> GetProductsByUserId(int userId)
         {
-            List<OrderedProducts> orderedProducts = new List<OrderedProducts>();
+            List<CartItem> cartItems = new List<CartItem>();
 
             try
             {
@@ -86,8 +86,8 @@ namespace DataAccessLayer
 
                                 int cartQuantity = reader.GetInt32(8); // cart_quantity
 
-                                OrderedProducts orderedProduct = new OrderedProducts(product, cartQuantity);
-                                orderedProducts.Add(orderedProduct);
+                                CartItem cartItem = new CartItem(product, cartQuantity);
+                                cartItems.Add(cartItem);
                             }
                         }
                     }
@@ -98,7 +98,7 @@ namespace DataAccessLayer
                 throw new Exception("An error occurred while retrieving products from the cart.", ex);
             }
 
-            return orderedProducts;
+            return cartItems;
         }
         public int GetProductQuantityById(int userId, int productId)
         {
@@ -134,7 +134,7 @@ namespace DataAccessLayer
 
             return quantity;
         }
-        public void AddQuantityToProduct(int userId, OrderedProducts orderedProducts)
+        public void AddQuantityToProduct(int userId, CartItem cartItem)
         {
             try
             {
@@ -143,7 +143,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Check if the product is already in the cart
-                    int currentQuantity = GetProductQuantityById(userId,(int)orderedProducts.GetProduct().GetId());
+                    int currentQuantity = GetProductQuantityById(userId,(int)cartItem.GetProduct().GetId());
 
                     if (currentQuantity > 0)
                     {
@@ -153,8 +153,8 @@ namespace DataAccessLayer
                         using (SqlCommand command = new SqlCommand(updateQuery, connection))
                         {
                             command.Parameters.AddWithValue("@UserId", userId);
-                            command.Parameters.AddWithValue("@ProductId", orderedProducts.GetProduct().GetId());
-                            command.Parameters.AddWithValue("@QuantityToAdd", orderedProducts.GetQuantity());
+                            command.Parameters.AddWithValue("@ProductId", cartItem.GetProduct().GetId());
+                            command.Parameters.AddWithValue("@QuantityToAdd", cartItem.GetQuantity());
 
                             // Execute the update command
                             command.ExecuteNonQuery();
@@ -163,7 +163,7 @@ namespace DataAccessLayer
                     else
                     {
                         // If it doesn't exist, insert it
-                        InsertToCart(userId, orderedProducts);
+                        InsertToCart(userId, cartItem);
                     }
                 }
             }

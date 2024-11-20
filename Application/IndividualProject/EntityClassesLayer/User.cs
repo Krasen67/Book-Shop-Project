@@ -15,38 +15,52 @@ namespace EntityClassesLayer
         private string address;
         private IFilterByGenreStrategy filterByGenreStrategy;
 
-        public User(string username, string password, string email)
-        {
-            this.username = username;
-            this.password = password;
-            this.email = email;
-        }
+        //public User(string username, string password, string email)
+        //{
+        //    this.username = username;
+        //    this.password = password;
+        //    this.email = email;
+        //}
 
-        public User(int id, string username,string email, string password)
+        //public User(int id, string username,string email, string password)
+        //{
+        //    this.id = id;
+        //    this.username = username;
+        //    this.email = email;
+        //    this.password = password;
+        //}
+        public User(int? id, string? username, string? email, string? password,string? address, IFilterByGenreStrategy? filterByGenreStrategy)
         {
-            this.id = id;
-            this.username = username;
-            this.email = email;
-            this.password = password;
-        }
-        public User(int id, string username, string email, string password,string address)
-        {
-            this.id = id;
-            this.username = username;
-            this.email = email;
-            this.password = password;
-            this.address = address;
-        }
-
-        public User(int id, string username, string password, string email, string address, IFilterByGenreStrategy filterByGenreStrategy)
-        {
-            this.id = id;
+            this.id = id.Value;
             this.username = username;
             this.email = email;
             this.password = password;
             this.address = address;
             this.filterByGenreStrategy = filterByGenreStrategy;
         }
+        //public User(int? id, string? username, string? email, string? password, string? address)
+        //{
+        //    this.id = id.Value;
+        //    this.username = username;
+        //    this.email = email;
+        //    this.password = password;
+        //    this.address = address;
+        //}
+        //public User(int id,string address)
+        //{
+        //    this.id = id;
+        //    this.address = address;
+        //}
+
+        //public User(int id, string username, string password, string email, string address, IFilterByGenreStrategy filterByGenreStrategy)
+        //{
+        //    this.id = id;
+        //    this.username = username;
+        //    this.email = email;
+        //    this.password = password;
+        //    this.address = address;
+        //    this.filterByGenreStrategy = filterByGenreStrategy;
+        //}
         public void SetStrategy(IFilterByGenreStrategy strategy)
         {
             this.filterByGenreStrategy=strategy;

@@ -20,10 +20,10 @@ namespace UnitTests
             OrderManager orderManager= new OrderManager(new OrderManagerMockClass());
             ProductManager productManager=new ProductManager(new ProductManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
-            User user2 = new User(2, "Krasen2", "krasen2@gmail.com", "123", "5653EN");
-            User user3 = new User(3, "Krasen3", "krasen3@gmail.com", "123", "5653EN");
-            User user4 = new User(4, "Krasen4", "krasen4@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
+            User user2 = new User(2, "Krasen2", "krasen2@gmail.com", "123", "5653EN", null);
+            User user3 = new User(3, "Krasen3", "krasen3@gmail.com", "123", "5653EN", null);
+            User user4 = new User(4, "Krasen4", "krasen4@gmail.com", "123", "5653EN",null);
 
             userManager.InsertUser(user);
             userManager.InsertUser(user2);
@@ -35,35 +35,35 @@ namespace UnitTests
             Product product3 = new Product(3, "Book3", "Krasen", "a", "In_stock", 1000, "Horror", 3);
             Product product4 = new Product(4, "Book4", "Krasen", "a", "In_stock", 1000, "Horror", 3);
 
-            List<OrderedProducts> orderedProducts = new List<OrderedProducts>();
-            OrderedProducts orderedProduct = new OrderedProducts(product, 1);
-            orderedProducts.Add(orderedProduct);
+            List<CartItem> cartItems = new List<CartItem>();
+            CartItem cartItem = new CartItem(product, 1);
+            cartItems.Add(cartItem);
 
-            List<OrderedProducts> orderedProducts2 = new List<OrderedProducts>();
-            OrderedProducts orderedProduct2 = new OrderedProducts(product2, 1);
-            orderedProducts2.Add(orderedProduct);
-            orderedProducts2.Add(orderedProduct2);
+            List<CartItem> cartItems2 = new List<CartItem>();
+            CartItem cartItem2 = new CartItem(product2, 1);
+            cartItems2.Add(cartItem);
+            cartItems2.Add(cartItem2);
 
-            List<OrderedProducts> orderedProducts3 = new List<OrderedProducts>();
-            OrderedProducts orderedProduct3 = new OrderedProducts(product3, 1);
-            orderedProducts2.Add(orderedProduct);
-            orderedProducts2.Add(orderedProduct2);
-            orderedProducts3.Add(orderedProduct3);
+            List<CartItem> cartItems3 = new List<CartItem>();
+            CartItem cartItem3 = new CartItem(product3, 1);
+            cartItems2.Add(cartItem);
+            cartItems2.Add(cartItem2);
+            cartItems3.Add(cartItem3);
 
-            List<OrderedProducts> orderedProducts4 = new List<OrderedProducts>();
-            OrderedProducts orderedProduct4 = new OrderedProducts(product4, 1);
-            orderedProducts2.Add(orderedProduct);
-            orderedProducts2.Add(orderedProduct2);
-            orderedProducts4.Add(orderedProduct3);
-            orderedProducts2.Add(orderedProduct4);
+            List<CartItem> cartItems4 = new List<CartItem>();
+            CartItem cartItem4 = new CartItem(product4, 1);
+            cartItems2.Add(cartItem);
+            cartItems2.Add(cartItem2);
+            cartItems4.Add(cartItem3);
+            cartItems2.Add(cartItem4);
           
 
 
 
-            Order order = new Order(user.getId(), orderedProducts, user.GetAddress());
-            Order order2 = new Order(user2.getId(), orderedProducts2, user2.GetAddress());
-            Order order3 = new Order(user3.getId(), orderedProducts3, user3.GetAddress());
-            Order order4 = new Order(user4.getId(), orderedProducts4, user4.GetAddress());
+            Order order = new Order(user, cartItems, user.GetAddress());
+            Order order2 = new Order(user2, cartItems2, user2.GetAddress());
+            Order order3 = new Order(user3, cartItems3, user3.GetAddress());
+            Order order4 = new Order(user4, cartItems4, user4.GetAddress());
 
             orderManager.InsertOrder(order);
             orderManager.InsertOrder(order2);

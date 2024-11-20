@@ -11,7 +11,12 @@
         @ViewData["Message"]
     </div>
 }
-
+@if (ViewData["Error"] != null)
+{
+    <div class="alert alert-danger custom-alert" role="alert">
+        @ViewData["Error"]
+    </div>
+}
 
 
 <body>
@@ -45,7 +50,7 @@
                                 }
                             </select>
                         </div>
-                        <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg">Buy</button>
+                        <button asp-page-handler="BuyBTN" id="buyButton" type="submit" class="btn btn-primary btn-lg">Add to cart</button>
                     </form>
                 </div>
 

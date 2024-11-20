@@ -9,10 +9,10 @@ namespace DataAccessLayer.Interfaces
 {
     public interface ICartDBManager
     {
-        public void InsertToCart(int userId, OrderedProducts orderedProducts);
-        public List<OrderedProducts> GetProductsByUserId(int userId);
+        public void InsertToCart(int userId, CartItem cartItem);
+        public List<CartItem> GetProductsByUserId(int userId);
         public int GetProductQuantityById(int userId, int productId);
-        public void AddQuantityToProduct(int userId, OrderedProducts orderedProducts);
+        public void AddQuantityToProduct(int userId, CartItem cartItem);
         public void DeleteProductFromCart(int userId, int productId);
     }
 }

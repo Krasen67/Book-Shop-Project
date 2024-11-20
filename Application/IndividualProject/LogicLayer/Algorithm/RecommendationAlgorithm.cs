@@ -18,6 +18,13 @@ namespace LogicLayer.Algorithm
             this.orderManager = orderManager;
             this.productManager = productManager;
 
+
+            if (orderManager.GetOrdersByUserId(user).Count == 0)
+            {
+                recommendedBooks = new List<Product>();
+                return;
+            }
+
             List<User> allOtherUsers = GetAllOtherUsers(user.getId());
             Product[] allOtherOrderedProducts = FilterOutPreviouslyPurchasedProducts(user.getId(), allOtherUsers);
             recommendedBooks = GetRecommendedProducts(allOtherUsers, allOtherOrderedProducts);
@@ -45,7 +52,7 @@ namespace LogicLayer.Algorithm
             List<Order> allOrders=new List<Order>();
             foreach (User user in allOtherUsers)
             {
-                List<Order> userOrders = orderManager.GetOrdersByUserId(user.getId());
+                List<Order> userOrders = orderManager.GetOrdersByUserId(user);
                 foreach(Order order in userOrders)
                 {
                     allOrders.Add(order);
@@ -56,59 +63,66 @@ namespace LogicLayer.Algorithm
         }
         private Product[] FilterOutPreviouslyPurchasedProducts(int userId, List<User> allOtherUsers)
         {
-            List<Order> currentUserOrders = orderManager.GetOrdersByUserId(userId);
-            List<Order> otherUsersOrders = GetAllOtherOrders(allOtherUsers);
-
-            HashSet<Product> currentUserOrderedProduct = new HashSet<Product>();
-            HashSet<Product> allOtherUsersOrderedProduct = new HashSet<Product>();
-
-            foreach (Order order in currentUserOrders)
+            User currenUser=userManager.GetUserById(userId);
+            List<Order> currentUserOrders = orderManager.GetOrdersByUserId(currenUser);
+            if (currentUserOrders.Count > 0)
             {
-                foreach (OrderedProducts product in order.GetOrderedProducts())
+                List<Order> otherUsersOrders = GetAllOtherOrders(allOtherUsers);
+
+                HashSet<Product> currentUserOrderedProduct = new HashSet<Product>();
+                HashSet<Product> allOtherUsersOrderedProduct = new HashSet<Product>();
+
+                foreach (Order order in currentUserOrders)
                 {
-                    currentUserOrderedProduct.Add(product.GetProduct());
+                    foreach (CartItem product in order.GetItemsInOrder())
+                    {
+                        currentUserOrderedProduct.Add(product.GetProduct());
+                    }
                 }
-            }
 
-            foreach (Order order in otherUsersOrders)
-            {
-                foreach (OrderedProducts product in order.GetOrderedProducts())
+                foreach (Order order in otherUsersOrders)
                 {
-                    allOtherUsersOrderedProduct.Add(product.GetProduct());
+                    foreach (CartItem product in order.GetItemsInOrder())
+                    {
+                        allOtherUsersOrderedProduct.Add(product.GetProduct());
+                    }
                 }
+
+                allOtherUsersOrderedProduct.ExceptWith(currentUserOrderedProduct);
+
+
+                return allOtherUsersOrderedProduct.ToArray();
             }
-
-            allOtherUsersOrderedProduct.ExceptWith(currentUserOrderedProduct);
-
-
-            return allOtherUsersOrderedProduct.ToArray(); // hashset has .ToArray() method.
-
+            return null;
         }
         private List<Product> GetRecommendedProducts(List<User> users, Product[] allProducts)
         {
             Dictionary<Product, int> productCount = new Dictionary<Product, int>();
             List<Product> products = allProducts.ToList();
-
-            foreach (User user in users)
+            if (products.Count > 0)
             {
-                foreach (Order order in orderManager.GetOrdersByUserId(user.getId()))
+                foreach (User user in users)
                 {
-                    foreach (OrderedProducts orderedProducts in order.GetOrderedProducts())
+                    foreach (Order order in orderManager.GetOrdersByUserId(user))
                     {
-                        if (products.Contains(orderedProducts.GetProduct()))
+                        foreach (CartItem orderedProducts in order.GetItemsInOrder())
                         {
-                            if (productCount.ContainsKey(orderedProducts.GetProduct()))
+                            if (products.Contains(orderedProducts.GetProduct()))
                             {
-                                productCount[orderedProducts.GetProduct()]++;
-                            }
-                            else
-                            {
-                                productCount[orderedProducts.GetProduct()] = 1;
+                                if (productCount.ContainsKey(orderedProducts.GetProduct()))
+                                {
+                                    productCount[orderedProducts.GetProduct()]++;
+                                }
+                                else
+                                {
+                                    productCount[orderedProducts.GetProduct()] = 1;
+                                }
                             }
                         }
                     }
-                }
 
+                }
+                return GetTop10Products(productCount);
             }
             return GetTop10Products(productCount);
         }

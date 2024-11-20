@@ -17,14 +17,14 @@ namespace UnitTests
         {
             Cart cart=new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
-            OrderedProducts orderedProducts = new OrderedProducts(book, 30);
+            CartItem cartItem = new CartItem(book, 30);
 
 
-            cart.InsertToCart(user.getId(), orderedProducts);
+            cart.InsertToCart(user.getId(), cartItem);
 
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 1);
         }
@@ -33,14 +33,14 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
-            OrderedProducts orderedProducts = new OrderedProducts(book, 30);
+            CartItem cartItem = new CartItem(book, 30);
 
 
-            cart.InsertToCart(user.getId(), orderedProducts);
+            cart.InsertToCart(user.getId(), cartItem);
 
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 1);
         }
@@ -49,16 +49,16 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
-            OrderedProducts orderedProducts = new OrderedProducts(book, 30);
+            CartItem CartItem = new CartItem(book, 30);
 
 
-            cart.InsertToCart(user.getId(), orderedProducts);
+            cart.InsertToCart(user.getId(), CartItem);
 
-            cart.DeleteProductFromCart(user.getId(),(int)orderedProducts.GetProduct().GetId());
+            cart.DeleteProductFromCart(user.getId(),(int)CartItem.GetProduct().GetId());
 
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 0);
         }
@@ -67,24 +67,24 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
-            OrderedProducts orderedProducts = new OrderedProducts(book, 30);
+            CartItem cartItem = new CartItem(book, 30);
 
-            OrderedProducts orderedProducts2 = new OrderedProducts(book, 20);
+            CartItem cartItem = new CartItem(book, 20);
 
 
 
-            cart.InsertToCart(user.getId(), orderedProducts);
-            cart.AddQuantityToProduct(user.getId(), orderedProducts2);
+            cart.InsertToCart(user.getId(), cartItem);
+            cart.AddQuantityToProduct(user.getId(), cartItem);
 
-            List<OrderedProducts> orderedProductsByUser = cart.GetProductsByUserId(user.getId());
+            List<CartItem> orderedProductsByUser = cart.GetProductsByUserId(user.getId());
 
             int quantity = 0;
 
-            foreach (OrderedProducts orderedProduct in orderedProductsByUser)
+            foreach (CartItem orderedProduct in orderedProductsByUser)
             {
                 if (orderedProduct.GetProduct().GetId() == book.GetId())
                 {

@@ -66,7 +66,7 @@ namespace DataAccessLayer
                                 string email = reader["email"].ToString();
                                 string password = reader["password"].ToString();
 
-                                user = new User(id, username1,email, password);
+                                user = new User(id, username1,email, password,null,null);
                                 
                             }
                         }
@@ -108,7 +108,7 @@ namespace DataAccessLayer
                                 string password = reader["password"].ToString();
                                 string address = reader["address"].ToString(); // Retrieve the address
 
-                                user = new User(id, username, email, password, address);
+                                user = new User(id, username, email, password, address,null);
                             }
                         }
                     }
@@ -121,7 +121,7 @@ namespace DataAccessLayer
 
             return user;
         }
-        public void InsertUserAddress(int userId, string address)
+        public void InsertUserAddress(User user)
         {
             try
             {
@@ -137,8 +137,8 @@ namespace DataAccessLayer
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         // Add parameters to prevent SQL injection
-                        command.Parameters.AddWithValue("@Address", address);
-                        command.Parameters.AddWithValue("@UserId", userId);
+                        command.Parameters.AddWithValue("@Address", user.GetAddress());
+                        command.Parameters.AddWithValue("@UserId", user.getId());
 
                         // Execute the update query
                         command.ExecuteNonQuery();
@@ -207,7 +207,7 @@ namespace DataAccessLayer
                                 string password = reader["password"].ToString();
                                 string address = reader["address"].ToString();
 
-                                users.Add(new User(id, username, email, password, address));
+                                users.Add(new User(id, username, email, password, address,null));
                             }
                         }
                     }

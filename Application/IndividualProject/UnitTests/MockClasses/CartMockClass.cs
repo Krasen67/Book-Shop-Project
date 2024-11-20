@@ -14,9 +14,9 @@ namespace UnitTests.MockClasses
     {
         
         private List<Order> orders = new List<Order>();
-        private List<OrderedProducts> Orderedproducts= new List<OrderedProducts>();
+        private List<CartItem> Orderedproducts= new List<CartItem>();
 
-        public void InsertToCart(int userId, OrderedProducts orderedProducts)
+        public void InsertToCart(int userId, CartItem orderedProducts)
         {
             Orderedproducts.Add(orderedProducts);
 
@@ -24,14 +24,14 @@ namespace UnitTests.MockClasses
 
             orders.Add(order);          
         }
-        public List<OrderedProducts> GetProductsByUserId(int userId)
+        public List<CartItem> GetProductsByUserId(int userId)
         {
-            List<OrderedProducts > products = new List<OrderedProducts>();  
+            List<CartItem > products = new List<CartItem>();  
             foreach (Order order in orders)
             {
-                if(order.GetUserId() == userId)
+                if(order.GetUser().getId() == userId)
                 {
-                    foreach(OrderedProducts orderedProducts in order.GetOrderedProducts())
+                    foreach(CartItem orderedProducts in order.GetItemsInOrder())
                     {
                         products.Add(orderedProducts);
                     }
@@ -43,13 +43,13 @@ namespace UnitTests.MockClasses
         {
             foreach (Order order in orders)
             {
-                if(order.GetUserId() == userId)
+                if(order.GetUser().getId() == userId)
                 {
-                    foreach(OrderedProducts orderProducts in order.GetOrderedProducts())
+                    foreach(CartItem orderProducts in order.GetItemsInOrder())
                     {
                         if(orderProducts.GetProduct().GetId() == productId)
                         {
-                            order.GetOrderedProducts().Remove(orderProducts);
+                            order.GetItemsInOrder().Remove(orderProducts);
                             break;
                         }
                     }
@@ -60,22 +60,22 @@ namespace UnitTests.MockClasses
         {
             throw new NotImplementedException();
         }
-        public void AddQuantityToProduct(int userId, OrderedProducts orderedProducts)
+        public void AddQuantityToProduct(int userId, CartItem orderedProducts)
         {
             int quantity = 0;
             foreach (Order order in orders)
             {
-                if (order.GetUserId() == userId)
+                if (order.GetUser().getId() == userId)
                 {
-                    foreach (OrderedProducts orderProducts1 in order.GetOrderedProducts())
+                    foreach (CartItem orderProducts1 in order.GetItemsInOrder())
                     {
                         if (orderProducts1.GetProduct().GetId() == orderedProducts.GetProduct().GetId())
                         {
                             quantity = orderProducts1.GetQuantity();
                             quantity = quantity + orderedProducts.GetQuantity();
-                            OrderedProducts newOrderedProductWithNewQuantity = new OrderedProducts(orderedProducts.GetProduct(),quantity);
+                            CartItem newOrderedProductWithNewQuantity = new CartItem(orderedProducts.GetProduct(),quantity);
 
-                            List<OrderedProducts> orderedProductsWithNewQuantity= order.GetOrderedProducts();
+                            List<CartItem> orderedProductsWithNewQuantity= order.GetItemsInOrder();
                             orderedProductsWithNewQuantity.Remove(orderProducts1);
                             orderedProductsWithNewQuantity.Add(newOrderedProductWithNewQuantity);
                             break;

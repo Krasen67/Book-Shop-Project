@@ -48,15 +48,15 @@ namespace WebApplication.Pages
 
 
 
-            OrderedProducts orderedProducts = new OrderedProducts(_productManager.GetProductById(id), quantity);
+            CartItem cartItem = new CartItem(_productManager.GetProductById(id), quantity);
 
             if (_cart.GetProductsByUserId(userID).Count==0) 
             {
-                _cart.InsertToCart(userID, orderedProducts);
+                _cart.InsertToCart(userID, cartItem);
             }
             else
             {
-                _cart.AddQuantityToProduct(userID,orderedProducts);
+                _cart.AddQuantityToProduct(userID,cartItem);
             }
 
 

@@ -17,17 +17,17 @@ namespace LogicLayer.Managers
             _cartDBManager = cartDBManager;
         }
 
-        public void InsertToCart(int userId, OrderedProducts orderedProducts)
+        public void InsertToCart(int userId, CartItem cartItem)
         {
-            _cartDBManager.InsertToCart(userId, orderedProducts);
+            _cartDBManager.InsertToCart(userId, cartItem);
         }
-        public List<OrderedProducts> GetProductsByUserId(int userId)
+        public List<CartItem> GetProductsByUserId(int userId)
         {
             return _cartDBManager.GetProductsByUserId(userId);
         }
-        public void AddQuantityToProduct(int userId, OrderedProducts orderedProducts)
+        public void AddQuantityToProduct(int userId, CartItem cartItem)
         {
-            _cartDBManager.AddQuantityToProduct(userId, orderedProducts);
+            _cartDBManager.AddQuantityToProduct(userId, cartItem);
         }
         public void DeleteProductFromCart(int userId, int productId)
         {

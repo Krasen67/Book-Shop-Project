@@ -45,15 +45,15 @@ namespace WebApplication.Pages
                 userID = int.Parse(userIdClaim);
             }
 
-            OrderedProducts orderedProducts= new OrderedProducts(_productManager.GetProductById(id),quantity);
+            CartItem cartItem= new CartItem(_productManager.GetProductById(id),quantity);
 
             if (_cartManager.GetProductsByUserId(userID).Count == 0)
             {
-                _cartManager.InsertToCart(userID, orderedProducts);
+                _cartManager.InsertToCart(userID, cartItem);
             }
             else
             {
-                _cartManager.AddQuantityToProduct(userID, orderedProducts);
+                _cartManager.AddQuantityToProduct(userID, cartItem);
             }
 
             ViewData["Message"] = "Product added to the cart successfully!";

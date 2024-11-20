@@ -17,7 +17,7 @@ namespace UnitTests
         {
             UserManager userManager=new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
 
             userManager.InsertUser(user);
 
@@ -28,7 +28,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
 
             userManager.InsertUser(user);
 
@@ -39,7 +39,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
 
             userManager.InsertUser(user);
 
@@ -50,7 +50,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
 
             userManager.InsertUser(user);
 
@@ -61,10 +61,10 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123",null, null);
 
             userManager.InsertUser(user);
-            userManager.InsertUserAddress(1, "5653EN");
+            userManager.InsertUserAddress(user);
 
             Assert.AreEqual<string>(userManager.GetUserById(1).GetAddress(),"5653EN");
         }
@@ -73,9 +73,9 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123","5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123","5653EN", null);
 
-            User user1 = new User(1, "Krasen", "krasen@gmail.com", "123", "Eindhoven");
+            User user1 = new User(1, "Krasen", "krasen@gmail.com", "123", "Eindhoven", null);
 
 
             userManager.InsertUser(user);

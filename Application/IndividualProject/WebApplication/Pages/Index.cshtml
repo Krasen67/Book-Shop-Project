@@ -81,7 +81,7 @@
 
 
 
-@if (User.IsInRole("User") || Model.recommendedProducts.Count>0)
+@if (User.IsInRole("User") && Model.recommendedProducts.Count>0)
 {
     <h2>Some suggestions you might like:</h2>
 

@@ -26,7 +26,7 @@ namespace DataAccessLayer
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@userId", order.GetUserId());
+                        command.Parameters.AddWithValue("@userId", order.GetUser().getId());
                         command.Parameters.AddWithValue("@address", order.GetAddress());
 
                         // Execute the insert command and get the new order ID
@@ -34,11 +34,11 @@ namespace DataAccessLayer
 
                         // Insert each product into the OrderItems table using the quantities from the order
 
-                        List<OrderedProducts>orderItems=order.GetOrderedProducts();
+                        List<CartItem>cartItems=order.GetItemsInOrder();
 
-                        foreach(OrderedProducts orderedProducts in orderItems)
+                        foreach(CartItem cartItem in cartItems)
                         {
-                            InsertOrderItem(newOrderId,orderedProducts,connection);
+                            InsertOrderItem(newOrderId,cartItem,connection);
                         }
 
 
@@ -50,7 +50,7 @@ namespace DataAccessLayer
                 Console.WriteLine($"Error inserting order: {ex.Message}");
             }
         }
-        private void InsertOrderItem(int orderId, OrderedProducts orderedProducts, SqlConnection connection)
+        private void InsertOrderItem(int orderId, CartItem cartItem, SqlConnection connection)
         {
             try
             {
@@ -61,8 +61,8 @@ namespace DataAccessLayer
                 using (SqlCommand command = new SqlCommand(query, connection))
                 {
                     command.Parameters.AddWithValue("@orderId", orderId);
-                    command.Parameters.AddWithValue("@productId", orderedProducts.GetProduct().GetId());
-                    command.Parameters.AddWithValue("@quantity", orderedProducts.GetQuantity());
+                    command.Parameters.AddWithValue("@productId", cartItem.GetProduct().GetId());
+                    command.Parameters.AddWithValue("@quantity", cartItem.GetQuantity());
 
                     command.ExecuteNonQuery(); // Execute the insert command
                 }
@@ -73,7 +73,7 @@ namespace DataAccessLayer
                 Console.WriteLine($"Error inserting order item: {ex.Message}");
             }
         }
-        public List<Order> GetOrdersByUserId(int userId)
+        public List<Order> GetOrdersByUserId(User user)
         {
             List<Order> orders = new List<Order>();
 
@@ -90,21 +90,21 @@ namespace DataAccessLayer
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@userId", userId);
+                        command.Parameters.AddWithValue("@userId", user.getId());
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
-                            {
+                            { 
                                 // Create a new Order object and add it to the list
                                 int orderId = reader.GetInt32(0);
                                 string address = reader.GetString(2);
 
 
                                 // Optionally, you can load ordered products for this order as well
-                                List<OrderedProducts> orderedProducts = GetOrderItems(orderId);
+                                List<CartItem> cartItems = GetOrderItems(orderId);
 
-                                Order order = new Order(userId,orderedProducts ,address);
+                                Order order = new Order(user,cartItems ,address);
 
 
                                 orders.Add(order);
@@ -120,9 +120,9 @@ namespace DataAccessLayer
 
             return orders;
         }
-        private List<OrderedProducts> GetOrderItems(int orderId)
+        private List<CartItem> GetOrderItems(int orderId)
         {
-            List<OrderedProducts> orderItems = new List<OrderedProducts>();
+            List<CartItem> cartItems = new List<CartItem>();
 
             try
             {
@@ -169,30 +169,8 @@ namespace DataAccessLayer
                                 int productQuantity = reader.GetInt32(8);
 
                                 Product product = new Product(productId, title, author, description, availability, price, genre, quantity);
-                                OrderedProducts orderedProduct = new OrderedProducts(product, quantity);
-                                orderItems.Add(orderedProduct);
-
-                                //if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
-                                //{
-                                //    int pages = reader.GetInt32(reader.GetOrdinal("pages"));
-                                //    string cover = reader.GetString(reader.GetOrdinal("cover"));
-
-                                //    Book book = new Book(pages, cover, productId, title, author, description, availability, price, genre, quantity);
-                                //    OrderedProducts orderedProduct = new OrderedProducts(book, quantity);
-                                //    orderItems.Add(orderedProduct);
-
-                                //}
-                                //else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
-                                //{
-                                //    string narrator = reader.GetString(reader.GetOrdinal("narrator"));
-                                //    string durationStr = reader.GetString(reader.GetOrdinal("duration"));
-                                //    TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
-
-
-                                //    AudioBook audioBook = new AudioBook(narrator, duration, productId, title, author, description, availability, price, genre, quantity);
-                                //    OrderedProducts orderedProduct = new OrderedProducts(audioBook, quantity);
-                                //    orderItems.Add(orderedProduct);
-                                //}
+                                CartItem cartItem = new CartItem(product, quantity);
+                                cartItems.Add(cartItem);
                             }
                         }
                     }
@@ -203,7 +181,7 @@ namespace DataAccessLayer
                 Console.WriteLine($"Error retrieving order items: {ex.Message}");
             }
 
-            return orderItems;
+            return cartItems;
         }
     }
 }
