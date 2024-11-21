@@ -11,7 +11,7 @@ namespace LogicLayer.Managers
 {
     public class CredentialService
     {
-        ICredentialServiceDBManager dbManager;
+        private ICredentialServiceDBManager dbManager;
 
         public CredentialService(ICredentialServiceDBManager credentialService)
         {

@@ -11,7 +11,7 @@ namespace LogicLayer.Managers
 {
     public class OrderManager
     {
-        IOrderDBManager _orderDBManager;
+        private IOrderDBManager _orderDBManager;
 
         public OrderManager(IOrderDBManager orderDBManager)
         {

@@ -75,7 +75,7 @@ namespace UnitTests
             RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(user, userManager, orderManager, productManager);
 
 
-            Assert.AreEqual(recommendationAlgorithm.GetRecommentedBooks().Count,3);
+            Assert.AreEqual(recommendationAlgorithm.GetRecommendedBooks().Count,3);
         }
     }
 }

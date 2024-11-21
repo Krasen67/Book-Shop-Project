@@ -14,20 +14,6 @@ namespace EntityClassesLayer
         private string email;
         private string address;
 
-        //public User(string username, string password, string email)
-        //{
-        //    this.username = username;
-        //    this.password = password;
-        //    this.email = email;
-        //}
-
-        //public User(int id, string username,string email, string password)
-        //{
-        //    this.id = id;
-        //    this.username = username;
-        //    this.email = email;
-        //    this.password = password;
-        //}
         public User(int? id, string? username, string? email, string? password,string? address)
         {
             this.id = id.Value;
@@ -36,30 +22,6 @@ namespace EntityClassesLayer
             this.password = password;
             this.address = address;
         }
-        //public User(int? id, string? username, string? email, string? password, string? address)
-        //{
-        //    this.id = id.Value;
-        //    this.username = username;
-        //    this.email = email;
-        //    this.password = password;
-        //    this.address = address;
-        //}
-        //public User(int id,string address)
-        //{
-        //    this.id = id;
-        //    this.address = address;
-        //}
-
-        //public User(int id, string username, string password, string email, string address, IFilterByGenreStrategy filterByGenreStrategy)
-        //{
-        //    this.id = id;
-        //    this.username = username;
-        //    this.email = email;
-        //    this.password = password;
-        //    this.address = address;
-        //    this.filterByGenreStrategy = filterByGenreStrategy;
-        //}
-
 
         public int getId() { return id; }   
         public string GetUsername() { return username; }
