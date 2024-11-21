@@ -6,8 +6,8 @@ using System.Threading.Tasks;
 
 namespace EntityClassesLayer
 {
-    public interface IFilterByGenreStrategy
+    public interface IFilterStrategy
     {
-        public List<Product> GetFilteredProducts(string genre);
+        public List<Product> GetFilteredProducts(string filter);
     }
 }

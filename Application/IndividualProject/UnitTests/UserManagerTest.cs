@@ -17,7 +17,7 @@ namespace UnitTests
         {
             UserManager userManager=new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertUser(user);
 
@@ -28,7 +28,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertUser(user);
 
@@ -39,7 +39,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertUser(user);
 
@@ -50,7 +50,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertUser(user);
 
@@ -61,7 +61,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123",null, null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123",null);
 
             userManager.InsertUser(user);
             userManager.InsertUserAddress(user);
@@ -73,9 +73,9 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123","5653EN", null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123","5653EN");
 
-            User user1 = new User(1, "Krasen", "krasen@gmail.com", "123", "Eindhoven", null);
+            User user1 = new User(1, "Krasen", "krasen@gmail.com", "123", "Eindhoven");
 
 
             userManager.InsertUser(user);

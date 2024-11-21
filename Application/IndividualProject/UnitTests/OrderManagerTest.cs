@@ -23,7 +23,7 @@ namespace UnitTests
             CartItem orderedProducts = new CartItem(book, 30);
             CartItem orderedProducts2 = new CartItem(audioBook, 30);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             List<CartItem> products = new List<CartItem>();
             products.Add(orderedProducts);
@@ -49,7 +49,7 @@ namespace UnitTests
             CartItem cartItem = new CartItem(book, 30);
             CartItem cartItem2 = new CartItem(audioBook, 30);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             List<CartItem> cartItems = new List<CartItem>();
             cartItems.Add(cartItem);

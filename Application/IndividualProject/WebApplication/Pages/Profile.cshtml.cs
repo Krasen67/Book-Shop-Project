@@ -50,7 +50,7 @@ namespace WebApplication.Pages
 
             if (!isUsernameExists && !isEmailExists)
             {
-                User user=new User(userID,currentUser.username,currentUser.email,currentUser.password,currentUser.address,null);
+                User user=new User(userID,currentUser.username,currentUser.email,currentUser.password,currentUser.address);
                 _userManager.UpdateUserDetails(user);
                 ViewData["SuccessMessage"] = "Credentials changed successfully!";
                 return Page();

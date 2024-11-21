@@ -39,7 +39,7 @@ namespace WebApplication.Pages
                 {
                     string password = _credentialService.HashPassword(User.password);
 
-                    User user = new User(null,User.username,User.email,password,null,null);
+                    User user = new User(null,User.username,User.email,password,null);
 
                     _userManager.InsertUser(user);
 

@@ -41,9 +41,9 @@ namespace LogicLayer.Managers
         {
             return _userDBManager.GetAllUsers();
         }
-        public bool IsUserAdmin(int userId)
+        public bool IsUserAdmin(User user)
         {
-            return _userDBManager.IsUserAdmin(userId);
+            return _userDBManager.IsUserAdmin(user);
         }
 
     }

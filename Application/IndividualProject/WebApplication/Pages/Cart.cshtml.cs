@@ -12,14 +12,18 @@ namespace WebApplication.Pages
     public class CartModel : PageModel
     {
         private readonly Cart _cartManager;
+        private readonly UserManager userManager;
+        private readonly ProductManager productManager;
 
         public List<CartItem> cartItems { get; set; }
         public int quantityOfAllProducts { get; set; }
 
-        public CartModel(Cart cartManager)
+        public CartModel(Cart cartManager, UserManager userManager, ProductManager productManager)
         {
             this._cartManager = cartManager;
             cartItems = new List<CartItem>();
+            this.userManager = userManager;
+            this.productManager = productManager;
         }
 
         public void OnGet()
@@ -41,7 +45,11 @@ namespace WebApplication.Pages
             var userIdClaim = User.FindFirstValue("ID");
             int userID = int.Parse(userIdClaim);
 
-            _cartManager.DeleteProductFromCart(userID, id);
+            User currentUser=userManager.GetUserById(userID);
+
+            Product product=productManager.GetProductById(userID);
+
+            _cartManager.DeleteProductFromCart(currentUser, product);
 
 
             ViewData["Message"] = "Product removed from the cart successfully!";

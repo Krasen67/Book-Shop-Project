@@ -66,7 +66,7 @@ namespace DataAccessLayer
                                 string email = reader["email"].ToString();
                                 string password = reader["password"].ToString();
 
-                                user = new User(id, username1,email, password,null,null);
+                                user = new User(id, username1,email, password,null);
                                 
                             }
                         }
@@ -108,7 +108,7 @@ namespace DataAccessLayer
                                 string password = reader["password"].ToString();
                                 string address = reader["address"].ToString(); // Retrieve the address
 
-                                user = new User(id, username, email, password, address,null);
+                                user = new User(id, username, email, password, address);
                             }
                         }
                     }
@@ -207,7 +207,7 @@ namespace DataAccessLayer
                                 string password = reader["password"].ToString();
                                 string address = reader["address"].ToString();
 
-                                users.Add(new User(id, username, email, password, address,null));
+                                users.Add(new User(id, username, email, password, address));
                             }
                         }
                     }
@@ -220,7 +220,7 @@ namespace DataAccessLayer
 
             return users;
         }
-        public bool IsUserAdmin(int userId)
+        public bool IsUserAdmin(User user)
         {
             bool isAdmin = false;
 
@@ -233,7 +233,7 @@ namespace DataAccessLayer
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@userId", userId);
+                        command.Parameters.AddWithValue("@userId", user.getId());
 
                         SqlDataReader reader = command.ExecuteReader();
                         if (reader.Read())

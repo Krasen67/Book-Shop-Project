@@ -30,7 +30,7 @@ namespace LogicLayer.Managers
         }
         public void DeleteProduct(Product product)
         {
-            _dbManager.DeleteProduct((int)product.GetId());
+            _dbManager.DeleteProduct(product);
         }
         public List<Product> GetProductsByName(string searchText)
         {

@@ -224,7 +224,7 @@ namespace DataAccessLayer
                 command.ExecuteNonQuery();
             }
         }
-        public void DeleteProduct(int productId)
+        public void DeleteProduct(Product product)
         {
             using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
             {
@@ -238,17 +238,17 @@ namespace DataAccessLayer
 
                     using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
-                        command.Parameters.AddWithValue("@productID", productId);
+                        command.Parameters.AddWithValue("@productID", product.GetId());
                         command.ExecuteNonQuery();
                     }
 
-                    if (IsBook(productId, connection, transaction))
+                    if (IsBook((int)product.GetId(), connection, transaction))
                     {
-                        DeleteBook(productId, connection, transaction);
+                        DeleteBook((int)product.GetId(), connection, transaction);
                     }
-                    else if (IsAudioBook(productId, connection, transaction))
+                    else if (IsAudioBook((int)product.GetId(), connection, transaction))
                     {
-                        DeleteAudioBook(productId, connection, transaction);
+                        DeleteAudioBook((int)product.GetId(), connection, transaction);
                     }
 
                     transaction.Commit();

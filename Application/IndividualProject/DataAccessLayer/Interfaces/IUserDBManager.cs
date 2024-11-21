@@ -15,6 +15,6 @@ namespace DataAccessLayer.Interfaces
         public void InsertUserAddress(User user);
         public void UpdateUserDetails(User user);
         public List<User> GetAllUsers();
-        public bool IsUserAdmin(int userId);
+        public bool IsUserAdmin(User user);
     }
 }

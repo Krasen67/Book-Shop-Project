@@ -60,7 +60,7 @@ namespace WebApplication.Pages
                         new Claim(ClaimTypes.Name, user.GetUsername())
                     };
 
-                    if (_userManager.IsUserAdmin(user.getId()) == true)
+                    if (_userManager.IsUserAdmin(user) == true)
                     {
                         claims.Add(new Claim(ClaimTypes.Role, "Admin"));
                         var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);

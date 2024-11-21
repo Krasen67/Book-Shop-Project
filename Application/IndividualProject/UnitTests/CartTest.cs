@@ -17,14 +17,14 @@ namespace UnitTests
         {
             Cart cart=new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
             CartItem cartItem = new CartItem(book, 30);
 
 
-            cart.InsertToCart(user.getId(), cartItem);
+            cart.InsertToCart(user, cartItem);
 
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 1);
         }
@@ -33,14 +33,14 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
             CartItem cartItem = new CartItem(book, 30);
 
 
-            cart.InsertToCart(user.getId(), cartItem);
+            cart.InsertToCart(user, cartItem);
 
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 1);
         }
@@ -49,16 +49,16 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
             CartItem CartItem = new CartItem(book, 30);
 
 
-            cart.InsertToCart(user.getId(), CartItem);
+            cart.InsertToCart(user, CartItem);
 
-            cart.DeleteProductFromCart(user.getId(),(int)CartItem.GetProduct().GetId());
+            cart.DeleteProductFromCart(user,CartItem.GetProduct());
 
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 0);
         }
@@ -67,18 +67,18 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
             CartItem cartItem = new CartItem(book, 30);
 
-            CartItem cartItem = new CartItem(book, 20);
+            CartItem cartItem2 = new CartItem(book, 20);
 
 
 
-            cart.InsertToCart(user.getId(), cartItem);
-            cart.AddQuantityToProduct(user.getId(), cartItem);
+            cart.InsertToCart(user, cartItem);
+            cart.AddQuantityToProduct(user, cartItem2);
 
             List<CartItem> orderedProductsByUser = cart.GetProductsByUserId(user.getId());
 

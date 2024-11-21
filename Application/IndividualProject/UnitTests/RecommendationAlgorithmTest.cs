@@ -20,10 +20,10 @@ namespace UnitTests
             OrderManager orderManager= new OrderManager(new OrderManagerMockClass());
             ProductManager productManager=new ProductManager(new ProductManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", null);
-            User user2 = new User(2, "Krasen2", "krasen2@gmail.com", "123", "5653EN", null);
-            User user3 = new User(3, "Krasen3", "krasen3@gmail.com", "123", "5653EN", null);
-            User user4 = new User(4, "Krasen4", "krasen4@gmail.com", "123", "5653EN",null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user2 = new User(2, "Krasen2", "krasen2@gmail.com", "123", "5653EN");
+            User user3 = new User(3, "Krasen3", "krasen3@gmail.com", "123", "5653EN");
+            User user4 = new User(4, "Krasen4", "krasen4@gmail.com", "123", "5653EN");
 
             userManager.InsertUser(user);
             userManager.InsertUser(user2);

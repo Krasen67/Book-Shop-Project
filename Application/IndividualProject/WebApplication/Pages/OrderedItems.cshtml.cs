@@ -58,7 +58,7 @@ namespace WebApplication.Pages
 
                 foreach (var product in CartItems)
                 {
-                    _cartManager.DeleteProductFromCart(userID, (int)product.GetProduct().GetId());
+                    _cartManager.DeleteProductFromCart(currentUser, product.GetProduct());
                 }
 
                 return RedirectToPage("OrderIsComing");

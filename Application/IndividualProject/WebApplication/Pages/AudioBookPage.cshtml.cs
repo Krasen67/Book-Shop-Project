@@ -11,14 +11,16 @@ namespace WebApplication.Pages
     {
         private readonly Cart _cartManager;
         private readonly ProductManager _productManager;
+        private readonly UserManager _userManager;
 
         public Product product { get; set; }
         public AudioBook audioBook { get; set; }
 
-        public AudioBookPageModel(Cart cartManager, ProductManager productManager)
+        public AudioBookPageModel(Cart cartManager, ProductManager productManager, UserManager userManager)
         {
             _cartManager = cartManager;
             _productManager = productManager;
+            _userManager = userManager;
         }
 
         public IActionResult OnGet(int id)
@@ -34,6 +36,8 @@ namespace WebApplication.Pages
         {
             GetAudioBook(id);
 
+            User currentUser;
+
             var userIdClaim = User.FindFirstValue("ID");
             if (string.IsNullOrEmpty(userIdClaim) || !int.TryParse(userIdClaim, out int userID))
             {
@@ -43,17 +47,20 @@ namespace WebApplication.Pages
             else
             {
                 userID = int.Parse(userIdClaim);
+                currentUser=_userManager.GetUserById(userID);
             }
 
-            CartItem cartItem= new CartItem(_productManager.GetProductById(id),quantity);
+            Product product = _productManager.GetProductById(id);
+
+            CartItem cartItem= new CartItem(product,quantity);
 
             if (_cartManager.GetProductsByUserId(userID).Count == 0)
             {
-                _cartManager.InsertToCart(userID, cartItem);
+                _cartManager.InsertToCart(currentUser, cartItem);
             }
             else
             {
-                _cartManager.AddQuantityToProduct(userID, cartItem);
+                _cartManager.AddQuantityToProduct(currentUser, cartItem);
             }
 
             ViewData["Message"] = "Product added to the cart successfully!";

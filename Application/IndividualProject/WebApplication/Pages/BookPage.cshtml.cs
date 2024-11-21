@@ -12,14 +12,16 @@ namespace WebApplication.Pages
     {
         private readonly ProductManager _productManager;
         private readonly Cart _cart;
+        private readonly UserManager userManager;
 
         public Product product { get; set; }
         public Book book { get; set; }
 
-        public ProductPageModel(ProductManager productManager, Cart cart)
+        public ProductPageModel(ProductManager productManager, Cart cart, UserManager userManager)
         {
             _productManager = productManager;
             _cart = cart;
+            this.userManager = userManager;
         }
 
         public IActionResult OnGet(int id)
@@ -46,17 +48,17 @@ namespace WebApplication.Pages
                 userID = int.Parse(userIdClaim);
             }
 
-
+            User currentUser=userManager.GetUserById(userID);
 
             CartItem cartItem = new CartItem(_productManager.GetProductById(id), quantity);
 
             if (_cart.GetProductsByUserId(userID).Count==0) 
             {
-                _cart.InsertToCart(userID, cartItem);
+                _cart.InsertToCart(currentUser, cartItem);
             }
             else
             {
-                _cart.AddQuantityToProduct(userID,cartItem);
+                _cart.AddQuantityToProduct(currentUser,cartItem);
             }
 
 

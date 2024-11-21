@@ -11,7 +11,7 @@ namespace DataAccessLayer
 {
     public class CartDBManager : ICartDBManager
     {
-        public void InsertToCart(int userId, CartItem cartItems)
+        public void InsertToCart(User user, CartItem cartItems)
         {
             try
             {
@@ -23,7 +23,7 @@ namespace DataAccessLayer
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@UserId", userId);
+                        command.Parameters.AddWithValue("@UserId", user.getId());
                         command.Parameters.AddWithValue("@ProductId", cartItems.GetProduct().GetId());
                         command.Parameters.AddWithValue("@Quantity", cartItems.GetQuantity());
 
@@ -100,7 +100,7 @@ namespace DataAccessLayer
 
             return cartItems;
         }
-        public int GetProductQuantityById(int userId, int productId)
+        private int GetProductQuantityById(int userId, int productId)
         {
             int quantity = 0;
 
@@ -134,7 +134,7 @@ namespace DataAccessLayer
 
             return quantity;
         }
-        public void AddQuantityToProduct(int userId, CartItem cartItem)
+        public void AddQuantityToProduct(User user, CartItem cartItem)
         {
             try
             {
@@ -143,7 +143,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Check if the product is already in the cart
-                    int currentQuantity = GetProductQuantityById(userId,(int)cartItem.GetProduct().GetId());
+                    int currentQuantity = GetProductQuantityById(user.getId(),(int)cartItem.GetProduct().GetId());
 
                     if (currentQuantity > 0)
                     {
@@ -152,7 +152,7 @@ namespace DataAccessLayer
 
                         using (SqlCommand command = new SqlCommand(updateQuery, connection))
                         {
-                            command.Parameters.AddWithValue("@UserId", userId);
+                            command.Parameters.AddWithValue("@UserId",user.getId());
                             command.Parameters.AddWithValue("@ProductId", cartItem.GetProduct().GetId());
                             command.Parameters.AddWithValue("@QuantityToAdd", cartItem.GetQuantity());
 
@@ -163,7 +163,7 @@ namespace DataAccessLayer
                     else
                     {
                         // If it doesn't exist, insert it
-                        InsertToCart(userId, cartItem);
+                        InsertToCart(user, cartItem);
                     }
                 }
             }
@@ -173,7 +173,7 @@ namespace DataAccessLayer
                 throw new Exception("An error occurred while adding quantity to the product.", ex);
             }
         }
-        public void DeleteProductFromCart(int userId, int productId)
+        public void DeleteProductFromCart(User user,Product product)
         {
             try
             {
@@ -186,8 +186,8 @@ namespace DataAccessLayer
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@UserId", userId);
-                        command.Parameters.AddWithValue("@ProductId", productId);
+                        command.Parameters.AddWithValue("@UserId", user.getId());
+                        command.Parameters.AddWithValue("@ProductId", product.GetId());
 
                         // Execute the delete command
                         int rowsAffected = command.ExecuteNonQuery();

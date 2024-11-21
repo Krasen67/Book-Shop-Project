@@ -19,7 +19,7 @@
                             <label for="exampleInputEmail1" class="form-label">Search:</label>
                             <input name="searchTXT" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Search by name">
                         </div>
-                        <button asp-page-handler="SearchBTN" id="searchBTN" type="submit" class="btn btn-primary">Search</button>
+                        <button id="searchBTN" type="submit" class="btn btn-primary">Search</button>
 
                         <h5>Filters:</h5>
                         <select class="form-select" name="selectedGenre" aria-label="Filter by genre" onchange="document.getElementById('genreForm').submit();">
@@ -31,10 +31,20 @@
                             <option value="Biography">Biography</option>
                             <option value="Adventure">Adventure</option>
                         </select>
-
-                        <button asp-page-handler="ResetBTN" id="resetBTN" type="submit" class="btn btn-primary">Reset</button>
                     </form>
 
+                    <!-- Separate form for type filtering -->
+                    <form id="typeForm" method="post" asp-page-handler="FilterByType">
+                        <select id="typeFilter" class="form-select" name="selectedType" aria-label="Filter by type" onchange="document.getElementById('typeForm').submit();">
+                            <option value="">Filter by type</option>
+                            <option value="Book">Book</option>
+                            <option value="Audio book">Audio book</option>
+                        </select>
+                    </form>
+
+                    <form method="post">
+                        <button asp-page-handler="ResetBTN" id="resetBTN" type="submit" class="btn btn-primary">Reset</button>
+                    </form>
                 </div>
             </div>
         <!-- The products section will always be rendered -->

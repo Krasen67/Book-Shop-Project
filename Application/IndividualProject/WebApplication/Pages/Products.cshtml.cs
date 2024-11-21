@@ -37,52 +37,27 @@ namespace WebApplication.Pages
         }
         public IActionResult OnPostFilterByGenre(string selectedGenre)
         {
-            var userIdClaim = User.FindFirstValue("ID");
-            int userID = int.Parse(userIdClaim);
-
-            User currentUser = userManager.GetUserById(userID);
+            IFilterStrategy filterStrategy = new GenreFilter(_productManager);
 
             if (!string.IsNullOrEmpty(selectedGenre))
             {
-                if (selectedGenre == "Mystery")
-                {
-                    currentUser.SetStrategy(new MysteryGenreFilter(_productManager));
-                    products = currentUser.GetStartegy().GetFilteredProducts(selectedGenre);
-                    return Page();
-                }
-                else if(selectedGenre == "Romance")
-                {
-                    currentUser.SetStrategy(new RomanceGenreFilter(_productManager));
-                    products = currentUser.GetStartegy().GetFilteredProducts(selectedGenre);
-                    return Page();
-                }
-                else if (selectedGenre == "Fantasy")
-                {
-                    currentUser.SetStrategy(new FantasyGenreFilter(_productManager));
-                    products = currentUser.GetStartegy().GetFilteredProducts(selectedGenre);
-                    return Page();
-                }
-                else if (selectedGenre == "Horror")
-                {
-                    currentUser.SetStrategy(new HorrorGenreFilter(_productManager));
-                    products = currentUser.GetStartegy().GetFilteredProducts(selectedGenre);
-                    return Page();
-                }
-                else if (selectedGenre == "Biography")
-                {
-                    currentUser.SetStrategy(new BiographyGenreFilter(_productManager));
-                    products = currentUser.GetStartegy().GetFilteredProducts(selectedGenre);
-                    return Page();
-                }
-                else if (selectedGenre == "Adventure")
-                {
-                    currentUser.SetStrategy(new AdventureGenreFilter(_productManager));
-                    products = currentUser.GetStartegy().GetFilteredProducts(selectedGenre);
-                    return Page();
-                }
+                    products = filterStrategy.GetFilteredProducts(selectedGenre);
+                    return Page();       
             }
                 OnGet();
                 return Page();
+        }
+        public IActionResult OnPostFilterByType(string selectedType)
+        {
+            IFilterStrategy filterStrategy = new TypeFilter(_productManager);
+
+            if (!string.IsNullOrEmpty(selectedType))
+            {
+                products = filterStrategy.GetFilteredProducts(selectedType);
+                return Page();
+            }
+            OnGet();
+            return Page();
         }
         public void OnPostResetBTN()
         {
