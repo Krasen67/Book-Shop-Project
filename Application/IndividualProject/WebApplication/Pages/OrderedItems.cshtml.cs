@@ -18,7 +18,7 @@ namespace WebApplication.Pages
         private readonly UserManager  _userManager;
 
         public List<CartItem> CartItems { get; set; }
-        public User user {  get; set; }
+
 
         [BindProperty]
         public string address {  get; set; }    
@@ -35,7 +35,7 @@ namespace WebApplication.Pages
             FillList();
             CheckUserAddress();
         }
-        public IActionResult OnPostPlaceORder()
+        public IActionResult OnPostPlaceOrder()
         {
             FillList();
             if (CartItems.Count == 0)
@@ -50,13 +50,11 @@ namespace WebApplication.Pages
                 User currentUser=_userManager.GetUserById(userID);
                 _userManager.InsertUserAddress(currentUser);
 
-                User user=_userManager.GetUserById(userID);
-
-                Order order = new Order(user, CartItems, address);
+                Order order = new Order(currentUser, CartItems, address,DateTime.Now);
 
                 _orderManager.InsertOrder(order);
 
-                foreach (var product in CartItems)
+                foreach (CartItem product in CartItems)
                 {
                     _cartManager.DeleteProductFromCart(currentUser, product.GetProduct());
                 }

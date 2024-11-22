@@ -602,6 +602,67 @@ h6 {
 #typeFilter{
     margin-top:20px;
 }
+.order-history-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.order-history-card {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.order-history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    padding-bottom: 2rem; /* Leave space for the links */
+    font-size: 1rem; /* Consistent font size */
+    color: #333; /* Text color */
+}
+
+.order-history-item-title,
+.order-history-item-description,
+.order-history-item-price,
+.order-history-item-quantity {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #3D246C;
+    font-family: "Verdana, Geneva, Tahoma, sans-serif"; /* Set font family */
+}
+
+.order-history-item-status {
+    font-size: 0.85rem;
+    color: #28a745;
+}
+
+.order-history-links {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    text-align: right;
+}
+
+.order-history-link {
+    margin-left: 10px; /* Add spacing between the links */
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.85rem;
+}
+
+    .order-history-link:hover {
+        text-decoration: underline;
+    }
+
+.order-history-alert {
+    font-size: 1rem;
+    color: #004085;
+    background-color: #cce5ff;
+    border-color: #b8daff;
+}
 
 
 

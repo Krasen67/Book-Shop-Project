@@ -14,13 +14,14 @@
         <div class="row">
             <div class="col-lg-3 col-md-4 col-sm-12 mb-4">
                 <div class="bg-white p-3 shadow-sm" id="filterDiv">
-                    <form id="genreForm" method="post" asp-page-handler="FilterByGenre">
+                        <form method="post">
                         <div class="mb-3">
                             <label for="exampleInputEmail1" class="form-label">Search:</label>
                             <input name="searchTXT" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Search by name">
                         </div>
-                        <button id="searchBTN" type="submit" class="btn btn-primary">Search</button>
-
+                            <button asp-page-handler="SearchBTN" id="searchBTN" type="submit" class="btn btn-primary">Search</button>
+                        </form>
+                    <form id="genreForm" method="post" asp-page-handler="FilterByGenre">
                         <h5>Filters:</h5>
                         <select class="form-select" name="selectedGenre" aria-label="Filter by genre" onchange="document.getElementById('genreForm').submit();">
                             <option value="">Filter by genre</option>

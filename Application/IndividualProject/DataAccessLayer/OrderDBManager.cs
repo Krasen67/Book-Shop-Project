@@ -20,14 +20,15 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Insert into Orders table
-                    string query = @"INSERT INTO [order] (user_id, address) 
-                             VALUES (@userId, @address);
+                    string query = @"INSERT INTO [order] (user_id, address,dateOfOrder) 
+                             VALUES (@userId, @address,@dateOfOrder);
                              SELECT SCOPE_IDENTITY();";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
                         command.Parameters.AddWithValue("@userId", order.GetUser().getId());
                         command.Parameters.AddWithValue("@address", order.GetAddress());
+                        command.Parameters.AddWithValue("@dateOfOrder", order.GetDateOfOrder());
 
                         // Execute the insert command and get the new order ID
                         int newOrderId = Convert.ToInt32(command.ExecuteScalar());
@@ -84,7 +85,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Query to get all orders by userId
-                    string query = @"SELECT order_id, user_id, address
+                    string query = @"SELECT order_id, user_id, address,dateOfOrder
                                      FROM [order]
                                      WHERE user_id = @userId;";
 
@@ -95,16 +96,17 @@ namespace DataAccessLayer
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
-                            { 
+                            {
                                 // Create a new Order object and add it to the list
                                 int orderId = reader.GetInt32(0);
                                 string address = reader.GetString(2);
+                                DateTime dateOfOrder = reader.GetDateTime(3);
 
 
                                 // Optionally, you can load ordered products for this order as well
                                 List<CartItem> cartItems = GetOrderItems(orderId);
 
-                                Order order = new Order(user,cartItems ,address);
+                                Order order = new Order(orderId,user,cartItems ,address,dateOfOrder);
 
 
                                 orders.Add(order);

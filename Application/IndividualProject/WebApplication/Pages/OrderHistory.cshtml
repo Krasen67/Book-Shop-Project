@@ -1,0 +1,72 @@
+﻿@page
+@model WebApplication.Pages.OrderHistoryModel
+@using EntityClassesLayer;
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<div class="order-history-container mt-4">
+    <h2 class="text-center order-history-title mb-4">Order History</h2>
+
+    @if (Model.orders != null && Model.orders.Any())
+    {
+        foreach (var order in Model.orders)
+        {
+            decimal price = 0;
+
+            <div class="order-history-card bg-white border rounded mb-4 p-3 shadow">
+                <div class="row mb-3">
+                    <div class="col-md-3 ">
+                        <h5 class="order-info">Order Number: @order.getId()</h5>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="order-info">Date Placed: @order.GetDateOfOrderFormatted()</h5>
+                    </div>
+                    <div class="col-md-3 ms-auto">
+                        @foreach(var cartItem in order.GetItemsInOrder())
+                        {
+                            price += cartItem.GetProduct().GetPrice() * cartItem.GetQuantity();
+                        }
+                        <h5 class="order-info">Total Amount: @price €</h5>
+                    </div>
+                </div>
+
+                @foreach (var cartItem in order.GetItemsInOrder())
+                {
+                    var product = Model.productManager.GetProductById((int)cartItem.GetProduct().GetId());
+
+                    <div class="order-history-item d-flex align-items-start border-top pt-3 mt-3">
+                        <div class="flex-grow-1">
+                            <h5 class="order-history-item-title mb-1">Title: @product.GetTitle()</h5>
+                            <p class="order-history-item-description mb-0">
+                                Description: @product.GetDescription()
+                            </p>
+                            <p class="order-history-item-price mb-0">
+                                Price: @product.GetPrice() €
+                            </p>
+                            <p class="order-history-item-quantity mb-0">
+                                Quantity: @cartItem.GetQuantity()
+                            </p>
+                            <div class="order-history-links text-end mt-2">
+                                @if (product is Book)
+                                {
+                                    <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="order-history-link text-primary small">View Product</a>
+                                }
+                                else if (product is AudioBook)
+                                {
+                                    <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="order-history-link text-primary small">View Product</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+    else
+    {
+        <div class="order-history-alert alert alert-info text-center">
+            <p>No orders found.</p>
+        </div>
+    }
+</div>

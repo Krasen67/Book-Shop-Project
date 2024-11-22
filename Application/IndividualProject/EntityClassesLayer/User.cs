@@ -22,6 +22,13 @@ namespace EntityClassesLayer
             this.password = password;
             this.address = address;
         }
+        public User(string? username, string? email, string? password, string? address)
+        {
+            this.username = username;
+            this.email = email;
+            this.password = password;
+            this.address = address;
+        }
 
         public int getId() { return id; }   
         public string GetUsername() { return username; }
