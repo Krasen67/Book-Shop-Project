@@ -47,14 +47,14 @@ namespace UnitTests.MockClasses
             _users.Add(user);
         }
 
-        public void InsertUserAddress(int userId, string address)
+        public void InsertUserAddress(User user)
         {
-            foreach (User user in _users)
+            foreach (User user1 in _users)
             {
-                if (user.getId() == userId)
+                if (user1.getId() == user.getId())
                 {
-                    _users.Remove(user);
-                    User userWithUpdatedAddress=new User(user.getId(),user.GetUsername(),user.GetEmail(),user.GetPassword(), address);
+                    _users.Remove(user1);
+                    User userWithUpdatedAddress = new User(user1.getId(), user1.GetUsername(), user1.GetEmail(), user1.GetPassword(), user.GetAddress());
                     _users.Add(userWithUpdatedAddress);
                     break;
                 }
@@ -64,11 +64,11 @@ namespace UnitTests.MockClasses
         {
             admins.Add(user);
         }
-        public bool IsUserAdmin(int userId)
+        public bool IsUserAdmin(User user)
         {
-            foreach (User user in _users)
+            foreach (User user1 in _users)
             {
-                if (user.getId() == userId)
+                if (user1.getId() == user.getId())
                 {
                     if (admins.Contains(user))
                     {
@@ -91,6 +91,6 @@ namespace UnitTests.MockClasses
                     break;
                 }
             }
-        }
+        } 
     }
 }

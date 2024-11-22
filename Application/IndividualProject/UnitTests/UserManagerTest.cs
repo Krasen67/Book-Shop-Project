@@ -61,7 +61,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123",null);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertUser(user);
             userManager.InsertUserAddress(user);

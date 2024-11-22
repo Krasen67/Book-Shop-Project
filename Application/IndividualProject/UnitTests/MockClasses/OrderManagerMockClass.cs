@@ -11,12 +11,13 @@ namespace UnitTests.MockClasses
     public class OrderManagerMockClass : IOrderDBManager
     {
         private List<Order> orders=new List<Order>();   
-        public List<Order> GetOrdersByUserId(int userId)
+
+        public List<Order> GetOrdersByUserId(User user)
         {
             List<Order> ordersResult = new List<Order>();
             foreach (Order order in orders)
             {
-                if(order.GetUser().getId() == userId)
+                if (order.GetUser().getId() == user.getId())
                 {
                     ordersResult.Add(order);
                 }

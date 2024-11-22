@@ -14,13 +14,13 @@ namespace UnitTests.MockClasses
     {
         
         private List<Order> orders = new List<Order>();
-        private List<CartItem> Orderedproducts= new List<CartItem>();
+        private List<CartItem> cartProducts= new List<CartItem>();
 
-        public void InsertToCart(int userId, CartItem orderedProducts)
+        public void InsertToCart(User user, CartItem orderedProducts)
         {
-            Orderedproducts.Add(orderedProducts);
+            cartProducts.Add(orderedProducts);
 
-            Order order = new Order(userId, Orderedproducts,null);
+            Order order = new Order(user, cartProducts,null,DateTime.Now);
 
             orders.Add(order);          
         }
@@ -39,45 +39,47 @@ namespace UnitTests.MockClasses
             }
             return products;
         }
-        public void DeleteProductFromCart(int userId, int productId)
+        public int GetProductQuantityById(int userId, int productId)
         {
+            throw new NotImplementedException();
+        }
+
+        public void AddQuantityToProduct(User user, CartItem cartItem)
+        {
+            int quantity = 0;
             foreach (Order order in orders)
             {
-                if(order.GetUser().getId() == userId)
+                if (order.GetUser().getId() == user.getId())
                 {
-                    foreach(CartItem orderProducts in order.GetItemsInOrder())
+                    foreach (CartItem cartItem1 in order.GetItemsInOrder())
                     {
-                        if(orderProducts.GetProduct().GetId() == productId)
+                        if (cartItem1.GetProduct().GetId() == cartItem.GetProduct().GetId())
                         {
-                            order.GetItemsInOrder().Remove(orderProducts);
+                            quantity = cartItem1.GetQuantity();
+                            quantity = quantity + cartItem.GetQuantity();
+                            CartItem newOrderedProductWithNewQuantity = new CartItem(cartItem.GetProduct(), quantity);
+
+                            List<CartItem> orderedProductsWithNewQuantity = order.GetItemsInOrder();
+                            orderedProductsWithNewQuantity.Remove(cartItem1);
+                            orderedProductsWithNewQuantity.Add(newOrderedProductWithNewQuantity);
                             break;
                         }
                     }
                 }
             }
         }
-        public int GetProductQuantityById(int userId, int productId)
+
+        public void DeleteProductFromCart(User user, Product product)
         {
-            throw new NotImplementedException();
-        }
-        public void AddQuantityToProduct(int userId, CartItem orderedProducts)
-        {
-            int quantity = 0;
             foreach (Order order in orders)
             {
-                if (order.GetUser().getId() == userId)
+                if (order.GetUser().getId() == user.getId())
                 {
-                    foreach (CartItem orderProducts1 in order.GetItemsInOrder())
+                    foreach (CartItem orderProducts in order.GetItemsInOrder())
                     {
-                        if (orderProducts1.GetProduct().GetId() == orderedProducts.GetProduct().GetId())
+                        if (orderProducts.GetProduct().GetId() == product.GetId())
                         {
-                            quantity = orderProducts1.GetQuantity();
-                            quantity = quantity + orderedProducts.GetQuantity();
-                            CartItem newOrderedProductWithNewQuantity = new CartItem(orderedProducts.GetProduct(),quantity);
-
-                            List<CartItem> orderedProductsWithNewQuantity= order.GetItemsInOrder();
-                            orderedProductsWithNewQuantity.Remove(orderProducts1);
-                            orderedProductsWithNewQuantity.Add(newOrderedProductWithNewQuantity);
+                            order.GetItemsInOrder().Remove(orderProducts);
                             break;
                         }
                     }

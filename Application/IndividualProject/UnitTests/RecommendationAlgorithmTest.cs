@@ -60,19 +60,19 @@ namespace UnitTests
 
 
 
-            Order order = new Order(user, cartItems, user.GetAddress());
-            Order order2 = new Order(user2, cartItems2, user2.GetAddress());
-            Order order3 = new Order(user3, cartItems3, user3.GetAddress());
-            Order order4 = new Order(user4, cartItems4, user4.GetAddress());
+            Order order = new Order(user, cartItems, user.GetAddress(), DateTime.Now);
+            Order order2 = new Order(user2, cartItems2, user2.GetAddress(), DateTime.Now);
+            Order order3 = new Order(user3, cartItems3, user3.GetAddress(), DateTime.Now);
+            Order order4 = new Order(user4, cartItems4, user4.GetAddress(),DateTime.Now);
 
             orderManager.InsertOrder(order);
             orderManager.InsertOrder(order2);
             orderManager.InsertOrder(order3);
             orderManager.InsertOrder(order4);
 
+            RecommendationAlgorithmHelper recommendationAlgorithmHelper = new RecommendationAlgorithmHelper(userManager, orderManager);
 
-
-            RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(user, userManager, orderManager, productManager);
+            RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(recommendationAlgorithmHelper,user,productManager);
 
 
             Assert.AreEqual(recommendationAlgorithm.GetRecommendedBooks().Count,3);

@@ -30,8 +30,8 @@ namespace UnitTests
             products.Add(orderedProducts2);
 
 
-            Order order = new Order(user, products, user.GetAddress());
-            Order order2 = new Order(user, products, user.GetAddress());
+            Order order = new Order(user, products, user.GetAddress(),DateTime.Now);
+            Order order2 = new Order(user, products, user.GetAddress(), DateTime.Now);
 
             orderManager.InsertOrder(order);
             orderManager.InsertOrder(order2);
@@ -55,7 +55,7 @@ namespace UnitTests
             cartItems.Add(cartItem);
             cartItems.Add(cartItem2);
 
-            Order order = new Order(user, cartItems, user.GetAddress());
+            Order order = new Order(user, cartItems, user.GetAddress(), DateTime.Now);
 
             orderManager.InsertOrder(order);
 

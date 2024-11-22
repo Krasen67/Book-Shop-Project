@@ -13,11 +13,12 @@ namespace UnitTests.MockClasses
     public class ProductManagerMockClass : IProductDBManager
     {
         List<Product> products=new List<Product>();
-        public void DeleteProduct(int productId)
+
+        public void DeleteProduct(Product product)
         {
-            foreach (Product product in products)
+            foreach (Product product1 in products)
             {
-                if (productId == product.GetId())
+                if (product.GetId() == product.GetId())
                 {
                     products.Remove(product);
                     break;
