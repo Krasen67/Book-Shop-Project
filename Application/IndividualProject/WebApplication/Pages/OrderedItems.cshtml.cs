@@ -16,6 +16,7 @@ namespace WebApplication.Pages
         private readonly Cart _cartManager;
         private readonly OrderManager _orderManager;
         private readonly UserManager  _userManager;
+        private readonly ProductManager _productManager;
 
         public List<CartItem> CartItems { get; set; }
 
@@ -23,12 +24,13 @@ namespace WebApplication.Pages
         [BindProperty]
         public string address {  get; set; }    
         
-        public OrderedItemsModel(Cart cartManager,OrderManager orderManager,UserManager userManager)
+        public OrderedItemsModel(Cart cartManager,OrderManager orderManager,UserManager userManager,ProductManager productManager)
         {
             CartItems = new List<CartItem>();
             _cartManager = cartManager;
             _orderManager = orderManager;
             _userManager = userManager;
+            _productManager = productManager;
         }
         public void OnGet()
         {
@@ -52,14 +54,42 @@ namespace WebApplication.Pages
 
                 Order order = new Order(currentUser, CartItems, address,DateTime.Now);
 
-                _orderManager.InsertOrder(order);
-
-                foreach (CartItem product in CartItems)
+            foreach (var item in CartItems)
+            {
+                int newQuantity = item.GetProduct().GetQuantity() - item.GetQuantity();
+                if (newQuantity < 0)
                 {
-                    _cartManager.DeleteProductFromCart(currentUser, product.GetProduct());
+                    ViewData["BackendError"] = $"Not enough in stock of {item.GetProduct().GetTitle()}";
+                    return Page();
                 }
+                else
+                {
+                    if (item.GetProduct() is Book)
+                    {
+                        Book book = (Book)item.GetProduct();
+                        Book bookWithUpdatedQuantity = new Book(book.GetPages(), book.GetCover().ToString(), book.GetId(),
+                            book.GetTitle(), book.GetAuthor(), book.GetDescription(), book.GetAvailiabilityAsString(), book.GetPrice(), book.GetGenres().ToString(), newQuantity);
+                        _productManager.EditProduct(bookWithUpdatedQuantity);
+                    }
+                    else if (item.GetProduct() is AudioBook)
+                    {
+                        AudioBook audioBook = (AudioBook)item.GetProduct();
+                        AudioBook audioBookWithUpdatedQuantity = new AudioBook(audioBook.GetNarrator(), audioBook.GetDuration(), audioBook.GetId(),
+                            audioBook.GetTitle(), audioBook.GetAuthor(), audioBook.GetDescription(), audioBook.GetAvailiabilityAsString(), audioBook.GetPrice(), audioBook.GetGenres().ToString(), newQuantity);
+                        _productManager.EditProduct(audioBookWithUpdatedQuantity);
+                    }
+                }
+            }
+                
+                
+            _orderManager.InsertOrder(order);
 
-                return RedirectToPage("OrderIsComing");
+            foreach (CartItem product in CartItems)
+            {
+                _cartManager.DeleteProductFromCart(currentUser, product.GetProduct());
+            }
+
+            return RedirectToPage("OrderIsComing");
         }
         private void FillList()
         {

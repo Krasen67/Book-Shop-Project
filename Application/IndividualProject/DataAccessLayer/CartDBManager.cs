@@ -1,8 +1,10 @@
 ﻿using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -56,12 +58,20 @@ namespace DataAccessLayer
                            p.description, 
                            p.availability, 
                            p.price, 
-                           p.genre, 
+                           p.genre,
+                           b.pages,
+                           b.cover,
+                           AB.narrator,
+                           AB.duration,
                            p.quantity AS product_quantity, 
                            c.quantity AS cart_quantity
                     FROM [dbi529535_soloprj2].[dbo].[product] p
                     INNER JOIN [dbi529535_soloprj2].[dbo].[cartProduct] c 
                         ON p.id = c.product_id
+                    LEFT JOIN [dbi529535_soloprj2].[dbo].[book] b 
+                        ON b.book_id = p.id
+                    LEFT JOIN [dbi529535_soloprj2].[dbo].[audioBook] AB 
+                        ON AB.audioBook_id = p.id
                     WHERE c.user_id = @UserId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -72,22 +82,38 @@ namespace DataAccessLayer
                         {
                             while (reader.Read())
                             {
-                                Product product = new Product
-                                (
-                                    reader.GetInt32(0),      // product_id
-                                    reader.GetString(1),    // title
-                                    reader.GetString(2),         // author
-                                    reader.GetString(3),    // description
-                                    reader.GetString(4),  // availability
-                                    reader.GetDecimal(5),         // price
-                                    reader.GetString(6),          // genre
-                                    reader.GetInt32(7)         // product_quantity
-                                );
+                                // Common product details
+                                int id = reader.GetInt32(reader.GetOrdinal("id"));
+                                string title = reader.GetString(reader.GetOrdinal("title"));
+                                string author = reader.GetString(reader.GetOrdinal("author"));
+                                string description = reader.GetString(reader.GetOrdinal("description"));
+                                string availability = reader.GetString(reader.GetOrdinal("availability"));
+                                decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
+                                string genre = reader.GetString(reader.GetOrdinal("genre"));
+                                int productQuantity = reader.GetInt32(reader.GetOrdinal("product_quantity"));
+                                int cartQuantity = reader.GetInt32(reader.GetOrdinal("cart_quantity"));
 
-                                int cartQuantity = reader.GetInt32(8); // cart_quantity
+                                // Check if it's a Book
+                                if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
+                                {
+                                    int pages = reader.GetInt32(reader.GetOrdinal("pages"));
+                                    string cover = reader.GetString(reader.GetOrdinal("cover"));
 
-                                CartItem cartItem = new CartItem(product, cartQuantity);
-                                cartItems.Add(cartItem);
+                                    Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, productQuantity);
+                                    CartItem cartItem = new CartItem(book, cartQuantity);
+                                    cartItems.Add(cartItem);
+                                }
+                                // Check if it's an AudioBook
+                                else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
+                                {
+                                    string narrator = reader.GetString(reader.GetOrdinal("narrator"));
+                                    string durationStr = reader.GetString(reader.GetOrdinal("duration"));
+                                    TimeSpan duration = TimeSpan.Parse(durationStr);
+
+                                    AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, productQuantity);
+                                    CartItem cartItem = new CartItem(audioBook, cartQuantity);
+                                    cartItems.Add(cartItem);
+                                }
                             }
                         }
                     }
@@ -100,6 +126,7 @@ namespace DataAccessLayer
 
             return cartItems;
         }
+
         private int GetProductQuantityById(int userId, int productId)
         {
             int quantity = 0;

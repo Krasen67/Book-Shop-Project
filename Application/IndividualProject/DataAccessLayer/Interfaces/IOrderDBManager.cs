@@ -12,5 +12,7 @@ namespace DataAccessLayer.Interfaces
     {
         public void InsertOrder(Order order);
         public List<Order> GetOrdersByUserId(User user);
+        public int GetTotalOrderedBooks();
+        public int GetTotalOrderedAudiobooks();
     }
 }

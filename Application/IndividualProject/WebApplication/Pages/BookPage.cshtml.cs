@@ -52,18 +52,25 @@ namespace WebApplication.Pages
 
             CartItem cartItem = new CartItem(_productManager.GetProductById(id), quantity);
 
-            if (_cart.GetProductsByUserId(userID).Count==0) 
+            if (book.GetQuantity() < quantity)
             {
-                _cart.InsertToCart(currentUser, cartItem);
+                ViewData["Error"] = "Not enough books in stock!";
+                return Page();
             }
             else
             {
-                _cart.AddQuantityToProduct(currentUser,cartItem);
+                if (_cart.GetProductsByUserId(userID).Count == 0)
+                {
+                    _cart.InsertToCart(currentUser, cartItem);
+                }
+                else
+                {
+                    _cart.AddQuantityToProduct(currentUser, cartItem);
+                }
+
+                ViewData["Message"] = "Product added to the cart successfully!";
+                return Page();
             }
-
-
-             ViewData["Message"] = "Product added to the cart successfully!";
-            return Page();
         }
         private void GetBook(int id)
         {

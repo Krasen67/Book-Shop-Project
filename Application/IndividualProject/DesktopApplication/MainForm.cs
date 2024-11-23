@@ -156,5 +156,11 @@ namespace DesktopApplication
         {
             WindowState = FormWindowState.Minimized;
         }
+
+        private void userBTN_Click(object sender, EventArgs e)
+        {
+            ActivateButton(sender, System.Drawing.Color.FromArgb(255, 219, 195));
+            OpenChildForm(new Users());
+        }
     }
 }

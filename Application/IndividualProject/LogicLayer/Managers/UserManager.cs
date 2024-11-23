@@ -45,6 +45,21 @@ namespace LogicLayer.Managers
         {
             return _userDBManager.IsUserAdmin(user);
         }
-
+        public void InsertInAdminTable(User user)
+        {
+            _userDBManager.InsertInAdminTable(user);
+        }
+        public void RemoveFromAdminTable(User user)
+        {
+            _userDBManager.RemoveFromAdminTable(user);
+        }
+        public void InsertInCustomerTable(User user)
+        {
+            _userDBManager.InsertInCustomerTable(user);
+        }
+        public void RemoveFromCustomerTable(User user)
+        {
+            _userDBManager.RemoveFromCustomerTable(user);
+        }
     }
 }

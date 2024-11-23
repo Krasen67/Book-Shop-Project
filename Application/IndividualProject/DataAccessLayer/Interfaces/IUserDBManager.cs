@@ -16,5 +16,9 @@ namespace DataAccessLayer.Interfaces
         public void UpdateUserDetails(User user);
         public List<User> GetAllUsers();
         public bool IsUserAdmin(User user);
+        public void InsertInAdminTable(User user);
+        public void RemoveFromAdminTable(User user);
+        public void InsertInCustomerTable(User user);
+        public void RemoveFromCustomerTable(User user);
     }
 }

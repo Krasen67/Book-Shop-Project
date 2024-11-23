@@ -25,5 +25,13 @@ namespace LogicLayer.Managers
         {
             return _orderDBManager.GetOrdersByUserId(user);
         }
+        public int GetTotalOrderedBooks()
+        {
+            return _orderDBManager.GetTotalOrderedBooks();
+        }
+        public int GetTotalOrderedAudiobooks()
+        {
+            return _orderDBManager.GetTotalOrderedAudiobooks();
+        }
     }
 }

@@ -185,5 +185,44 @@ namespace DataAccessLayer
 
             return cartItems;
         }
+        //Statistics Methods
+        public int GetTotalOrderedBooks()
+        {
+            string query = @"
+            SELECT 
+                SUM(op.quantity) AS TotalOrderedBooks
+            FROM 
+                dbo.orderProduct op
+            INNER JOIN 
+                dbo.book b ON op.product_id = b.book_id";
+
+            using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                SqlCommand command = new SqlCommand(query, connection);
+                connection.Open();
+                var result = command.ExecuteScalar();
+
+                return result != DBNull.Value ? Convert.ToInt32(result) : 0;
+            }
+        }
+        public int GetTotalOrderedAudiobooks()
+        {
+            string query = @"
+            SELECT 
+                SUM(op.quantity) AS TotalOrderedAudiobooks
+            FROM 
+                dbo.orderProduct op
+            INNER JOIN 
+                dbo.audioBook ab ON op.product_id = ab.audioBook_id";
+
+            using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                SqlCommand command = new SqlCommand(query, connection);
+                connection.Open();
+                var result = command.ExecuteScalar();
+
+                return result != DBNull.Value ? Convert.ToInt32(result) : 0;
+            }
+        }
     }
 }

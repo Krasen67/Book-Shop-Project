@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             sideMenu = new Panel();
+            userBTN = new FontAwesome.Sharp.IconButton();
             statisticsBTN = new FontAwesome.Sharp.IconButton();
             bookBTN = new FontAwesome.Sharp.IconButton();
             panelLogo = new Panel();
@@ -42,6 +43,8 @@
             currentPageIcon = new FontAwesome.Sharp.IconPictureBox();
             panel1 = new Panel();
             secondaryFormPanel = new Panel();
+            label2 = new Label();
+            label1 = new Label();
             sideMenu.SuspendLayout();
             panelLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)logoBTN).BeginInit();
@@ -50,11 +53,13 @@
             ((System.ComponentModel.ISupportInitialize)maximizeBTN).BeginInit();
             ((System.ComponentModel.ISupportInitialize)closeBTN).BeginInit();
             ((System.ComponentModel.ISupportInitialize)currentPageIcon).BeginInit();
+            secondaryFormPanel.SuspendLayout();
             SuspendLayout();
             // 
             // sideMenu
             // 
             sideMenu.BackColor = Color.FromArgb(92, 75, 153);
+            sideMenu.Controls.Add(userBTN);
             sideMenu.Controls.Add(statisticsBTN);
             sideMenu.Controls.Add(bookBTN);
             sideMenu.Controls.Add(panelLogo);
@@ -63,6 +68,28 @@
             sideMenu.Name = "sideMenu";
             sideMenu.Size = new Size(250, 635);
             sideMenu.TabIndex = 0;
+            // 
+            // userBTN
+            // 
+            userBTN.Dock = DockStyle.Top;
+            userBTN.FlatAppearance.BorderSize = 0;
+            userBTN.FlatStyle = FlatStyle.Flat;
+            userBTN.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            userBTN.ForeColor = Color.Gainsboro;
+            userBTN.IconChar = FontAwesome.Sharp.IconChar.User;
+            userBTN.IconColor = Color.Gainsboro;
+            userBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            userBTN.ImageAlign = ContentAlignment.MiddleLeft;
+            userBTN.Location = new Point(0, 279);
+            userBTN.Name = "userBTN";
+            userBTN.Padding = new Padding(10, 0, 10, 0);
+            userBTN.Size = new Size(250, 77);
+            userBTN.TabIndex = 3;
+            userBTN.Text = "User managment";
+            userBTN.TextAlign = ContentAlignment.MiddleLeft;
+            userBTN.TextImageRelation = TextImageRelation.ImageBeforeText;
+            userBTN.UseVisualStyleBackColor = true;
+            userBTN.Click += userBTN_Click;
             // 
             // statisticsBTN
             // 
@@ -228,11 +255,35 @@
             // 
             // secondaryFormPanel
             // 
+            secondaryFormPanel.Controls.Add(label2);
+            secondaryFormPanel.Controls.Add(label1);
             secondaryFormPanel.Dock = DockStyle.Fill;
             secondaryFormPanel.Location = new Point(250, 96);
             secondaryFormPanel.Name = "secondaryFormPanel";
             secondaryFormPanel.Size = new Size(823, 539);
             secondaryFormPanel.TabIndex = 3;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 19.8000011F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label2.ForeColor = Color.FromArgb(61, 36, 108);
+            label2.Location = new Point(348, 226);
+            label2.Name = "label2";
+            label2.Size = new Size(904, 138);
+            label2.TabIndex = 1;
+            label2.Text = "You can use this application to to manage the products\r\nand the users. Also you can access some statistics about\r\n                                           the shop.";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label1.ForeColor = Color.FromArgb(61, 36, 108);
+            label1.Location = new Point(271, 77);
+            label1.Name = "label1";
+            label1.Size = new Size(1003, 106);
+            label1.TabIndex = 0;
+            label1.Text = "Welcome to Bookheaven!";
             // 
             // MainForm
             // 
@@ -255,6 +306,8 @@
             ((System.ComponentModel.ISupportInitialize)maximizeBTN).EndInit();
             ((System.ComponentModel.ISupportInitialize)closeBTN).EndInit();
             ((System.ComponentModel.ISupportInitialize)currentPageIcon).EndInit();
+            secondaryFormPanel.ResumeLayout(false);
+            secondaryFormPanel.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -273,5 +326,8 @@
         private FontAwesome.Sharp.IconPictureBox closeBTN;
         private FontAwesome.Sharp.IconPictureBox minimizeBTN;
         private FontAwesome.Sharp.IconPictureBox maximizeBTN;
+        private FontAwesome.Sharp.IconButton userBTN;
+        private Label label1;
+        private Label label2;
     }
 }

@@ -4,18 +4,31 @@ using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
 using LiveChartsCore.SkiaSharpView.WinForms;
+using LogicLayer.Managers;
+using DataAccessLayer;
 
 namespace DesktopApplication
 {
     public partial class StatisticsForm : Form
     {
+        private OrderManager orderManager=new OrderManager(new OrderDBManager());
+        private ProductManager ProductManager = new ProductManager(new ProductDBManager());
         private PieChart pieChart;
-        private CartesianChart barChart;
-
+        private CartesianChart booksBarChart;
+        private CartesianChart audiobooksBarChart;
         public StatisticsForm()
         {
             InitializeComponent();
 
+            Label pieChartLabel = new Label
+            {
+                Text = "Overall Sales Distribution",
+                Font = new Font("Arial", 12, FontStyle.Bold),
+                AutoSize = true,
+                Location = new Point(150, 20), // Centered above the Pie Chart
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+            this.Controls.Add(pieChartLabel);
             // Initialize Pie Chart
             this.pieChart = new PieChart
             {
@@ -23,49 +36,98 @@ namespace DesktopApplication
                 Size = new System.Drawing.Size(200, 300), // Set appropriate size
                 Series = new ISeries[]
                 {
-                    new PieSeries<double> { Values = new double[] { 70 }, Name = "Employee" },
-                    new PieSeries<double> { Values = new double[] { 30 }, Name = "Fired employee" },
+                    new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedAudiobooks() }, Name = "Sold audiobooks" },
+                    new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedBooks() }, Name = "Sold books" },
                 }
             };
             this.Controls.Add(this.pieChart);
 
-            // Initialize Bar Chart
-            this.barChart = new CartesianChart
+            Label booksChartLabel = new Label
             {
-                Location = new System.Drawing.Point(400, 50), // Position it next to the pie chart
-                Size = new System.Drawing.Size(400, 300), // Set appropriate size
-                Series = new ISeries[]
-                {
-                    new ColumnSeries<int>
-                    {
-                        Values = new List<int> { 10, 50, 39, 50 }
-                    }
-                },
-                XAxes = new List<Axis>
-                {
-                    new Axis { Labels = new List<string> { "January", "February", "March", "April" },
-                    LabelsRotation = 45
-                             }
-                }
+                Text = "Top 5 Sold Books",
+                Font = new Font("Arial", 12, FontStyle.Bold),
+                AutoSize = true,
+                Location = new Point(500, 20), // Centered above the Books Chart
+                TextAlign = ContentAlignment.MiddleCenter
             };
-            this.Controls.Add(this.barChart);
+            this.Controls.Add(booksChartLabel);
+
+            // Initialize Bar Chart
+            this.booksBarChart = new CartesianChart
+            {
+                Location = new System.Drawing.Point(300, 50), // Position it next to the pie chart
+                Size = new System.Drawing.Size(400, 300), // Set appropriate size
+            };
+            this.Controls.Add(this.booksBarChart);
+
+            Label audiobooksChartLabel = new Label
+            {
+                Text = "Top 5 Sold Audiobooks",
+                Font = new Font("Arial", 12, FontStyle.Bold),
+                AutoSize = true,
+                Location = new Point(300, 380), // Centered above the Audiobooks Chart
+                TextAlign = ContentAlignment.MiddleCenter
+            };
+            this.Controls.Add(audiobooksChartLabel);
+
+            this.audiobooksBarChart = new CartesianChart
+            {
+                Location = new System.Drawing.Point(300, 400), // Position it below the books chart
+                Size = new System.Drawing.Size(400, 300), // Set appropriate size
+            };
+            this.Controls.Add(this.audiobooksBarChart);
+            LoadBarChartData();
+
         }
 
         private void StatisticsForm_VisibleChanged(object sender, EventArgs e)
         {
             this.pieChart.Series = new ISeries[]
             {
-                new PieSeries<double> { Values = new double[] { 70 }, Name = "Books" },
-                new PieSeries<double> { Values = new double[] { 30 }, Name = "Audio books" },
+                new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedAudiobooks() }, Name = "Sold audiobooks" },
+                new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedBooks() }, Name = "Sold books" },
             };
+            LoadBarChartData();
+        }
+        private void LoadBarChartData()
+        {
+            var bookChartData = ProductManager.GetBooksChartData();
+            var audiobookChartData = ProductManager.GetAudiobooksChartData();
 
-            this.barChart.Series = new ISeries[]
+            // Prepare data for books bar chart
+            this.booksBarChart.Series = new ISeries[]
             {
                 new ColumnSeries<int>
                 {
-                    Values = new List<int> { 10, 50, 39, 50 } 
+                    Values = bookChartData.Values
+                }
+                    };
+                    this.booksBarChart.XAxes = new List<Axis>
+            {
+                new Axis
+                {
+                    Labels = new List<string>(bookChartData.Keys),
+                    LabelsRotation = 45
+                }
+            };
+
+            // Prepare data for audiobooks bar chart
+            this.audiobooksBarChart.Series = new ISeries[]
+            {
+                new ColumnSeries<int>
+                {
+                    Values = audiobookChartData.Values
+                }
+                    };
+                    this.audiobooksBarChart.XAxes = new List<Axis>
+            {
+                new Axis
+                {
+                    Labels = new List<string>(audiobookChartData.Keys),
+                    LabelsRotation = 45
                 }
             };
         }
     }
 }
+

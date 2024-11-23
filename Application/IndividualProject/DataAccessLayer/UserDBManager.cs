@@ -250,5 +250,106 @@ namespace DataAccessLayer
 
             return isAdmin;
         }
+        public void InsertInAdminTable(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Insert the admin details
+                    string query = @"INSERT INTO [admin] (user_id)
+                             VALUES (@UserId);";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Use the properties of the User object to add parameters
+                        command.Parameters.AddWithValue("@UserId", user.getId());
+
+                        // Execute the query
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception as required
+                throw new Exception("An error occurred while inserting the admin.", ex);
+            }
+        }
+        public void RemoveFromAdminTable(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    string query = @"DELETE FROM [admin] WHERE user_id = @UserId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Use the properties of the User object to add parameters
+                        command.Parameters.AddWithValue("@UserId", user.getId());
+
+                        // Execute the query
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while removing the admin.", ex);
+            }
+        }
+        public void InsertInCustomerTable(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    string query = @"INSERT INTO [customer] (user_id) VALUES (@UserId);";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", user.getId());
+
+                        command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception as required
+                throw new Exception("An error occurred while inserting the customer.", ex);
+            }
+        }
+        public void RemoveFromCustomerTable(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    string query = @"DELETE FROM [customer] WHERE user_id = @UserId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@UserId", user.getId());
+
+                        int rowsAffected = command.ExecuteNonQuery();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception as required
+                throw new Exception("An error occurred while removing the customer.", ex);
+            }
+        }
     }
 }
