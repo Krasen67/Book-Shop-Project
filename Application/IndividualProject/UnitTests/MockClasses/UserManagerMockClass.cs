@@ -91,6 +91,26 @@ namespace UnitTests.MockClasses
                     break;
                 }
             }
-        } 
+        }
+
+        public void InsertInAdminTable(User user)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void RemoveFromAdminTable(User user)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void InsertInCustomerTable(User user)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void RemoveFromCustomerTable(User user)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

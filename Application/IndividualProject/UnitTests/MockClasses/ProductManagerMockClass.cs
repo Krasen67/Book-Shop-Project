@@ -113,7 +113,17 @@ namespace UnitTests.MockClasses
             throw new NotImplementedException();
         }
 
+        public Dictionary<Product, int> GetTop5PopularAudioBooksAndSoldCount()
+        {
+            throw new NotImplementedException();
+        }
+
         public List<Product> GetTop5PopularBooks()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Dictionary<Product, int> GetTop5PopularBooksAndSoldCount()
         {
             throw new NotImplementedException();
         }

@@ -25,6 +25,16 @@ namespace UnitTests.MockClasses
             return ordersResult;
         }
 
+        public int GetTotalOrderedAudiobooks()
+        {
+            throw new NotImplementedException();
+        }
+
+        public int GetTotalOrderedBooks()
+        {
+            throw new NotImplementedException();
+        }
+
         public void InsertOrder(Order order)
         {
             orders.Add(order);
