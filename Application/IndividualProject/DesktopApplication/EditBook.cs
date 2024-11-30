@@ -56,9 +56,7 @@ namespace DesktopApplication
 
         private void EditBook_Load(object sender, EventArgs e)
         {
-            string sharedImageFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, $@"D:\GitHub\individual-project-second-try\Application\IndividualProject\WebApplication\wwwroot\{book.GetImageFilePath()}");
-            string imagePath = Path.Combine(sharedImageFolder, book.GetImageFilePath());
-            imagePicBox.Image = Image.FromFile(imagePath);
+            imagePicBox.Image = Image.FromFile($@"D:\GitHub\individual-project-second-try\Application\IndividualProject\WebApplication\wwwroot\{book.GetImageFilePath()}");
             authorTXT.Text = book.GetAuthor();
             priceTXT.Text = Convert.ToString(book.GetPrice());
             quantityNUD.Value = book.GetQuantity();

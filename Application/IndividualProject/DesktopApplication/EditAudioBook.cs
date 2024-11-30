@@ -56,7 +56,7 @@ namespace DesktopApplication
 
         private void EditAudioBook_Load(object sender, EventArgs e)
         {
-            imagePicBox.Image = Image.FromFile(audioBook.GetImageFilePath());
+            imagePicBox.Image = Image.FromFile($@"D:\GitHub\individual-project-second-try\Application\IndividualProject\WebApplication\wwwroot\{audioBook.GetImageFilePath()}");
             titleTXT.Text = audioBook.GetTitle();
             authorTXT.Text = audioBook.GetAuthor();
             availabilityCBX.Text = audioBook.GetAvailiabilityAsString();
