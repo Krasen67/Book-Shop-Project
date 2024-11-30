@@ -21,7 +21,7 @@ namespace UnitTests
 
             userManager.InsertUser(user);
 
-            Assert.AreEqual(userManager.GetAllUsers().Count(), 1);
+            Assert.AreEqual(userManager.GetUserById(1).getId(), 1);
         }
         [TestMethod]
         public void GetUserByUsernameTest()
@@ -54,7 +54,7 @@ namespace UnitTests
 
             userManager.InsertUser(user);
 
-            Assert.AreEqual(userManager.GetUserById(1).getId(), 1);
+            Assert.AreEqual(userManager.GetUserById(1).GetUsername(), "Krasen");
         }
         [TestMethod]
         public void InsertUserAddressTest()

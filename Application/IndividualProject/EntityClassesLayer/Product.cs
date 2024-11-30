@@ -13,6 +13,7 @@ namespace EntityClassesLayer
         private decimal price;
         private Genres genre;
         private int quantity;
+        private string imageFilePath;
 
         public Product(int? id,string title, string author, string description, string availbilty, decimal price, string genre, int quantity)
         {
@@ -25,6 +26,20 @@ namespace EntityClassesLayer
             this.genre=DetermineGenre(genre);
             this.quantity = quantity;
         }
+
+        public Product(int? id, string title, string author, string description, string availbilty, decimal price, string genre, int quantity, string imageFilePath)
+        {
+            this.id = id;
+            this.title = title;
+            this.author = author;
+            this.description = description;
+            this.availability = DetermineAvailability(availbilty);
+            this.price = price;
+            this.genre = DetermineGenre(genre);
+            this.quantity = quantity;
+            this.imageFilePath = imageFilePath;
+        }
+
         private Availability DetermineAvailability(string availabilityString)
         {
             string normalizedAvailability = availabilityString.Trim().Replace("_", " ");
@@ -148,6 +163,10 @@ namespace EntityClassesLayer
         public int GetQuantity()
         {
             return quantity;
+        }
+        public string GetImageFilePath() 
+        {
+            return imageFilePath; 
         }
 
 

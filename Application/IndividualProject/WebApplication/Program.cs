@@ -60,6 +60,9 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseSession();
 
+//Pictures
+app.UseStaticFiles();
+
 app.MapRazorPages();
 
 app.Run();

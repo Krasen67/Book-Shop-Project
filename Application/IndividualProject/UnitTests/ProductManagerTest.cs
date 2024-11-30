@@ -21,7 +21,7 @@ namespace UnitTests
 
             productManager.InsertProduct(product);
 
-            Assert.AreEqual(productManager.GetAllProducts().Count, 1);    
+            Assert.AreEqual(productManager.GetProductById(1).GetId(), 1);    
         }
         [TestMethod]
         public void GetAllProductsTest()
@@ -86,7 +86,7 @@ namespace UnitTests
             productManager.InsertProduct(book);
             productManager.InsertProduct(audioBook);
 
-            Assert.AreEqual(productManager.GetProductById(1).GetId(),1);
+            Assert.AreEqual(productManager.GetProductById(1).GetTitle(), "Book");
 
         }
         [TestMethod]

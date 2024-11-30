@@ -14,6 +14,16 @@ namespace EntityClassesLayer
             this.pages = pages;
             this.cover=DetermineCover(cover);
         }
+        public Book(int pages, string cover, int? id, string title, string author, string description,
+        string availabilty, decimal price, string genre, int quantity,string imageFilePath) : base(id, title, author, description,
+        availabilty, price, genre, quantity,imageFilePath)
+        {
+            this.pages = pages;
+            this.cover = DetermineCover(cover);
+        }
+
+
+
         private CoverType DetermineCover(string cover)
         {
             switch (cover.Trim())

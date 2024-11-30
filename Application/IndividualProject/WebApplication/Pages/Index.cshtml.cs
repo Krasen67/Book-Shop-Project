@@ -38,8 +38,7 @@ namespace WebApplication.Pages
 
                 User user = userManager.GetUserById(userID);
 
-                RecommendationAlgorithmHelper recommendationAlgorithmHelper = new RecommendationAlgorithmHelper(userManager, orderManager);
-                RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(recommendationAlgorithmHelper,user,productManager);
+                RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(orderManager,userManager,user,productManager);
                 recommendedProducts = recommendationAlgorithm.GetRecommendedBooks();
             }
             top5Books = productManager.GetTop5PopularBooks();

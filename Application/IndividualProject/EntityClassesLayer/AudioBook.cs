@@ -14,6 +14,13 @@ namespace EntityClassesLayer
             this.narrator = narrator;
             this.duration = duration;
         }
+        public AudioBook(string narrator, TimeSpan duration, int? id, string title, string author, string description,
+        string availabilty, decimal price, string genre, int quantity, string imageFilePath) : base(id, title, author, description,
+        availabilty, price, genre, quantity,imageFilePath)
+        {
+            this.narrator = narrator;
+            this.duration = duration;
+        }
         private void CheckNarrator(string narrator)
         {
             if (string.IsNullOrEmpty(narrator))

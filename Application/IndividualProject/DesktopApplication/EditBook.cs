@@ -16,6 +16,8 @@ namespace DesktopApplication
     {
         private Book book;
         private ProductManager productManager;
+        private string imgFilePath = null;
+
         public EditBook(Book book, ProductManager productManager)
         {
             InitializeComponent();
@@ -38,23 +40,61 @@ namespace DesktopApplication
             string genre = genreCBX.Text;
             string availability = availabilityCBX.Text;
 
-            Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity);
 
-            productManager.EditProduct(book1);
-            this.Close();
+            if (!string.IsNullOrEmpty(imgFilePath))
+            {
+                Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity, imgFilePath);
+
+                productManager.EditProduct(book1);
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Please select an image.");
+            }
         }
 
         private void EditBook_Load(object sender, EventArgs e)
         {
-            titleTXT.Text=book.GetTitle();
-            authorTXT.Text=book.GetAuthor();
-            priceTXT.Text=Convert.ToString(book.GetPrice());
-            quantityNUD.Value=book.GetQuantity();
-            coverCBX.Text=book.GetCover().ToString();
-            pagesNUD.Value=book.GetPages();
-            descriptionTXT.Text=book.GetDescription();
-            genreCBX.Text=book.GetGenres().ToString();
+            string sharedImageFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, $@"D:\GitHub\individual-project-second-try\Application\IndividualProject\WebApplication\wwwroot\{book.GetImageFilePath()}");
+            string imagePath = Path.Combine(sharedImageFolder, book.GetImageFilePath());
+            imagePicBox.Image = Image.FromFile(imagePath);
+            authorTXT.Text = book.GetAuthor();
+            priceTXT.Text = Convert.ToString(book.GetPrice());
+            quantityNUD.Value = book.GetQuantity();
+            coverCBX.Text = book.GetCover().ToString();
+            pagesNUD.Value = book.GetPages();
+            descriptionTXT.Text = book.GetDescription();
+            genreCBX.Text = book.GetGenres().ToString();
             availabilityCBX.Text = book.GetAvailiabilityAsString();
+        }
+
+        private void imagePicBox_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Image Files|*.jpg;*.jpeg;*.png;*.gif"
+            };
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                imgFilePath = openFileDialog.FileName;
+
+                imagePicBox.Image = Image.FromFile(imgFilePath);
+                imagePicBox.SizeMode = PictureBoxSizeMode.Zoom;
+
+                string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", "Images");
+                Directory.CreateDirectory(imagesFolder); // Ensure the folder exists
+
+                string fileName = Path.GetFileName(imgFilePath);
+                string destinationPath = Path.Combine(imagesFolder, fileName);
+                File.Copy(imgFilePath, destinationPath, true);  // Copy file to wwwroot/Images folder
+
+                // Set the relative path for the image
+                string relativePath = $"/Images/{fileName}";
+
+                // Store the relative path in the imgFilePath (for later use when creating the book)
+                this.imgFilePath = relativePath;
+            }
         }
     }
 }

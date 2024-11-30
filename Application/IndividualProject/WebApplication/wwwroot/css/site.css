@@ -79,32 +79,6 @@ p {
     color: #3D246C;
     font-size: 20px;
 }
-
-.card {
-    max-width: 300px;
-    height: 500px;
-}
-
-.fixed-card {
-    width: 100%;
-    max-width: 140px;
-    height: 400px;
-    margin-bottom: 20px;
-    display: flex;
-    flex-direction: column;
-}
-
-.card-body {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    height: 100px;
-}
-
-    .card-body .btn {
-        margin-top: auto;
-    }
-
 .centered-container {
     display: flex;
     justify-content: center;
@@ -663,8 +637,153 @@ h6 {
     background-color: #cce5ff;
     border-color: #b8daff;
 }
+/* Ensure consistent image styling */
+.image-container {
+    height: 500px; /* Same height as the recommended products */
+    width: 200px; /* Full width of the container */
+    overflow: hidden; /* Prevent overflow of the image */
+}
+
+    .image-container img {
+        object-fit: cover; /* Ensures the image fills the container completely */
+        width: 100%; /* Adjust the image width */
+        height: 100%; /* Adjust the image height */
+        border-radius: 8px; /* Add rounded corners if needed */
+    }
 
 
 
 
+.product-page-card {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Light shadow for cards */
+    border-radius: 8px; /* Rounded corners */
+    overflow: hidden; /* Ensure content fits within card */
+    transition: transform 0.2s ease-in-out; /* Smooth transition for hover effect */
+    background-color:white;
+}
 
+    .product-page-card:hover {
+        transform: translateY(-5px); /* Hover effect to lift the card */
+    }
+
+    .product-page-card .d-flex {
+        flex-direction: row; /* Keep the image and content side by side */
+    }
+
+    .product-page-card .flex-shrink-0 {
+        width: 600px; /* Fixed width for the image */
+        height: 400px; /* Fixed height for the image */
+        margin-right: 15px; /* Space between image and text */
+    }
+
+    .product-page-card img {
+        object-fit: cover; /* Ensure the image covers the area properly */
+        width: 100%; /* Full width of the container */
+        height: 100%; /* Full height of the container */
+        border-radius: 8px; /* Rounded corners for image */
+    }
+
+.product-page-card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ensure text and buttons are spaced out */
+    padding: 15px;
+}
+
+    .product-page-card-body h5 {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: #333; /* Text color */
+    }
+
+    .product-page-card-body .card-text {
+        color: #666; /* Slightly muted text color */
+        font-size: 0.9rem;
+    }
+
+    .product-page-card-body .btn {
+        margin-top: auto; /* Push the button to the bottom */
+    }
+
+    .product-page-card-body .btn-primary {
+        background-color: #007bff; /* Primary button color */
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        transition: background-color 0.3s;
+    }
+
+        .product-page-card-body .btn-primary:hover {
+            background-color: #0056b3; /* Darker shade for hover */
+        }
+.homepage-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: transform 0.2s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensure cards are equal height */
+}
+
+    .homepage-card:hover {
+        transform: translateY(-5px);
+    }
+
+.image-container {
+    height: 350px; /* Adjust for consistency */
+    width: 100%; /* Ensures image takes full width */
+}
+
+.card-body {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; /* Match parent height */
+}
+
+.card-title {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.card-text {
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: #666;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: #007bff;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.3s;
+    margin-top: auto; /* Push button to the bottom */
+}
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+
+
+
+.product-image-container {
+    height: 500px; /* Same height as the recommended products */
+    width: 300px; /* Full width of the container */
+    overflow: hidden; /* Prevent overflow of the image */
+    margin-left:200px;
+}
+
+    .product-image-container img {
+        object-fit: cover; /* Ensures the image fills the container completely */
+        width: 100%; /* Adjust the image width */
+        height: 100%; /* Adjust the image height */
+        border-radius: 8px; /* Add rounded corners if needed */
+    }

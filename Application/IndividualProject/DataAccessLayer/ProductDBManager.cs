@@ -19,8 +19,8 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Insert the product details
-                    string query = @"INSERT INTO product (title, author, description, availability, price, genre, quantity)
-                            VALUES (@title, @author, @description, @availability, @price, @genre, @quantity);
+                    string query = @"INSERT INTO product (title, author, description, availability, price, genre, quantity,image)
+                            VALUES (@title, @author, @description, @availability, @price, @genre, @quantity,@image);
                             SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -32,6 +32,7 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@price", product.GetPrice());
                         command.Parameters.AddWithValue("@genre", product.GetGenres().ToString());
                         command.Parameters.AddWithValue("@quantity", product.GetQuantity());
+                        command.Parameters.AddWithValue("@image",product.GetImageFilePath());   
 
                         int productId = (int)command.ExecuteScalar();
 
@@ -93,7 +94,7 @@ namespace DataAccessLayer
             {
                 string query = @"
                                     SELECT 
-                                        p.id,p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, 
+                                        p.id,p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,p.image, 
                                         b.pages, b.cover,AB.narrator,AB.duration
                                     FROM product p
                                     LEFT JOIN book b ON b.book_id = p.id
@@ -114,6 +115,7 @@ namespace DataAccessLayer
                         decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
                         string genre = reader.GetString(reader.GetOrdinal("genre"));
                         int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                        string image=reader.GetString(reader.GetOrdinal("image"));
 
 
 
@@ -124,7 +126,7 @@ namespace DataAccessLayer
                             string cover = reader.GetString(reader.GetOrdinal("cover"));
 
                             // Create a Book object
-                            Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                            Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity,image);
                             products.Add(book);
                         }
                         else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
@@ -135,7 +137,7 @@ namespace DataAccessLayer
 
 
                             // Create a Book object
-                            AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                            AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity,image);
                             products.Add(audioBook);
                         }
 
@@ -156,7 +158,7 @@ namespace DataAccessLayer
                     string query = @"UPDATE product 
                                      SET title = @title, author = @author, description = @description, 
                                          availability = @availability, price = @price, genre = @genre, 
-                                         quantity = @quantity
+                                         quantity = @quantity,image=@image
                                      WHERE id = @productID;";
 
                     using (SqlCommand command = new SqlCommand(query, connection, transaction))
@@ -169,6 +171,8 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@price", product.GetPrice());
                         command.Parameters.AddWithValue("@genre", product.GetGenres().ToString());
                         command.Parameters.AddWithValue("@quantity", product.GetQuantity());
+                        command.Parameters.AddWithValue("@image", product.GetImageFilePath());
+
 
                         command.ExecuteNonQuery();
                     }
@@ -235,13 +239,6 @@ namespace DataAccessLayer
                 {
                     string query = @"DELETE FROM product WHERE id = @productID;";
 
-
-                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
-                    {
-                        command.Parameters.AddWithValue("@productID", product.GetId());
-                        command.ExecuteNonQuery();
-                    }
-
                     if (IsBook((int)product.GetId(), connection, transaction))
                     {
                         DeleteBook((int)product.GetId(), connection, transaction);
@@ -249,6 +246,12 @@ namespace DataAccessLayer
                     else if (IsAudioBook((int)product.GetId(), connection, transaction))
                     {
                         DeleteAudioBook((int)product.GetId(), connection, transaction);
+                    }
+
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue("@productID", product.GetId());
+                        command.ExecuteNonQuery();
                     }
 
                     transaction.Commit();
@@ -312,7 +315,7 @@ namespace DataAccessLayer
                 {
                     string query = @"
                 SELECT 
-                    p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, 
+                    p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,p.image, 
                     b.pages, b.cover, AB.narrator, AB.duration
                 FROM product p
                 LEFT JOIN book b ON b.book_id = p.id
@@ -337,6 +340,7 @@ namespace DataAccessLayer
                                 decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
                                 string genre = reader.GetString(reader.GetOrdinal("genre"));
                                 int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                                string imagePath = reader.GetString(reader.GetOrdinal("image"));
 
                                 if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
                                 {
@@ -345,7 +349,7 @@ namespace DataAccessLayer
                                     string cover = reader.GetString(reader.GetOrdinal("cover"));
 
                                     // Create a Book object and add to the list
-                                    Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                                    Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity,imagePath);
                                     products.Add(book);
                                 }
                                 else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
@@ -355,7 +359,7 @@ namespace DataAccessLayer
                                     string durationStr = reader.GetString(reader.GetOrdinal("duration"));
                                     TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
                                     // Create an AudioBook object and add to the list
-                                    AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                                    AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity,imagePath);
                                     products.Add(audioBook);
                                 }
                             }
@@ -381,7 +385,7 @@ namespace DataAccessLayer
                 {
                     string query = @"
                                     SELECT 
-                                        p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, 
+                                        p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,p.image, 
                                         b.pages, b.cover
                                     FROM product p
                                     LEFT JOIN book b ON b.book_id = p.id
@@ -402,11 +406,12 @@ namespace DataAccessLayer
                                 decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
                                 string genre = reader.GetString(reader.GetOrdinal("genre"));
                                 int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                                string image = reader.GetString(reader.GetOrdinal("image"));
                                 int pages = reader.GetInt32(reader.GetOrdinal("pages"));
                                 string cover = reader.GetString(reader.GetOrdinal("cover"));
 
                                 // Create a Book object and add it to the list
-                                Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                                Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity,image);
                                 books.Add(book);
                             }
                         }
@@ -430,7 +435,7 @@ namespace DataAccessLayer
                 {
                     string query = @"
                                     SELECT 
-                                        p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, 
+                                        p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,p.image, 
                                         AB.narrator, AB.duration
                                     FROM product p
                                     LEFT JOIN audiobook AB ON AB.audioBook_id = p.id
@@ -451,12 +456,13 @@ namespace DataAccessLayer
                                 decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
                                 string genre = reader.GetString(reader.GetOrdinal("genre"));
                                 int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                                string image = reader.GetString(reader.GetOrdinal("image"));
                                 string narrator = reader.GetString(reader.GetOrdinal("narrator"));
                                 string durationStr = reader.GetString(reader.GetOrdinal("duration"));
                                 TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
 
                                 // Create an AudioBook object and add it to the list
-                                AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                                AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity, image);
                                 audioBooks.Add(audioBook);
                             }
                         }
@@ -482,7 +488,7 @@ namespace DataAccessLayer
                     Product product = null;
 
                     // Retrieve product details
-                    string query = @"SELECT id,title, author, description, availability, price, genre, quantity 
+                    string query = @"SELECT id,title, author, description, availability, price, genre, quantity,image 
                              FROM product 
                              WHERE id = @productId;";
 
@@ -502,7 +508,8 @@ namespace DataAccessLayer
                                     reader["availability"].ToString(),
                                     Convert.ToDecimal(reader["price"]),
                                     reader["genre"].ToString(),
-                                    Convert.ToInt32(reader["quantity"])
+                                    Convert.ToInt32(reader["quantity"]),
+                                    Convert.ToString(reader["image"])
                                 );
                             }
                         }
@@ -555,7 +562,8 @@ namespace DataAccessLayer
                             product.GetAvailability().ToString(),
                             product.GetPrice(),
                             product.GetGenres().ToString(),
-                            product.GetQuantity()
+                            product.GetQuantity(),
+                            product.GetImageFilePath()
 
                         );
                     }
@@ -586,7 +594,8 @@ namespace DataAccessLayer
                             product.GetAvailability().ToString(),
                             product.GetPrice(),
                             product.GetGenres().ToString(),
-                            product.GetQuantity()
+                            product.GetQuantity(),
+                            product.GetImageFilePath()
 
                         );
                     }
@@ -603,7 +612,7 @@ namespace DataAccessLayer
             {
                 string query = @"
                 SELECT 
-                    p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,
+                    p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,p.image,
                     b.pages, b.cover, AB.narrator, AB.duration
                 FROM product p
                 LEFT JOIN book b ON b.book_id = p.id
@@ -626,6 +635,7 @@ namespace DataAccessLayer
                         string availability = reader.GetString(reader.GetOrdinal("availability"));
                         decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
                         int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                        string image = reader.GetString(reader.GetOrdinal("image"));
 
                         // Check if the record is for a Book (it has `pages` and `cover`)
                         if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
@@ -633,7 +643,7 @@ namespace DataAccessLayer
                             int pages = reader.GetInt32(reader.GetOrdinal("pages"));
                             string cover = reader.GetString(reader.GetOrdinal("cover"));
 
-                            Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                            Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity,image);
                             products.Add(book);
                         }
                         // Check if the record is for an AudioBook (it has `narrator` and `duration`)
@@ -643,7 +653,7 @@ namespace DataAccessLayer
                             string durationStr = reader.GetString(reader.GetOrdinal("duration"));
                             TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
 
-                            AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                            AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity,image);
                             products.Add(audioBook);
                         }
                         else
@@ -666,7 +676,7 @@ namespace DataAccessLayer
                 string query = @"
             SELECT TOP 5 
                 p.id, p.title, p.author, p.description, p.availability, 
-                p.price, p.genre, p.quantity, 
+                p.price, p.genre, p.quantity,p.image, 
                 COUNT(DISTINCT o.user_id) AS unique_users, 
                 b.pages, b.cover
             FROM product p
@@ -674,7 +684,7 @@ namespace DataAccessLayer
             INNER JOIN [order] o ON op.order_id = o.order_id
             INNER JOIN book b ON b.book_id = p.id
             GROUP BY p.id, p.title, p.author, p.description, 
-                     p.availability, p.price, p.genre, p.quantity, 
+                     p.availability, p.price, p.genre, p.quantity,p.image, 
                      b.pages, b.cover
             ORDER BY unique_users DESC;";
 
@@ -693,10 +703,11 @@ namespace DataAccessLayer
                         decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
                         string genre = reader.GetString(reader.GetOrdinal("genre"));
                         int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                        string image = reader.GetString(reader.GetOrdinal("image"));
                         int pages = reader.GetInt32(reader.GetOrdinal("pages"));
                         string cover = reader.GetString(reader.GetOrdinal("cover"));
 
-                        Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                        Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity,image);
                         products.Add(book);
                     }
                 }
@@ -710,19 +721,19 @@ namespace DataAccessLayer
             using (SqlConnection con = new SqlConnection(Helper.CnnVal("Database")))
             {
                 string query = @"
-            SELECT TOP 5 
-                p.id, p.title, p.author, p.description, p.availability, 
-                p.price, p.genre, p.quantity, 
-                COUNT(DISTINCT o.user_id) AS unique_users, 
-                AB.narrator, AB.duration
-            FROM product p
-            INNER JOIN orderProduct op ON p.id = op.product_id
-            INNER JOIN [order] o ON op.order_id = o.order_id
-            INNER JOIN audioBook AB ON AB.audioBook_id = p.id
-            GROUP BY p.id, p.title, p.author, p.description, 
-                     p.availability, p.price, p.genre, p.quantity, 
-                     AB.narrator, AB.duration
-            ORDER BY unique_users DESC;";
+                    SELECT TOP 5 
+                    p.id, p.title, p.author, p.description, p.availability, 
+                    p.price, p.genre, p.quantity, p.image, 
+                    COUNT(DISTINCT o.user_id) AS unique_users, 
+                    AB.narrator, AB.duration
+                FROM product p
+                INNER JOIN orderProduct op ON p.id = op.product_id
+                INNER JOIN [order] o ON op.order_id = o.order_id
+                INNER JOIN audioBook AB ON AB.audioBook_id = p.id
+                GROUP BY p.id, p.title, p.author, p.description, 
+                         p.availability, p.price, p.genre, p.quantity, 
+                         p.image, AB.narrator, AB.duration
+                ORDER BY unique_users DESC;";
 
                 con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, con))
@@ -739,11 +750,12 @@ namespace DataAccessLayer
                         decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
                         string genre = reader.GetString(reader.GetOrdinal("genre"));
                         int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                        string image = reader.GetString(reader.GetOrdinal("image"));
                         string narrator = reader.GetString(reader.GetOrdinal("narrator"));
                         string durationStr = reader.GetString(reader.GetOrdinal("duration"));
                         TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
 
-                        AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                        AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity,image);
                         products.Add(audioBook);
                     }
                 }

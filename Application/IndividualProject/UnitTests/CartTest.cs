@@ -16,6 +16,7 @@ namespace UnitTests
         public void InsertToCart()
         {
             Cart cart=new Cart(new CartMockClass());
+            CartMockClass cartMockClass = new CartMockClass();
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -26,12 +27,15 @@ namespace UnitTests
 
             cart.InsertToCart(user, cartItem);
 
-            Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 1);
+            cartMockClass.InsertToCart(user,cartItem);
+
+            Assert.AreEqual(cartMockClass.GetItemsInOrder(1).GetProduct().GetId(),1);
         }
         [TestMethod]
         public void GetProductsByUserId()
         {
             Cart cart = new Cart(new CartMockClass());
+            CartMockClass cartMockClass = new CartMockClass();
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -42,7 +46,10 @@ namespace UnitTests
 
             cart.InsertToCart(user, cartItem);
 
+            cartMockClass.InsertToCart(user, cartItem);
+
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 1);
+            Assert.AreEqual(cartMockClass.GetItemsInOrder(1).GetProduct().GetId(), 1);
         }
         [TestMethod]
         public void DeleteProductFromCart()

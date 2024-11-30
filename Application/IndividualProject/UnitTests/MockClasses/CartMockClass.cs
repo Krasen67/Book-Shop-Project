@@ -68,7 +68,6 @@ namespace UnitTests.MockClasses
                 }
             }
         }
-
         public void DeleteProductFromCart(User user, Product product)
         {
             foreach (Order order in orders)
@@ -85,6 +84,32 @@ namespace UnitTests.MockClasses
                     }
                 }
             }
+        }
+        public List<Order> GetOrders(int id)
+        {
+            List<Order> ordersById = new List<Order>();
+            foreach (Order order in orders)
+            {
+                if (order.getId() == id)
+                {
+                    ordersById.Add(order);
+                }
+            }
+            return ordersById;
+        }
+        public CartItem GetItemsInOrder(int id)
+        {
+            CartItem cartItem1=null;
+
+            foreach(CartItem cartItem in cartProducts)
+            {
+                if(cartItem.GetProduct().GetId() == id)
+                {
+                    cartItem1 = cartItem;   
+                }
+            }
+
+            return cartItem1;
         }
     }
 }

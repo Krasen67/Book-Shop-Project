@@ -16,6 +16,8 @@ namespace LogicLayer.Algorithm
         public RecommendationAlgorithm(OrderManager orderManager,UserManager userManager,User user,ProductManager productManager)
         {
             this.productManager = productManager;
+            this.userManager = userManager;
+            this.orderManager = orderManager;
 
 
             if (GetCurrentUserOrders(user.getId()).Count == 0)

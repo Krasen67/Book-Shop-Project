@@ -2,11 +2,13 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 using DataAccessLayer;
 using EntityClassesLayer;
 using EntityClassesLayer.Enums;
@@ -17,7 +19,8 @@ namespace DesktopApplication
 {
     public partial class AddBook : Form
     {
-        ProductManager productManager;
+        private ProductManager productManager;
+        private string imgFilePath = null;
 
         public AddBook(ProductManager productManager)
         {
@@ -48,20 +51,56 @@ namespace DesktopApplication
                     return;
                 }
 
-                Book book = new Book(pages, cover, 0, title, author, description, availability, price, genre, quantity);
 
-                book.CheckProperties(title, author, description, availability, price, genre, quantity);
+                if (!string.IsNullOrEmpty(imgFilePath))
+                {
+                    Book book = new Book(pages, cover, 0, title, author, description, availability, price, genre, quantity, imgFilePath);
 
-                productManager.InsertProduct(book);
+                    book.CheckProperties(title, author, description, availability, price, genre, quantity);
+
+                    productManager.InsertProduct(book);
 
 
-                this.Close();
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please select an image.");
+                }
             }
             catch (InvalidPropertiesException ex)
             {
                 MessageBox.Show(ex.Message);
             }
 
+        }
+
+        private void imagePicBox_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog openFileDialog = new OpenFileDialog
+            {
+                Filter = "Image Files|*.jpg;*.jpeg;*.png;*.gif"
+            };
+            if (openFileDialog.ShowDialog() == DialogResult.OK)
+            {
+                imgFilePath = openFileDialog.FileName;
+
+                imagePicBox.Image = Image.FromFile(imgFilePath);
+                imagePicBox.SizeMode = PictureBoxSizeMode.Zoom;
+
+                string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", "Images");
+                Directory.CreateDirectory(imagesFolder); // Ensure the folder exists
+
+                string fileName = Path.GetFileName(imgFilePath);
+                string destinationPath = Path.Combine(imagesFolder, fileName);
+                File.Copy(imgFilePath, destinationPath, true);  // Copy file to wwwroot/Images folder
+
+                // Set the relative path for the image
+                string relativePath = $"/Images/{fileName}";
+
+                // Store the relative path in the imgFilePath (for later use when creating the book)
+                this.imgFilePath = relativePath;
+            }
         }
     }
 }
