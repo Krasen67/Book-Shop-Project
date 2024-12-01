@@ -13,6 +13,7 @@ namespace UnitTests.MockClasses
     {
         private List<User> _users = new List<User>();
         private List<User> admins = new List<User>();
+        private List<User> customers = new List<User>();
         public List<User> GetAllUsers()
         {
             return _users;
@@ -66,7 +67,7 @@ namespace UnitTests.MockClasses
         }
         public bool IsUserAdmin(User user)
         {
-            foreach (User user1 in _users)
+            foreach (User user1 in admins)
             {
                 if (user1.getId() == user.getId())
                 {
@@ -95,22 +96,30 @@ namespace UnitTests.MockClasses
 
         public void InsertInAdminTable(User user)
         {
-            throw new NotImplementedException();
+            admins.Add(user);
         }
 
         public void RemoveFromAdminTable(User user)
         {
-            throw new NotImplementedException();
+            admins.Remove(user);
+        }
+        public List<User> GetAdmins()
+        {
+            return admins;
+        }
+        public List<User> GetCustomers()
+        {
+            return customers;
         }
 
         public void InsertInCustomerTable(User user)
         {
-            throw new NotImplementedException();
+            customers.Add(user);
         }
 
         public void RemoveFromCustomerTable(User user)
         {
-            throw new NotImplementedException();
+            customers.Remove(user);
         }
     }
 }

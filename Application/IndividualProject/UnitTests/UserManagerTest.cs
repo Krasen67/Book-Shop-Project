@@ -83,20 +83,76 @@ namespace UnitTests
 
             Assert.AreEqual<string>(userManager.GetUserById(1).GetAddress(),"Eindhoven");
         }
-        //[TestMethod]
-        //public void IsUserAdminTest()
-        //{
-        //    UserManager userManager = new UserManager(new UserManagerMockClass());
+        [TestMethod]
+        public void InsertAdminUserTest()
+        {
+            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManagerMockClass userManagerMock = new UserManagerMockClass();
 
-        //    User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
-        //    User user1 = new User(1, "Krasen", "krasen@gmail.com", "123", "Eindhoven");
+            userManager.InsertInAdminTable(user);
+            userManagerMock.InsertInAdminTable(user);
 
+            Assert.IsTrue(userManagerMock.GetAdmins().Contains(user));
+        }
+        [TestMethod]
+        public void IsUserAdminTest()
+        {
+            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManagerMockClass userManagerMock = new UserManagerMockClass();
 
-        //    userManager.InsertUser(user);
-        //    userManager.UpdateUserDetails(user1);
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
-        //    Assert.AreEqual<string>(userManager.GetUserById(1).GetAddress(), "Eindhoven");
-        //}
+            userManager.InsertInAdminTable(user);
+            userManager.InsertInAdminTable(user);
+
+            Assert.AreEqual(userManager.IsUserAdmin(user),true);
+        }
+        [TestMethod]
+        public void RemoveFromAdminTable()
+        {
+            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+
+            userManager.InsertInAdminTable(user);
+            userManager.InsertInAdminTable(user);
+
+            userManager.RemoveFromAdminTable(user);
+            userManager.RemoveFromAdminTable(user);
+
+            Assert.AreEqual(userManagerMock.GetAdmins().Count,0);
+        }
+        [TestMethod]
+        public void InsertCustomerUserTest()
+        {
+            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+
+            userManager.InsertInCustomerTable(user);
+            userManagerMock.InsertInCustomerTable(user);
+
+            Assert.IsTrue(userManagerMock.GetCustomers().Contains(user));
+        }
+        [TestMethod]
+        public void RemoveFromCustomersTable()
+        {
+            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+
+            userManager.InsertInCustomerTable(user);
+            userManager.InsertInCustomerTable(user);
+
+            userManager.RemoveFromCustomerTable(user);
+            userManager.RemoveFromCustomerTable(user);
+
+            Assert.AreEqual(userManagerMock.GetCustomers().Count, 0);
+        }
     }
 }

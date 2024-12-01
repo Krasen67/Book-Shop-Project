@@ -108,6 +108,11 @@ namespace UnitTests.MockClasses
             return productsFound;
         }
 
+        public List<Product> GetProductsWithPagination(int pageNumber, int pageSize)
+        {
+            throw new NotImplementedException();
+        }
+
         public List<Product> GetTop5PopularAudioBooks()
         {
             throw new NotImplementedException();

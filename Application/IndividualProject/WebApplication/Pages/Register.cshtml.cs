@@ -42,6 +42,7 @@ namespace WebApplication.Pages
                     User user = new User(User.username,User.email,password,null);
 
                     _userManager.InsertUser(user);
+                    _userManager.InsertInCustomerTable(user);
 
                     TempData["SuccessMessage"] = "Registration successful! Please log in.";
                     return new RedirectToPageResult("/LogIn");

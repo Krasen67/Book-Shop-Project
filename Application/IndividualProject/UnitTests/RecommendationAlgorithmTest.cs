@@ -140,11 +140,10 @@ namespace UnitTests
             orderManager.InsertOrder(order3);
             orderManager.InsertOrder(order4);
 
+
             RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(orderManager, userManager, user, productManager);
 
-            Product[] recommendedBooksAsArray = recommendationAlgorithm.GetRecommendedBooks().ToArray();
-
-            Assert.AreEqual(recommendedBooksAsArray[1].GetId(), 3);
+            Assert.AreEqual(recommendationAlgorithm.GetRecommendedBooks().First(),product2);
         }
 
     }
