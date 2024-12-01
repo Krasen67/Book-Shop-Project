@@ -7,41 +7,52 @@
 <head>
     <link rel="stylesheet" href="~/css/site.css">
 </head>
-<h1>Welcome to BookHeaven!</h1>
 
-<p id="homePageTXT">You need to log in to access this page.</p>
-<p id="homePageTXT">To continue, please <a asp-page="/LogIn">log in</a> if you already have an account, or <a asp-page="/Register">register</a> to join us!</p>
-<p id="homePageTXT">If you believe this is an error, please contact support.</p>
+@if (User.Identity != null && !User.Identity.IsAuthenticated)
+{
+    <h1>Welcome to BookHeaven!</h1>
+
+    <p id="homePageTXT">You need to log in to access this page.</p>
+    <p id="homePageTXT">To continue, please <a asp-page="/LogIn">log in</a> if you already have an account, or <a asp-page="/Register">register</a> to join us!</p>
+    <p id="homePageTXT">If you believe this is an error, please contact support.</p>
+}
+else
+{
+    <h1>Welcome to BookHeaven!</h1>
+
+    <p id="homePageTXT">You dont have permission to visit this page.</p>
+}
+
 
 <h2>Here are our most popular products currently:</h2>
 <div class="container">
     <h2>Books:</h2>
     <div class="row justify-content-center">
-    @foreach(var product in Model.top5Books)
-    {
-        <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-            <div class="card fixed-card">
-                <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 1 image">
-                <div class="card-body d-flex flex-column">
-                    <h5 class="card-title">@product.GetTitle()</h5>
-                    <p class="card-text">Author: @product.GetAuthor()</p>
-                    <p class="card-text">Price: @product.GetPrice()</p>
-                    <div class="mt-auto">
-                            @if (product is Book)
-                            {
-                                <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
-                            else if (product is AudioBook)
-                            {
-                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
+        @foreach (var product in Model.top5Books)
+        {
+            <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
+                <div class="homepage-card">
+                    <!-- Image Section -->
+                    <div class="image-container">
+                        <img src="@product.GetImageFilePath()" alt="Book image">
+                    </div>
+
+                    <!-- Content Section -->
+                    <div class="card-body">
+                        <h5 class="card-title">@product.GetTitle()</h5>
+                        <p class="card-text">Author: @product.GetAuthor()</p>
+                        <p class="card-text">Price: @product.GetPrice()</p>
+                        <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">
+                            More information
+                        </a>
                     </div>
                 </div>
             </div>
-        </div>
-    }
+        }
     </div>
 </div>
+
+
 
 <div class="container">
     <h2>Audio books:</h2>
@@ -49,22 +60,20 @@
         @foreach (var product in Model.top5AudioBooks)
         {
             <div class="col-lg-2 col-md-3 col-sm-4 mb-4">
-                <div class="card fixed-card">
-                    <img src="https://via.placeholder.com/150" class="card-img-top" alt="Card 1 image">
-                    <div class="card-body d-flex flex-column">
+                <div class="homepage-card">
+                    <!-- Image Section -->
+                    <div class="image-container">
+                        <img src="@product.GetImageFilePath()" alt="Book image">
+                    </div>
+
+                    <!-- Content Section -->
+                    <div class="card-body">
                         <h5 class="card-title">@product.GetTitle()</h5>
                         <p class="card-text">Author: @product.GetAuthor()</p>
                         <p class="card-text">Price: @product.GetPrice()</p>
-                        <div class="mt-auto">
-                            @if (product is Book)
-                            {
-                                <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
-                            else if (product is AudioBook)
-                            {
-                                <a asp-page="/AudioBookPage" asp-route-id="@product.GetId()" class="btn btn-primary">More information</a>
-                            }
-                        </div>
+                        <a asp-page="/BookPage" asp-route-id="@product.GetId()" class="btn btn-primary">
+                            More information
+                        </a>
                     </div>
                 </div>
             </div>

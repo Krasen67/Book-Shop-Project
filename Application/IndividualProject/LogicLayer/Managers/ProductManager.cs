@@ -88,6 +88,10 @@ namespace LogicLayer.Managers
 
             return chartData;
         }
+        public List<Product> GetProductsWithPagination(int pageNumber, int pageSize)
+        {
+            return _dbManager.GetProductsWithPagination(pageNumber, pageSize);
+        }
 
 
 

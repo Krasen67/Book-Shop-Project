@@ -23,6 +23,7 @@ namespace DataAccessLayer.Interfaces
         public List<Product> GetTop5PopularAudioBooks();
         public Dictionary<Product, int> GetTop5PopularBooksAndSoldCount();
         public Dictionary<Product, int> GetTop5PopularAudioBooksAndSoldCount();
+        public List<Product> GetProductsWithPagination(int pageNumber, int pageSize);
 
     }
 }

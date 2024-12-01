@@ -858,6 +858,72 @@ namespace DataAccessLayer
 
             return audioBookSales;
         }
+        public List<Product> GetProductsWithPagination(int pageNumber, int pageSize)
+        {
+            List<Product> products = new List<Product>();
+
+            using (SqlConnection con = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                string query = @"
+            SELECT 
+                p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, p.image, 
+                b.pages, b.cover, AB.narrator, AB.duration
+            FROM product p
+            LEFT JOIN book b ON b.book_id = p.id
+            LEFT JOIN audioBook AB ON AB.AudioBook_id = p.id
+            ORDER BY p.id
+            OFFSET @Offset ROWS FETCH NEXT @PageSize ROWS ONLY;";
+
+                con.Open();
+                using (SqlCommand cmd = new SqlCommand(query, con))
+                {
+                    // Calculate the offset
+                    int offset = (pageNumber - 1) * pageSize;
+
+                    // Add parameters to the query
+                    cmd.Parameters.AddWithValue("@Offset", offset);
+                    cmd.Parameters.AddWithValue("@PageSize", pageSize);
+
+                    SqlDataReader reader = cmd.ExecuteReader();
+
+                    while (reader.Read())
+                    {
+                        int id = reader.GetInt32(reader.GetOrdinal("id"));
+                        string title = reader.GetString(reader.GetOrdinal("title"));
+                        string author = reader.GetString(reader.GetOrdinal("author"));
+                        string description = reader.GetString(reader.GetOrdinal("description"));
+                        string availability = reader.GetString(reader.GetOrdinal("availability"));
+                        decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
+                        string genre = reader.GetString(reader.GetOrdinal("genre"));
+                        int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                        string image = reader.GetString(reader.GetOrdinal("image"));
+
+                        if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
+                        {
+                            // Additional fields specific to Book
+                            int pages = reader.GetInt32(reader.GetOrdinal("pages"));
+                            string cover = reader.GetString(reader.GetOrdinal("cover"));
+
+                            // Create a Book object
+                            Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity, image);
+                            products.Add(book);
+                        }
+                        else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
+                        {
+                            string narrator = reader.GetString(reader.GetOrdinal("narrator"));
+                            string durationStr = reader.GetString(reader.GetOrdinal("Duration"));
+                            TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
+
+                            // Create an AudioBook object
+                            AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity, image);
+                            products.Add(audioBook);
+                        }
+                    }
+                }
+            }
+
+            return products;
+        }
 
 
     }

@@ -2,6 +2,9 @@
 @model WebApplication.Pages.ProductsModel
 @{
     @using EntityClassesLayer
+
+    var currentPage = Model.CurrentPage;
+    var totalPages = Model.TotalPages;
 }
 <div class="jumbotron jumbotron-fluid">
     <div class="container">
@@ -78,6 +81,23 @@
             </div>
         </div>
     </div>
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center pagination-lg">
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link" href="?pageNumber=@(currentPage - 1)">Previous</a>
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(currentPage == i ? "active" : "")">
+                    <a class="page-link" href="?pageNumber=@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link" href="?pageNumber=@(currentPage + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
 }
 else
 {
@@ -87,16 +107,16 @@ else
             {
                 <div class="col-lg-3 col-md-3 col-sm-6 mb-4">
                     <div class="product-page-card h-100">
-                        <div class="d-flex">
-                            <!-- Image Section -->
-                            <div class="flex-shrink-0" style="width: 150px;">
-                                <img src="@product.GetImageFilePath()" class="img-fluid" alt="Card image cap" />
-                            </div>
-                            <!-- Content Section -->
-                            <div class="product-page-card-body d-flex flex-column">
-                                <h5 class="card-title">@product.GetTitle()</h5>
-                                <p class="card-text">Author: @product.GetAuthor()</p>
-                                <p class="card-text">Price: @product.GetPrice()</p>
+                        <!-- Image container -->
+                        <div class="flex-shrink-0" style="width: 100%; height: 500px;">
+                            <img src="@product.GetImageFilePath()" class="card-img-top" alt="Card image cap" style="object-fit: cover; width: 100%; height: 100%;">
+                        </div>
+
+                        <!-- Product information section below the image -->
+                        <div class="product-page-card-body">
+                            <h5 class="card-title">@product.GetTitle()</h5>
+                            <p class="card-text">Author: @product.GetAuthor()</p>
+                            <p class="card-text">Price: @product.GetPrice()</p>
                                 @if (product is Book)
                                 {
                                     @if (User.IsInRole("User"))
@@ -130,8 +150,24 @@ else
                             </div>
                         </div>
                     </div>
-                </div>
             }
         </div>
     </div>
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination justify-content-center pagination-lg">
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link" href="?pageNumber=@(currentPage - 1)">Previous</a>
+            </li>
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(currentPage == i ? "active" : "")">
+                    <a class="page-link" href="?pageNumber=@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link" href="?pageNumber=@(currentPage + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
 }

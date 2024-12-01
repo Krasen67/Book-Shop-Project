@@ -787,3 +787,6 @@ h6 {
         height: 100%; /* Adjust the image height */
         border-radius: 8px; /* Add rounded corners if needed */
     }
+.pagination{
+    margin-top:50px;
+}

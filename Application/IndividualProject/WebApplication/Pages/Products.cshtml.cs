@@ -13,6 +13,9 @@ namespace WebApplication.Pages
         private readonly ProductManager _productManager;
         private readonly UserManager userManager;
 
+        public int CurrentPage { get; set; }
+        public int TotalPages { get; set; }
+
         public List<Product> products {  get; set; }
 
         public ProductsModel(ProductManager productManager, UserManager userManager)
@@ -21,9 +24,36 @@ namespace WebApplication.Pages
             this._productManager = productManager;
             this.userManager = userManager;
         }
-        public void OnGet()
+        public void OnGet(int pageNumber = 1)
         {
-            products= _productManager.GetAllProducts();
+            if(User.Identity != null && !User.Identity.IsAuthenticated)
+            {
+                IndexWhenNotLoggedIn(pageNumber);
+            }
+            else
+            {
+                Index(pageNumber);
+            }
+        }
+        public void Index(int pageNumber = 1)
+        {
+            int itemsPerPage = 9;
+            products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
+
+            int totalItems = _productManager.GetAllProducts().Count;
+            TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+
+            CurrentPage = pageNumber;
+        }
+        public void IndexWhenNotLoggedIn(int pageNumber = 1)
+        {
+            int itemsPerPage = 12;
+            products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
+
+            int totalItems = _productManager.GetAllProducts().Count;
+            TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+
+            CurrentPage = pageNumber;
         }
         public IActionResult OnPostSearchBTN(string searchTXT)
         {
@@ -63,5 +93,7 @@ namespace WebApplication.Pages
         {
             OnGet();
         }
+
+
     }
 }
