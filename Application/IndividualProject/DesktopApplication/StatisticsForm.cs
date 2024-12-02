@@ -25,15 +25,15 @@ namespace DesktopApplication
                 Text = "Overall Sales Distribution",
                 Font = new Font("Arial", 12, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(150, 20), // Centered above the Pie Chart
+                Location = new Point(106, 320), // Centered above the Pie Chart
                 TextAlign = ContentAlignment.MiddleCenter
             };
             this.Controls.Add(pieChartLabel);
             // Initialize Pie Chart
             this.pieChart = new PieChart
             {
-                Location = new System.Drawing.Point(50, 50), // Set location
-                Size = new System.Drawing.Size(200, 300), // Set appropriate size
+                Location = new System.Drawing.Point(106, 340), // Adjusted Y-coordinate to move closer to the label
+                Size = new System.Drawing.Size(180, 300), // Set appropriate size
                 Series = new ISeries[]
                 {
                     new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedAudiobooks() }, Name = "Sold audiobooks" },
@@ -47,7 +47,7 @@ namespace DesktopApplication
                 Text = "Top 5 Sold Books",
                 Font = new Font("Arial", 12, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(500, 20), // Centered above the Books Chart
+                Location = new Point(573, 320), // Centered above the Books Chart
                 TextAlign = ContentAlignment.MiddleCenter
             };
             this.Controls.Add(booksChartLabel);
@@ -55,7 +55,7 @@ namespace DesktopApplication
             // Initialize Bar Chart
             this.booksBarChart = new CartesianChart
             {
-                Location = new System.Drawing.Point(300, 50), // Position it next to the pie chart
+                Location = new System.Drawing.Point(573, 352), // Position it next to the pie chart
                 Size = new System.Drawing.Size(400, 300), // Set appropriate size
             };
             this.Controls.Add(this.booksBarChart);
@@ -65,14 +65,14 @@ namespace DesktopApplication
                 Text = "Top 5 Sold Audiobooks",
                 Font = new Font("Arial", 12, FontStyle.Bold),
                 AutoSize = true,
-                Location = new Point(300, 380), // Centered above the Audiobooks Chart
+                Location = new Point(1060, 320), // Centered above the Audiobooks Chart
                 TextAlign = ContentAlignment.MiddleCenter
             };
             this.Controls.Add(audiobooksChartLabel);
 
             this.audiobooksBarChart = new CartesianChart
             {
-                Location = new System.Drawing.Point(300, 400), // Position it below the books chart
+                Location = new System.Drawing.Point(1060, 352), // Position it below the books chart
                 Size = new System.Drawing.Size(400, 300), // Set appropriate size
             };
             this.Controls.Add(this.audiobooksBarChart);
