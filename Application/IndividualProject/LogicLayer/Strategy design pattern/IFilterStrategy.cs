@@ -8,6 +8,6 @@ namespace EntityClassesLayer
 {
     public interface IFilterStrategy
     {
-        public List<Product> GetFilteredProducts(string filter);
+        List<Product> GetFilteredProducts(List<Product> products);
     }
 }

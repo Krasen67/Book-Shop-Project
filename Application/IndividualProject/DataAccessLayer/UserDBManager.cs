@@ -351,5 +351,38 @@ namespace DataAccessLayer
                 throw new Exception("An error occurred while removing the customer.", ex);
             }
         }
+        public void DeleteUser(User user)
+        {
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    // Delete the user from the database
+                    string query = @"DELETE FROM [user] WHERE user_id = @UserId;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Add parameter to prevent SQL injection
+                        command.Parameters.AddWithValue("@UserId", user.getId());
+
+                        // Execute the delete query
+                        int rowsAffected = command.ExecuteNonQuery();
+
+                        if (rowsAffected == 0)
+                        {
+                            throw new Exception("No user found with the specified ID.");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Log or handle the exception as required
+                Console.WriteLine($"An error occurred while deleting the user: {ex.Message}");
+            }
+        }
+
     }
 }

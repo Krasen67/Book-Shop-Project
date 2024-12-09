@@ -23,19 +23,18 @@ namespace DesktopApplication
 
         private void userTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            //if (userTable.Columns[e.ColumnIndex].Name == "Info" && e.RowIndex >= 0)
-            //{
-            //    // Get the game information from the clicked row
-            //    int userId = Convert.ToInt32(userTable.Rows[e.RowIndex].Cells[0].Value);
+            if (userTable.Columns[e.ColumnIndex].Name == "Information" && e.RowIndex >= 0)
+            {
+                // Get the game information from the clicked row
+                int userId = Convert.ToInt32(userTable.Rows[e.RowIndex].Cells[0].Value);
 
-            //    // Find the corresponding game object
-            //    User selectedUser = userManager.GetAllUsers().FirstOrDefault(user => user.getId() == userId);
+                // Find the corresponding game object
+                User selectedUser = userManager.GetAllUsers().FirstOrDefault(user => user.getId() == userId);
 
-            //    if (selectedUser != null)
-            //    {
+                new UserInfo(selectedUser,userManager).ShowDialog();
 
-            //    }
-            //}
+                Users_Load(sender, e);
+            }
             if (userTable.Columns[e.ColumnIndex].Name == "Promote" && e.RowIndex >= 0)
             {
                 int userId = Convert.ToInt32(userTable.Rows[e.RowIndex].Cells[0].Value);

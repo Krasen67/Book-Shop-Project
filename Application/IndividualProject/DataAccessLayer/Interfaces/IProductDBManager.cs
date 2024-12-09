@@ -10,20 +10,20 @@ namespace DataAccessLayer.Interfaces
 {
     public interface IProductDBManager
     {
-        public int InsertProduct(Product product);
-        public List<Product> GetAllProducts();
-        public void EditProduct(Product product);
-        public void DeleteProduct(Product product);
-        public List<Product> GetProductByName(string name);
-        public List<Product> GetAllBooks();
-        public List<Product> GetAllAudioBooks();
-        public Product GetProductById(int productId);
-        public List<Product> GetProductsByGenre(string genre);
-        public List<Product> GetTop5PopularBooks();
-        public List<Product> GetTop5PopularAudioBooks();
-        public Dictionary<Product, int> GetTop5PopularBooksAndSoldCount();
-        public Dictionary<Product, int> GetTop5PopularAudioBooksAndSoldCount();
-        public List<Product> GetProductsWithPagination(int pageNumber, int pageSize);
+        int InsertProduct(Product product);
+        List<Product> GetAllProducts();
+        void EditProduct(Product product);
+        void DeleteProduct(Product product);
+        List<Product> GetProductByName(string name);
+        List<Product> GetAllBooks();
+        List<Product> GetAllAudioBooks();
+        Product GetProductById(int productId);
+        List<Product> GetProductsByGenre(string genre);
+        List<Product> GetTop5PopularBooks();
+        List<Product> GetTop5PopularAudioBooks();
+        Dictionary<Product, int> GetTop5PopularBooksAndSoldCount();
+        Dictionary<Product, int> GetTop5PopularAudioBooksAndSoldCount();
+        List<Product> GetProductsWithPagination(int pageNumber, int pageSize);
 
     }
 }

@@ -61,5 +61,9 @@ namespace LogicLayer.Managers
         {
             _userDBManager.RemoveFromCustomerTable(user);
         }
+        public void DeleteUser(User user)
+        {
+            _userDBManager.DeleteUser(user);
+        }
     }
 }

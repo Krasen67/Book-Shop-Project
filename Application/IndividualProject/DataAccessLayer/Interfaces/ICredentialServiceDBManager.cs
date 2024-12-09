@@ -9,8 +9,8 @@ namespace DataAccessLayer.Interfaces
 {
     public interface ICredentialServiceDBManager
     {
-        public bool CheckNameExistance(string name);
-        public string GetPasswordByUsername(string name);
-        public bool CheckEmailExistance(string email);
+        bool CheckNameExistance(string name);
+        string GetPasswordByUsername(string name);
+        bool CheckEmailExistance(string email);
     }
 }

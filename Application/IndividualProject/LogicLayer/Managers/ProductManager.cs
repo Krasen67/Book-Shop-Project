@@ -42,7 +42,7 @@ namespace LogicLayer.Managers
             {
                 return _dbManager.GetAllBooks();
             }
-            else if (filter == "Audio book")
+            else if (filter == "Audiobook")
             {
                 return _dbManager.GetAllAudioBooks();
             }

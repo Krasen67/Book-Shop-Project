@@ -10,15 +10,33 @@ namespace LogicLayer.Strategy_design_pattern
 {
     public class TypeFilter : IFilterStrategy
     {
-        private ProductManager productManager;
+        private string filter;
 
-        public TypeFilter(ProductManager productManager)
+        public TypeFilter(string filter)
         {
-            this.productManager = productManager;
+            this.filter = filter;
         }
-        public List<Product> GetFilteredProducts(string filter)
+        public List<Product> GetFilteredProducts(List<Product> products)
         {
-            return productManager.GetPRoductsByFilter(filter);
+            List<Product> filteredProducts = new List<Product>();
+            foreach (Product p in products)
+            {
+                if (filter == "Book")
+                {
+                    if (p is Book)
+                    {
+                        filteredProducts.Add(p);
+                    }
+                }
+                else if (filter == "Audiobook")
+                {
+                    if (p is AudioBook)
+                    {
+                        filteredProducts.Add(p);
+                    }
+                }
+            }
+            return filteredProducts;
         }
     }
 }

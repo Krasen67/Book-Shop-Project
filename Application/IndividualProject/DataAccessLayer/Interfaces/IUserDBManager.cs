@@ -9,16 +9,17 @@ namespace DataAccessLayer.Interfaces
 {
     public interface IUserDBManager
     {
-        public void InsertUser(User user);
-        public User GetUserByUsername(string username);
-        public User GetUserById(int userId);
-        public void InsertUserAddress(User user);
-        public void UpdateUserDetails(User user);
-        public List<User> GetAllUsers();
-        public bool IsUserAdmin(User user);
-        public void InsertInAdminTable(User user);
-        public void RemoveFromAdminTable(User user);
-        public void InsertInCustomerTable(User user);
-        public void RemoveFromCustomerTable(User user);
+        void InsertUser(User user);
+        User GetUserByUsername(string username);
+        User GetUserById(int userId);
+        void InsertUserAddress(User user);
+        void UpdateUserDetails(User user);
+        List<User> GetAllUsers();
+        bool IsUserAdmin(User user);
+        void InsertInAdminTable(User user);
+        void RemoveFromAdminTable(User user);
+        void InsertInCustomerTable(User user);
+        void RemoveFromCustomerTable(User user);
+        void DeleteUser(User user);
     }
 }

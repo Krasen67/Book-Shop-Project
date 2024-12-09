@@ -35,6 +35,7 @@
             id = new DataGridViewTextBoxColumn();
             Username = new DataGridViewTextBoxColumn();
             LastName = new DataGridViewTextBoxColumn();
+            Information = new DataGridViewButtonColumn();
             Promote = new DataGridViewButtonColumn();
             Demote = new DataGridViewButtonColumn();
             ((System.ComponentModel.ISupportInitialize)userTable).BeginInit();
@@ -64,7 +65,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             userTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             userTable.ColumnHeadersHeight = 35;
-            userTable.Columns.AddRange(new DataGridViewColumn[] { id, Username, LastName, Promote, Demote });
+            userTable.Columns.AddRange(new DataGridViewColumn[] { id, Username, LastName, Information, Promote, Demote });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = SystemColors.Window;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
@@ -114,6 +115,16 @@
             LastName.ReadOnly = true;
             LastName.Width = 300;
             // 
+            // Information
+            // 
+            Information.HeaderText = "Info";
+            Information.MinimumWidth = 6;
+            Information.Name = "Information";
+            Information.ReadOnly = true;
+            Information.Text = "Inforamtion";
+            Information.UseColumnTextForButtonValue = true;
+            Information.Width = 125;
+            // 
             // Promote
             // 
             Promote.FillWeight = 50F;
@@ -157,6 +168,7 @@
         private DataGridViewTextBoxColumn id;
         private DataGridViewTextBoxColumn Username;
         private DataGridViewTextBoxColumn LastName;
+        private DataGridViewButtonColumn Information;
         private DataGridViewButtonColumn Promote;
         private DataGridViewButtonColumn Demote;
     }

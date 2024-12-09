@@ -21,25 +21,17 @@ namespace EntityClassesLayer
             this.narrator = narrator;
             this.duration = duration;
         }
-        private void CheckNarrator(string narrator)
+        public override void CheckProperties(string title, string author, string description, string availbility, decimal price, string genre, int quantity)
         {
+            base.CheckProperties(title, author, description, availbility, price, genre, quantity);
             if (string.IsNullOrEmpty(narrator))
             {
                 throw new InvalidPropertiesException("Narrator cant be empty");
             }
-        }
-        private void CheckDuration(TimeSpan duration)
-        {
             if (duration <= TimeSpan.Zero)
             {
                 throw new InvalidPropertiesException("Duration must be a positive value.");
             }
-        }
-        public override void CheckProperties(string title, string author, string description, string availbility, decimal price, string genre, int quantity)
-        {
-            base.CheckProperties(title, author, description, availbility, price, genre, quantity);
-            CheckNarrator(narrator);
-            CheckDuration(duration);
         }
 
         public string ShowTimeSpanAsHoursAndMinutes(TimeSpan duration)
@@ -53,10 +45,6 @@ namespace EntityClassesLayer
         public TimeSpan GetDuration()
         {
             return duration;
-        }
-        public int GetDurationAsInt()
-        {
-            return (int)duration.TotalHours;
         }
     }
 }

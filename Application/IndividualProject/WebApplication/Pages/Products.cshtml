@@ -5,6 +5,13 @@
 
     var currentPage = Model.CurrentPage;
     var totalPages = Model.TotalPages;
+
+    var productsToDisplay = Model.products;
+    if (Model.filteredProducts.Count > 0)
+    {
+        productsToDisplay = Model.filteredProducts;
+    }
+
 }
 <div class="jumbotron jumbotron-fluid">
     <div class="container">
@@ -25,9 +32,8 @@
                         </div>
                         <button asp-page-handler="SearchBTN" id="searchBTN" type="submit" class="btn btn-primary">Search</button>
                     </form>
-                    <form id="genreForm" method="post" asp-page-handler="FilterByGenre">
-                        <h5>Filters:</h5>
-                        <select class="form-select" name="selectedGenre" aria-label="Filter by genre" onchange="document.getElementById('genreForm').submit();">
+                    <form method="post">
+                        <select class="form-select mb-3" name="selectedGenre">
                             <option value="">Filter by genre</option>
                             <option value="Mystery">Mystery</option>
                             <option value="Romance">Romance</option>
@@ -36,15 +42,12 @@
                             <option value="Biography">Biography</option>
                             <option value="Adventure">Adventure</option>
                         </select>
-                    </form>
-
-                    <!-- Separate form for type filtering -->
-                    <form id="typeForm" method="post" asp-page-handler="FilterByType">
-                        <select id="typeFilter" class="form-select" name="selectedType" aria-label="Filter by type" onchange="document.getElementById('typeForm').submit();">
+                        <select class="form-select mb-3" name="selectedType">
                             <option value="">Filter by type</option>
                             <option value="Book">Book</option>
-                            <option value="Audio book">Audio book</option>
+                            <option value="Audiobook">Audiobook</option>
                         </select>
+                        <button asp-page-handler="FilterBooks" type="submit" class="btn btn-primary">Apply filter</button>
                     </form>
 
                     <form method="post">
@@ -56,11 +59,15 @@
             <!-- The products section will always be rendered -->
             <div class="col-lg-9">
                 <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                    @foreach (var product in Model.products)
+                    @foreach (var product in productsToDisplay)
                     {
                         <div class="col-lg-4">
                             <div class="product-page-card">
-                                <img src="@product.GetImageFilePath()" alt="Placeholder image" class="img-fluid" />
+                                <div class="flex-shrink-0" style="width: 100%; height: 500px;">
+                                    <img src="@product.GetImageFilePath()" class="card-img-top" alt="Card image cap" style="object-fit: cover; width: 100%; height: 100%;">
+                                </div>
+
+                                <!-- Product information section below the image -->
                                 <div class="product-page-card-body">
                                     <h5 class="card-title">@product.GetTitle()</h5>
                                     <p class="card-text">Author: @product.GetAuthor()</p>
@@ -103,13 +110,13 @@ else
 {
     <div class="container">
         <div class="row justify-content-center">
-            @foreach (var product in Model.products)
+            @foreach (var product in productsToDisplay)
             {
                 <div class="col-lg-3 col-md-3 col-sm-6 mb-4">
                     <div class="product-page-card h-100">
                         <!-- Image container -->
                         <div class="flex-shrink-0" style="width: 100%; height: 500px;">
-                            <img src="@product.GetImageFilePath()" class="card-img-top" alt="Card image cap" style="object-fit: cover; width: 100%; height: 100%;">
+                            <img src="@product.GetImageFilePath()" class="card-img-top" alt="Card image cap" style="object-fit: contain; width: 100%; height: 100%;">
                         </div>
 
                         <!-- Product information section below the image -->

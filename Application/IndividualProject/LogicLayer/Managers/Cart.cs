@@ -16,7 +16,6 @@ namespace LogicLayer.Managers
         {
             _cartDBManager = cartDBManager;
         }
-
         public void InsertToCart(User user, CartItem cartItem)
         {
             _cartDBManager.InsertToCart(user, cartItem);

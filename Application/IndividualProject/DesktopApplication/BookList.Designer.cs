@@ -171,7 +171,7 @@
             // filterCBX
             // 
             filterCBX.FormattingEnabled = true;
-            filterCBX.Items.AddRange(new object[] { "Book", "Audio book" });
+            filterCBX.Items.AddRange(new object[] { "Book", "Audiobook" });
             filterCBX.Location = new Point(1455, 134);
             filterCBX.Name = "filterCBX";
             filterCBX.Size = new Size(125, 28);

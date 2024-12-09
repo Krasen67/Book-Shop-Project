@@ -10,9 +10,9 @@ namespace DataAccessLayer.Interfaces
 {
     public interface IOrderDBManager
     {
-        public void InsertOrder(Order order);
-        public List<Order> GetOrdersByUserId(User user);
-        public int GetTotalOrderedBooks();
-        public int GetTotalOrderedAudiobooks();
+        void InsertOrder(Order order);
+        List<Order> GetOrdersByUserId(User user);
+        int GetTotalOrderedBooks();
+        int GetTotalOrderedAudiobooks();
     }
 }

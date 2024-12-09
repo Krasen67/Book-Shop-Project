@@ -10,6 +10,7 @@ namespace LogicLayer.Algorithm
         private ProductManager productManager;
         private UserManager userManager;
         private OrderManager orderManager;
+        private User currentUser;
 
         private List<Product> recommendedBooks = new List<Product>();
 
@@ -18,34 +19,30 @@ namespace LogicLayer.Algorithm
             this.productManager = productManager;
             this.userManager = userManager;
             this.orderManager = orderManager;
+            this.currentUser = user;
 
 
-            if (GetCurrentUserOrders(user.getId()).Count == 0)
+
+            if (GetCurrentUserOrders(currentUser.getId()).Count == 0)
             {
                 recommendedBooks = new List<Product>();
                 return;
             }
 
-            List<User> allOtherUsers = GetAllOtherUsers(user.getId());
-            Product[] allOtherOrderedProducts = FilterOutPreviouslyPurchasedProducts(user.getId(), allOtherUsers);
+            List<User> allOtherUsers = GetAllOtherUsers();
+            Product[] allOtherOrderedProducts = FilterOutPreviouslyPurchasedProducts(allOtherUsers);
             recommendedBooks = GetRecommendedProducts(allOtherUsers, allOtherOrderedProducts);
         }
 
         //User Managment
-        private User GetCurrentUser(int userId)
-        {
-            return userManager.GetUserById(userId);
-        }
-        private List<User> GetAllOtherUsers(int userId)
+        private List<User> GetAllOtherUsers()
         {
             List<User> allUsers = userManager.GetAllUsers();
             List<User> allUsersExceptCurrentOne = new List<User>();
 
-            User currentUser = userManager.GetUserById(userId);
-
             foreach (User user in allUsers)
             {
-                if (user.getId() != userId)
+                if (user.getId() != currentUser.getId())
                 {
                     allUsersExceptCurrentOne.Add(user);
                 }
@@ -56,8 +53,7 @@ namespace LogicLayer.Algorithm
         //Order Managment
         private List<Order> GetCurrentUserOrders(int userId)
         {
-            User currentUser = userManager.GetUserById(userId);
-            return orderManager.GetOrdersByUserId(currentUser);
+            return orderManager.GetOrdersByUserId(userManager.GetUserById(userId));
         }
         private List<Order> GetAllOtherOrders(List<User> allOtherUsers)
         {
@@ -77,48 +73,42 @@ namespace LogicLayer.Algorithm
         //Product Managment
         private HashSet<Product> CurrentUserOrderedProducts(int userId)
         {
-            User currenUser = userManager.GetUserById(userId);
-            List<Order> currentUserOrders = orderManager.GetOrdersByUserId(currenUser);
+            List<Order> currentUserOrders = orderManager.GetOrdersByUserId(currentUser);
             HashSet<Product> currentUserOrderedProduct = new HashSet<Product>();
 
-
-            foreach (Order order in currentUserOrders)
-            {
-                foreach (CartItem product in order.GetItemsInOrder())
-                {
-                    currentUserOrderedProduct.Add(product.GetProduct());
-                }
-            }
+            FillingOrderLists(currentUserOrders, currentUserOrderedProduct);
 
             return currentUserOrderedProduct;
         }
         private HashSet<Product> OtherUsersOrderedProducts(int userId)
         {
-            List<Order> otherUsersOrders = GetAllOtherOrders(GetAllOtherUsers(userId));
+            List<Order> otherUsersOrders = GetAllOtherOrders(GetAllOtherUsers());
             HashSet<Product> otherUsersOrderedProducts = new HashSet<Product>();
 
+            FillingOrderLists(otherUsersOrders,otherUsersOrderedProducts);
 
-            foreach (Order order in otherUsersOrders)
+            return otherUsersOrderedProducts;
+        }
+        private void FillingOrderLists(List<Order> orders,HashSet<Product> orderedProducts)
+        {
+            foreach (Order order in orders)
             {
                 foreach (CartItem product in order.GetItemsInOrder())
                 {
-                    otherUsersOrderedProducts.Add(product.GetProduct());
+                    orderedProducts.Add(product.GetProduct());
                 }
             }
-
-            return otherUsersOrderedProducts;
         }
 
         //Recommendation logic
         public List<Product> GetRecommendedBooks() { return recommendedBooks; }
-        private Product[] FilterOutPreviouslyPurchasedProducts(int userId, List<User> allOtherUsers)
+        private Product[] FilterOutPreviouslyPurchasedProducts(List<User> allOtherUsers)
         {
-            User currenUser = GetCurrentUser(userId);
-            List<Order> currentUserOrders = GetCurrentUserOrders(userId);
+            List<Order> currentUserOrders = GetCurrentUserOrders(currentUser.getId());
             if (currentUserOrders.Count > 0)
             {
-                HashSet<Product> currentUserOrderedProduct = CurrentUserOrderedProducts(userId);
-                HashSet<Product> allOtherUsersOrderedProduct = OtherUsersOrderedProducts(userId);
+                HashSet<Product> currentUserOrderedProduct = CurrentUserOrderedProducts(currentUser.getId());
+                HashSet<Product> allOtherUsersOrderedProduct = OtherUsersOrderedProducts(currentUser.getId());
 
                 allOtherUsersOrderedProduct.ExceptWith(currentUserOrderedProduct);
 

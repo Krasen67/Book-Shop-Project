@@ -36,25 +36,17 @@ namespace EntityClassesLayer
                     throw new InvalidPropertiesException("Invalid book cover provided.");
             }
         }
-        private void CheckPages(int pages)
+        public override void CheckProperties(string title, string author, string description, string availbility, decimal price, string genre, int quantity)
         {
+            base.CheckProperties(title, author, description, availbility, price, genre, quantity);
             if (pages <= 0)
             {
                 throw new InvalidPropertiesException("Pages cant be less or equal to zero");
             }
-        }
-        private void CheckCover(string cover)
-        {
             if (string.IsNullOrEmpty(cover))
             {
                 throw new InvalidPropertiesException("Book cover cant be empty");
             }
-        }
-        public override void CheckProperties(string title, string author, string description, string availbility, decimal price, string genre, int quantity)
-        {
-            base.CheckProperties(title, author, description, availbility, price, genre, quantity);
-            CheckPages(pages);
-            CheckCover(cover.ToString());
         }
         public int GetPages()
         {

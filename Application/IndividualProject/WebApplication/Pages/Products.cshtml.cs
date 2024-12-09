@@ -12,17 +12,25 @@ namespace WebApplication.Pages
     {
         private readonly ProductManager _productManager;
         private readonly UserManager userManager;
+        private readonly FilterClass filterClass;
+        List<string> filters;
 
         public int CurrentPage { get; set; }
         public int TotalPages { get; set; }
 
         public List<Product> products {  get; set; }
+        public List<Product> filteredProducts { get; set; }
+
 
         public ProductsModel(ProductManager productManager, UserManager userManager)
         {
             products = new List<Product>();
             this._productManager = productManager;
             this.userManager = userManager;
+
+            filterClass= new FilterClass();     
+            filters = new List<string>();
+            filteredProducts= new List<Product>();
         }
         public void OnGet(int pageNumber = 1)
         {
@@ -38,23 +46,48 @@ namespace WebApplication.Pages
         public void Index(int pageNumber = 1)
         {
             int itemsPerPage = 9;
-            products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
 
-            int totalItems = _productManager.GetAllProducts().Count;
-            TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+            if (filteredProducts.Count > 0)
+            {
+                products = filteredProducts.Skip((pageNumber - 1) * itemsPerPage).Take(itemsPerPage).ToList();
+                // Calculate total pages based on filtered products.
+                int totalItems = filteredProducts.Count;
+                TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+            }
+            else
+            {
+                products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
+                // Calculate total pages based on all products.
+                int totalItems = _productManager.GetAllProducts().Count;
+                TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+            }
 
             CurrentPage = pageNumber;
         }
+
         public void IndexWhenNotLoggedIn(int pageNumber = 1)
         {
             int itemsPerPage = 12;
-            products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
 
-            int totalItems = _productManager.GetAllProducts().Count;
-            TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+            // If filtered products exist, use them for pagination; otherwise, use all products.
+            if (filteredProducts.Count > 0)
+            {
+                products = filteredProducts.Skip((pageNumber - 1) * itemsPerPage).Take(itemsPerPage).ToList();
+                // Calculate total pages based on filtered products.
+                int totalItems = filteredProducts.Count;
+                TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+            }
+            else
+            {
+                products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
+                // Calculate total pages based on all products.
+                int totalItems = _productManager.GetAllProducts().Count;
+                TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+            }
 
             CurrentPage = pageNumber;
         }
+
         public IActionResult OnPostSearchBTN(string searchTXT)
         {
             if (!string.IsNullOrEmpty(searchTXT))
@@ -65,32 +98,56 @@ namespace WebApplication.Pages
             OnGet();
             return Page();
         }
-        public IActionResult OnPostFilterByGenre(string selectedGenre)
+        public IActionResult OnPostFilterBooks(string selectedGenre, string selectedType)
         {
-            IFilterStrategy filterStrategy = new GenreFilter(_productManager);
+            OnGet();
 
-            if (!string.IsNullOrEmpty(selectedGenre))
-            {
-                    products = filterStrategy.GetFilteredProducts(selectedGenre);
-                    return Page();       
-            }
-                OnGet();
-                return Page();
-        }
-        public IActionResult OnPostFilterByType(string selectedType)
-        {
-            IFilterStrategy filterStrategy = new TypeFilter(_productManager);
-
-            if (!string.IsNullOrEmpty(selectedType))
-            {
-                products = filterStrategy.GetFilteredProducts(selectedType);
-                return Page();
-            }
+            FilterByGenre(selectedGenre);
+            FilterByType(selectedType);
+            
             OnGet();
             return Page();
         }
+        private void FilterByGenre(string selectedGenre)
+        {
+            if (!string.IsNullOrEmpty(selectedGenre))
+            {
+                filterClass.AddStrategy(new GenreFilter(selectedGenre));
+
+                filters.Add(selectedGenre);
+
+                if (filteredProducts.Count > 0)
+                {
+                    filteredProducts = filterClass.ExecuteStrategies(filteredProducts, filters);
+                }
+                else
+                {
+                    filteredProducts = filterClass.ExecuteStrategies(_productManager.GetAllProducts(), filters);
+                }
+            }
+        }
+        private void FilterByType(string selectedType)
+        {
+            if (!string.IsNullOrEmpty(selectedType))
+            {
+                filterClass.AddStrategy(new TypeFilter(selectedType));
+
+                filters.Add(selectedType);
+
+                if (filteredProducts.Count > 0)
+                {
+                    filteredProducts = filterClass.ExecuteStrategies(filteredProducts, filters);
+                }
+                else
+                {
+                    filteredProducts = filterClass.ExecuteStrategies(_productManager.GetAllProducts(), filters);
+                }
+            }
+        }
         public void OnPostResetBTN()
         {
+            filterClass.ClearStrategies();
+
             OnGet();
         }
 

@@ -597,7 +597,22 @@ h6 {
     font-size: 1rem; /* Consistent font size */
     color: #333; /* Text color */
 }
+.order-history-item-image-container {
+    flex-shrink: 0;
+    width: 90px; /* Adjust width as needed */
+    height: 130px; /* Adjust height as needed */
+    margin-right: 15px; /* Space between image and text */
+}
 
+.order-history-item-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.order-history-item-info {
+    flex-grow: 1;
+}
 .order-history-item-title,
 .order-history-item-description,
 .order-history-item-price,
@@ -606,6 +621,7 @@ h6 {
     font-weight: bold;
     color: #3D246C;
     font-family: "Verdana, Geneva, Tahoma, sans-serif"; /* Set font family */
+    margin-top:10px;
 }
 
 .order-history-item-status {

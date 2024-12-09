@@ -36,7 +36,10 @@
                     var product = Model.productManager.GetProductById((int)cartItem.GetProduct().GetId());
 
                     <div class="order-history-item d-flex align-items-start border-top pt-3 mt-3">
-                        <div class="flex-grow-1">
+                        <div class="order-history-item-image-container">
+                            <img src="@product.GetImageFilePath()" class="order-history-item-image" alt="Product Image">
+                        </div>
+                        <div class="order-history-item-info flex-grow-1 ms-3">
                             <h5 class="order-history-item-title mb-1">Title: @product.GetTitle()</h5>
                             <p class="order-history-item-description mb-0">
                                 Description: @product.GetDescription()
