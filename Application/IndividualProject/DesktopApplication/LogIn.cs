@@ -15,6 +15,7 @@ namespace DesktopApplication
     public partial class LogIn : Form
     {
         private CredentialService accountService=new CredentialService(new CredentialServiceDBManager());
+        private UserManager userManager=new UserManager(new UserDBManager());
         public LogIn()
         {
             InitializeComponent();
@@ -25,27 +26,35 @@ namespace DesktopApplication
             string username=usernameTXT.Text;
             string password=passwordTXT.Text;
 
-            bool usernameExists = accountService.CheckUsernameExistance(username);
-            bool passwordCorrect = accountService.CheckHashedPassword(password, accountService.GetPasswordByUsername(username));
+            if (userManager.IsUserAdmin(userManager.GetUserByUsername(username)))
+            {
+                bool usernameExists = accountService.CheckUsernameExistance(username);
+                bool passwordCorrect = accountService.CheckHashedPassword(password, accountService.GetPasswordByUsername(username));
 
 
-            if (usernameExists && passwordCorrect)
-            {
-                this.Hide();
-                new MainForm().ShowDialog();
+                if (usernameExists && passwordCorrect)
+                {
+                    this.Hide();
+                    new MainForm().ShowDialog();
+                }
+                else if (!usernameExists && !passwordCorrect)
+                {
+                    MessageBox.Show("Incorrect credentials!");
+                }
+                else if (!usernameExists)
+                {
+                    MessageBox.Show("Incorrect username!");
+                }
+                else if (!passwordCorrect)
+                {
+                    MessageBox.Show("Incorrect password!");
+                }
             }
-            else if (!usernameExists && !passwordCorrect)
+            else
             {
-                MessageBox.Show("Incorrect credentials!");
+                MessageBox.Show("This user is not an admin!");
             }
-            else if (!usernameExists)
-            {
-                MessageBox.Show("Incorrect username!");
-            }
-            else if (!passwordCorrect)
-            {
-                MessageBox.Show("Incorrect password!");
-            }
+
 
             usernameTXT.Clear();
             passwordTXT.Clear();

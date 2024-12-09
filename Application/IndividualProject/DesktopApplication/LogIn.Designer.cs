@@ -102,7 +102,7 @@
             usernameTXT.Name = "usernameTXT";
             usernameTXT.Size = new Size(125, 27);
             usernameTXT.TabIndex = 0;
-            usernameTXT.Text = "Krasen";
+            usernameTXT.Text = "Admin";
             // 
             // LogIn
             // 
