@@ -43,7 +43,7 @@ namespace WebApplication.Model
             this.description = book.GetDescription();
             this.availability = book.GetAvailiabilityAsString(); // Assuming Availability is an Enum
             this.price = book.GetPrice();
-            this.genre = book.GetGenres().ToString(); // Assuming Genre is an Enum
+            this.genre = book.GetGenre().ToString(); // Assuming Genre is an Enum
             this.quantity = book.GetQuantity();
             this.pages = book.GetPages();
             this.cover = book.GetCover().ToString(); // Assuming Cover is an Enum

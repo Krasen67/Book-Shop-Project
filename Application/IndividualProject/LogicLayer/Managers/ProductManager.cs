@@ -36,7 +36,7 @@ namespace LogicLayer.Managers
         {
             return _dbManager.GetProductByName(searchText);
         }
-        public List<Product> GetPRoductsByFilter(string filter)
+        public List<Product> GetProductsByFilter(string filter)
         {
             if (filter == "Book")
             {

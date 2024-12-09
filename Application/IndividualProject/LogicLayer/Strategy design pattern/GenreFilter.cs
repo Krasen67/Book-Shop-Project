@@ -21,7 +21,7 @@ namespace LogicLayer.Strategy_design_pattern
             List<Product> filteredProducts = new List<Product>();
             foreach (Product p in products)
             {
-                if (p.GetGenres().ToString() == filter)
+                if (p.GetGenre().ToString() == filter)
                 {
                     filteredProducts.Add(p);
                 }

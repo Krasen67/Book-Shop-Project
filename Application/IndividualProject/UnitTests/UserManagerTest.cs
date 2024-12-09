@@ -110,7 +110,7 @@ namespace UnitTests
             Assert.AreEqual(userManager.IsUserAdmin(user),true);
         }
         [TestMethod]
-        public void RemoveFromAdminTable()
+        public void RemoveFromAdminTableTest()
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
             UserManagerMockClass userManagerMock = new UserManagerMockClass();
@@ -139,7 +139,7 @@ namespace UnitTests
             Assert.IsTrue(userManagerMock.GetCustomers().Contains(user));
         }
         [TestMethod]
-        public void RemoveFromCustomersTable()
+        public void RemoveFromCustomersTableTest()
         {
             UserManager userManager = new UserManager(new UserManagerMockClass());
             UserManagerMockClass userManagerMock = new UserManagerMockClass();
@@ -153,6 +153,19 @@ namespace UnitTests
             userManager.RemoveFromCustomerTable(user);
 
             Assert.AreEqual(userManagerMock.GetCustomers().Count, 0);
+        }
+        [TestMethod]
+        public void DeleteUserTest()
+        {
+            UserManager userManager = new UserManager(new UserManagerMockClass());
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+
+            userManager.InsertUser(user);
+
+            userManager.DeleteUser(user);
+
+            Assert.AreEqual(userManager.GetAllUsers().Count, 0);
         }
     }
 }

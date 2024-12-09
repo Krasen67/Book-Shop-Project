@@ -102,9 +102,9 @@ namespace DesktopApplication
         {
             productTable.Rows.Clear();
             string filter = filterCBX.Text;
-            productManager.GetPRoductsByFilter(filter);
+            productManager.GetProductsByFilter(filter);
 
-            foreach(Product product in productManager.GetPRoductsByFilter(filter))
+            foreach(Product product in productManager.GetProductsByFilter(filter))
             {
                 productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
             }

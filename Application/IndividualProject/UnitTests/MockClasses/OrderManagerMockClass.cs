@@ -27,12 +27,34 @@ namespace UnitTests.MockClasses
 
         public int GetTotalOrderedAudiobooks()
         {
-            throw new NotImplementedException();
+            int audiobookCount = 0;
+            foreach (Order order in orders)
+            {
+                foreach (CartItem cartItem in order.GetItemsInOrder())
+                {
+                    if(cartItem.GetProduct() is AudioBook)
+                    {
+                        audiobookCount++;
+                    }
+                }
+            }
+            return audiobookCount;
         }
 
         public int GetTotalOrderedBooks()
         {
-            throw new NotImplementedException();
+            int bookCount = 0;
+            foreach (Order order in orders)
+            {
+                foreach (CartItem cartItem in order.GetItemsInOrder())
+                {
+                    if (cartItem.GetProduct() is Book)
+                    {
+                        bookCount++;
+                    }
+                }
+            }
+            return bookCount;
         }
 
         public void InsertOrder(Order order)

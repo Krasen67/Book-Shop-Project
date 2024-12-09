@@ -100,7 +100,7 @@ namespace UnitTests.MockClasses
             List<Product> productsFound = new List<Product>();
             foreach (Product product in products)
             {
-                if (product.GetGenres().ToString() == genre)
+                if (product.GetGenre().ToString() == genre)
                 {
                     productsFound.Add(product);
                 }

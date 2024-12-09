@@ -43,7 +43,7 @@ namespace EntityClassesLayer
             {
                 throw new InvalidPropertiesException("Pages cant be less or equal to zero");
             }
-            if (string.IsNullOrEmpty(cover))
+            if (string.IsNullOrEmpty(cover.ToString()))
             {
                 throw new InvalidPropertiesException("Book cover cant be empty");
             }

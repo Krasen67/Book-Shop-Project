@@ -63,7 +63,7 @@ namespace DesktopApplication
             coverCBX.Text = book.GetCover().ToString();
             pagesNUD.Value = book.GetPages();
             descriptionTXT.Text = book.GetDescription();
-            genreCBX.Text = book.GetGenres().ToString();
+            genreCBX.Text = book.GetGenre().ToString();
             availabilityCBX.Text = book.GetAvailiabilityAsString();
         }
 

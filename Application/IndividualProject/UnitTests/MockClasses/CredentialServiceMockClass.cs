@@ -12,6 +12,10 @@ namespace UnitTests.MockClasses
     {
         private List<User> users = new List<User>();
 
+        public void AddUser(User user)
+        {
+            users.Add(user);
+        }
         public bool CheckEmailExistance(string email)
         {
             foreach (User user in users)

@@ -30,7 +30,7 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@description", product.GetDescription());
                         command.Parameters.AddWithValue("@availability", product.GetAvailability().ToString());
                         command.Parameters.AddWithValue("@price", product.GetPrice());
-                        command.Parameters.AddWithValue("@genre", product.GetGenres().ToString());
+                        command.Parameters.AddWithValue("@genre", product.GetGenre().ToString());
                         command.Parameters.AddWithValue("@quantity", product.GetQuantity());
                         command.Parameters.AddWithValue("@image",product.GetImageFilePath());   
 
@@ -169,7 +169,7 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@description", product.GetDescription());
                         command.Parameters.AddWithValue("@availability", product.GetAvailability().ToString().Trim());
                         command.Parameters.AddWithValue("@price", product.GetPrice());
-                        command.Parameters.AddWithValue("@genre", product.GetGenres().ToString());
+                        command.Parameters.AddWithValue("@genre", product.GetGenre().ToString());
                         command.Parameters.AddWithValue("@quantity", product.GetQuantity());
                         command.Parameters.AddWithValue("@image", product.GetImageFilePath());
 
@@ -561,7 +561,7 @@ namespace DataAccessLayer
                             product.GetDescription(),
                             product.GetAvailability().ToString(),
                             product.GetPrice(),
-                            product.GetGenres().ToString(),
+                            product.GetGenre().ToString(),
                             product.GetQuantity(),
                             product.GetImageFilePath()
 
@@ -593,7 +593,7 @@ namespace DataAccessLayer
                             product.GetDescription(),
                             product.GetAvailability().ToString(),
                             product.GetPrice(),
-                            product.GetGenres().ToString(),
+                            product.GetGenre().ToString(),
                             product.GetQuantity(),
                             product.GetImageFilePath()
 

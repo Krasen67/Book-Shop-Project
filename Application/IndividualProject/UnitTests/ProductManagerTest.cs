@@ -46,7 +46,7 @@ namespace UnitTests
             productManager.InsertProduct(book);
             productManager.EditProduct(editedBook);
 
-            Assert.AreEqual<string>(productManager.GetProductById(1).GetGenres().ToString(), "Horror");
+            Assert.AreEqual<string>(productManager.GetProductById(1).GetGenre().ToString(), "Horror");
 
         }
         [TestMethod]
@@ -104,6 +104,5 @@ namespace UnitTests
             Assert.AreEqual(productManager.GetProductsByGenre("Horror").Count, 1);
 
         }
-
     }
 }

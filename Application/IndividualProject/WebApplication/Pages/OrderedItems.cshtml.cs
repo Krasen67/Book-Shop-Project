@@ -68,14 +68,14 @@ namespace WebApplication.Pages
                     {
                         Book book = (Book)item.GetProduct();
                         Book bookWithUpdatedQuantity = new Book(book.GetPages(), book.GetCover().ToString(), book.GetId(),
-                            book.GetTitle(), book.GetAuthor(), book.GetDescription(), book.GetAvailiabilityAsString(), book.GetPrice(), book.GetGenres().ToString(), newQuantity);
+                            book.GetTitle(), book.GetAuthor(), book.GetDescription(), book.GetAvailiabilityAsString(), book.GetPrice(), book.GetGenre().ToString(), newQuantity);
                         _productManager.EditProduct(bookWithUpdatedQuantity);
                     }
                     else if (item.GetProduct() is AudioBook)
                     {
                         AudioBook audioBook = (AudioBook)item.GetProduct();
                         AudioBook audioBookWithUpdatedQuantity = new AudioBook(audioBook.GetNarrator(), audioBook.GetDuration(), audioBook.GetId(),
-                            audioBook.GetTitle(), audioBook.GetAuthor(), audioBook.GetDescription(), audioBook.GetAvailiabilityAsString(), audioBook.GetPrice(), audioBook.GetGenres().ToString(), newQuantity);
+                            audioBook.GetTitle(), audioBook.GetAuthor(), audioBook.GetDescription(), audioBook.GetAvailiabilityAsString(), audioBook.GetPrice(), audioBook.GetGenre().ToString(), newQuantity);
                         _productManager.EditProduct(audioBookWithUpdatedQuantity);
                     }
                 }

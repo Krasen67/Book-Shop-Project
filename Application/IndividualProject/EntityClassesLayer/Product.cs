@@ -156,7 +156,7 @@ namespace EntityClassesLayer
         {
             return Math.Round(price, 2);
         }
-        public Genres GetGenres()
+        public Genres GetGenre()
         {
             return genre;
         }

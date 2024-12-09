@@ -61,7 +61,7 @@ namespace DesktopApplication
             authorTXT.Text = audioBook.GetAuthor();
             availabilityCBX.Text = audioBook.GetAvailiabilityAsString();
             priceTXT.Text = audioBook.GetPrice().ToString();
-            genreCBX.Text = audioBook.GetGenres().ToString();
+            genreCBX.Text = audioBook.GetGenre().ToString();
             quantityNUD.Value = audioBook.GetQuantity();
             narratorTXT.Text = audioBook.GetNarrator();
             descriptionTXT.Text = audioBook.GetDescription();
