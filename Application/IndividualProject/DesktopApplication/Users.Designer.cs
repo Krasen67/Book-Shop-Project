@@ -121,7 +121,7 @@
             Information.MinimumWidth = 6;
             Information.Name = "Information";
             Information.ReadOnly = true;
-            Information.Text = "Inforamtion";
+            Information.Text = "Information";
             Information.UseColumnTextForButtonValue = true;
             Information.Width = 125;
             // 
