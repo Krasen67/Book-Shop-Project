@@ -10,7 +10,7 @@ using static System.Reflection.Metadata.BlobBuilder;
 
 namespace UnitTests.MockClasses
 {
-    public class ProductManagerMockClass : IProductDBManager
+    public class ProductMockManager : IProductDBManager
     {
         List<Product> products=new List<Product>();
 

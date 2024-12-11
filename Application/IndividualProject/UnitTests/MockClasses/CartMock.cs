@@ -10,7 +10,7 @@ using System.Threading.Tasks;
 
 namespace UnitTests.MockClasses
 {
-    public class CartMockClass : ICartDBManager
+    public class CartMock : ICartDBManager
     {
         
         private List<Order> orders = new List<Order>();

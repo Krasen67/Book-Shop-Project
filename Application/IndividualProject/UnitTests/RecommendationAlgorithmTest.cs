@@ -17,9 +17,9 @@ namespace UnitTests
         [TestMethod]
         public void GetRecommendedBooksTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
-            OrderManager orderManager = new OrderManager(new OrderManagerMockClass());
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
+            OrderManager orderManager = new OrderManager(new OrderMockManager());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
             User user2 = new User(2, "Krasen2", "krasen2@gmail.com", "123", "5653EN");
@@ -79,9 +79,9 @@ namespace UnitTests
         [TestMethod]
         public void GetRecommendedBooksWhenEmptyTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
-            OrderManager orderManager = new OrderManager(new OrderManagerMockClass());
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
+            OrderManager orderManager = new OrderManager(new OrderMockManager());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 

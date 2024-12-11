@@ -15,8 +15,8 @@ namespace UnitTests
         [TestMethod]
         public void CheckUsernameExistanceTest()
         {
-            CredentialService credentialService = new CredentialService(new CredentialServiceMockClass());
-            CredentialServiceMockClass credential = new CredentialServiceMockClass();
+            CredentialMockService credential = new CredentialMockService();
+            CredentialService credentialService = new CredentialService(credential);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -26,16 +26,14 @@ namespace UnitTests
             credential.AddUser(user);
             credential.AddUser(user2);
 
-            credentialService.CheckUsernameExistance(user.GetUsername());
-
-            Assert.IsTrue(credential.CheckNameExistance(user2.GetUsername()));
+            Assert.IsTrue(credentialService.CheckUsernameExistance(user2.GetUsername()));
         
         }
         [TestMethod]
         public void CheckEmailExistanceTest()
         {
-            CredentialService credentialService = new CredentialService(new CredentialServiceMockClass());
-            CredentialServiceMockClass credential = new CredentialServiceMockClass();
+            CredentialMockService credential = new CredentialMockService();
+            CredentialService credentialService = new CredentialService(credential);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -45,16 +43,14 @@ namespace UnitTests
             credential.AddUser(user);
             credential.AddUser(user2);
 
-            credentialService.CheckEmailExistance(user.GetEmail());
-
-            Assert.IsTrue(credential.CheckEmailExistance(user2.GetEmail()));
+            Assert.IsTrue(credentialService.CheckEmailExistance(user2.GetEmail()));
 
         }
         [TestMethod]
         public void GetPasswordByUsername()
         {
-            CredentialService credentialService = new CredentialService(new CredentialServiceMockClass());
-            CredentialServiceMockClass credential = new CredentialServiceMockClass();
+            CredentialMockService credential = new CredentialMockService();
+            CredentialService credentialService = new CredentialService(credential);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -64,10 +60,7 @@ namespace UnitTests
             credential.AddUser(user);
             credential.AddUser(user2);
 
-            credentialService.GetPasswordByUsername(user.GetUsername());
-
-            Assert.AreEqual(credential.GetPasswordByUsername(user2.GetUsername()), "123");
-
+            Assert.AreEqual(credentialService.GetPasswordByUsername(user2.GetUsername()), "123");
         }
     }
 }

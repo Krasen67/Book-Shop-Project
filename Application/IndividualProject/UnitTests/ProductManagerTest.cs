@@ -15,7 +15,7 @@ namespace UnitTests
         [TestMethod]
         public void InsertProductTest()
         {
-            ProductManager productManager=new ProductManager(new ProductManagerMockClass());
+            ProductManager productManager=new ProductManager(new ProductMockManager());
 
             Book product = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
@@ -26,7 +26,7 @@ namespace UnitTests
         [TestMethod]
         public void GetAllProductsTest()
         {
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             Book book = new Book(100,"Papercover",1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
@@ -37,7 +37,7 @@ namespace UnitTests
         [TestMethod]
         public void EditProductTest()
         {
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
@@ -52,7 +52,7 @@ namespace UnitTests
         [TestMethod]
         public void DeleteProductTest()
         {
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
             
@@ -66,7 +66,7 @@ namespace UnitTests
         [TestMethod]
         public void GetProductByNameTest()
         {
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
@@ -77,7 +77,7 @@ namespace UnitTests
         [TestMethod]
         public void GetProductByIdTest()
         {
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
 
@@ -92,7 +92,7 @@ namespace UnitTests
         [TestMethod]
         public void GetProductByGenreTest()
         {
-            ProductManager productManager = new ProductManager(new ProductManagerMockClass());
+            ProductManager productManager = new ProductManager(new ProductMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3);
 

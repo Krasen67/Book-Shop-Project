@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace UnitTests.MockClasses
 {
-    public class UserManagerMockClass : IUserDBManager
+    public class UserMockManager : IUserDBManager
     {
         private List<User> _users = new List<User>();
         private List<User> admins = new List<User>();

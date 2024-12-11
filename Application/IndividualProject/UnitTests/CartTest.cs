@@ -15,8 +15,8 @@ namespace UnitTests
         [TestMethod]
         public void InsertToCart()
         {
-            Cart cart=new Cart(new CartMockClass());
-            CartMockClass cartMockClass = new CartMockClass();
+            CartMock cartMockClass = new CartMock();
+            Cart cart=new Cart(cartMockClass);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -24,18 +24,15 @@ namespace UnitTests
 
             CartItem cartItem = new CartItem(book, 30);
 
-
             cart.InsertToCart(user, cartItem);
-
-            cartMockClass.InsertToCart(user,cartItem);
 
             Assert.AreEqual(cartMockClass.GetItemsInOrder(1).GetProduct().GetId(),1);
         }
         [TestMethod]
         public void GetProductsByUserId()
         {
-            Cart cart = new Cart(new CartMockClass());
-            CartMockClass cartMockClass = new CartMockClass();
+            CartMock cartMockClass = new CartMock();
+            Cart cart = new Cart(cartMockClass);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -43,10 +40,7 @@ namespace UnitTests
 
             CartItem cartItem = new CartItem(book, 30);
 
-
             cart.InsertToCart(user, cartItem);
-
-            cartMockClass.InsertToCart(user, cartItem);
 
             Assert.AreEqual(cart.GetProductsByUserId(user.getId()).Count, 1);
             Assert.AreEqual(cartMockClass.GetItemsInOrder(1).GetProduct().GetId(), 1);
@@ -54,7 +48,7 @@ namespace UnitTests
         [TestMethod]
         public void DeleteProductFromCart()
         {
-            Cart cart = new Cart(new CartMockClass());
+            Cart cart = new Cart(new CartMock());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -72,7 +66,7 @@ namespace UnitTests
         [TestMethod]
         public void AddQuantityToProductTest()
         {
-            Cart cart = new Cart(new CartMockClass());
+            Cart cart = new Cart(new CartMock());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 

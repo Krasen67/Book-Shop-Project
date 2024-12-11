@@ -15,7 +15,7 @@ namespace UnitTests
         [TestMethod]
         public void InsertUserTest()
         {
-            UserManager userManager=new UserManager(new UserManagerMockClass());
+            UserManager userManager=new UserManager(new UserMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -26,7 +26,7 @@ namespace UnitTests
         [TestMethod]
         public void GetUserByUsernameTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -37,7 +37,7 @@ namespace UnitTests
         [TestMethod]
         public void GetAllUsersTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -48,7 +48,7 @@ namespace UnitTests
         [TestMethod]
         public void GetUserByIdTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -59,7 +59,7 @@ namespace UnitTests
         [TestMethod]
         public void InsertUserAddressTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
@@ -71,7 +71,7 @@ namespace UnitTests
         [TestMethod]
         public void UpdateUserAddressTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123","5653EN");
 
@@ -86,25 +86,23 @@ namespace UnitTests
         [TestMethod]
         public void InsertAdminUserTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
-            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+            UserMockManager userManagerMock = new UserMockManager();
+            UserManager userManager = new UserManager(userManagerMock);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertInAdminTable(user);
-            userManagerMock.InsertInAdminTable(user);
 
             Assert.IsTrue(userManagerMock.GetAdmins().Contains(user));
         }
         [TestMethod]
         public void IsUserAdminTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
-            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+            UserMockManager userManagerMock = new UserMockManager();
+            UserManager userManager = new UserManager(userManagerMock);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
-            userManager.InsertInAdminTable(user);
             userManager.InsertInAdminTable(user);
 
             Assert.AreEqual(userManager.IsUserAdmin(user),true);
@@ -112,15 +110,13 @@ namespace UnitTests
         [TestMethod]
         public void RemoveFromAdminTableTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
-            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+            UserMockManager userManagerMock = new UserMockManager();
+            UserManager userManager = new UserManager(userManagerMock);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertInAdminTable(user);
-            userManager.InsertInAdminTable(user);
 
-            userManager.RemoveFromAdminTable(user);
             userManager.RemoveFromAdminTable(user);
 
             Assert.AreEqual(userManagerMock.GetAdmins().Count,0);
@@ -128,28 +124,25 @@ namespace UnitTests
         [TestMethod]
         public void InsertCustomerUserTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
-            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+            UserMockManager userManagerMock = new UserMockManager();
+            UserManager userManager = new UserManager(userManagerMock);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertInCustomerTable(user);
-            userManagerMock.InsertInCustomerTable(user);
 
             Assert.IsTrue(userManagerMock.GetCustomers().Contains(user));
         }
         [TestMethod]
         public void RemoveFromCustomersTableTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
-            UserManagerMockClass userManagerMock = new UserManagerMockClass();
+            UserMockManager userManagerMock = new UserMockManager();
+            UserManager userManager = new UserManager(userManagerMock);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 
             userManager.InsertInCustomerTable(user);
-            userManager.InsertInCustomerTable(user);
 
-            userManager.RemoveFromCustomerTable(user);
             userManager.RemoveFromCustomerTable(user);
 
             Assert.AreEqual(userManagerMock.GetCustomers().Count, 0);
@@ -157,7 +150,7 @@ namespace UnitTests
         [TestMethod]
         public void DeleteUserTest()
         {
-            UserManager userManager = new UserManager(new UserManagerMockClass());
+            UserManager userManager = new UserManager(new UserMockManager());
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
 

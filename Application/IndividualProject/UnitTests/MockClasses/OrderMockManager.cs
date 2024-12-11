@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace UnitTests.MockClasses
 {
-    public class OrderManagerMockClass : IOrderDBManager
+    public class OrderMockManager : IOrderDBManager
     {
         private List<Order> orders=new List<Order>();   
 

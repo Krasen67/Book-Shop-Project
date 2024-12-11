@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace UnitTests.MockClasses
 {
-    public class CredentialServiceMockClass : ICredentialServiceDBManager
+    public class CredentialMockService : ICredentialServiceDBManager
     {
         private List<User> users = new List<User>();
 

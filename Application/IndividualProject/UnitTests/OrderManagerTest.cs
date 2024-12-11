@@ -15,7 +15,7 @@ namespace UnitTests
         [TestMethod]
         public void InsertOrder()
         {
-            OrderManager orderManager = new OrderManager(new OrderManagerMockClass());
+            OrderManager orderManager = new OrderManager(new OrderMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
             AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
@@ -41,7 +41,7 @@ namespace UnitTests
         [TestMethod]
         public void GetOrdersByUserId()
         {
-            OrderManager orderManager = new OrderManager(new OrderManagerMockClass());
+            OrderManager orderManager = new OrderManager(new OrderMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
             AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
@@ -65,7 +65,7 @@ namespace UnitTests
         [TestMethod]
         public void GetTotalOrderedAudiobooksTest()
         {
-            OrderManager orderManager = new OrderManager(new OrderManagerMockClass());
+            OrderManager orderManager = new OrderManager(new OrderMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
             AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
@@ -96,7 +96,7 @@ namespace UnitTests
         [TestMethod]
         public void GetTotalOrderedBooksTest()
         {
-            OrderManager orderManager = new OrderManager(new OrderManagerMockClass());
+            OrderManager orderManager = new OrderManager(new OrderMockManager());
 
             Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
             AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
