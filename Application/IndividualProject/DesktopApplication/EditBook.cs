@@ -56,7 +56,17 @@ namespace DesktopApplication
 
         private void EditBook_Load(object sender, EventArgs e)
         {
-            imagePicBox.Image = Image.FromFile($@"D:\GitHub\individual-project-second-try\Application\IndividualProject\WebApplication\wwwroot\{book.GetImageFilePath()}");
+            string fullImagePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", book.GetImageFilePath().TrimStart('/'));
+
+            if (File.Exists(fullImagePath))
+            {
+                imagePicBox.Image = Image.FromFile(fullImagePath);
+            }
+            else
+            {
+                // Handle case when the image file doesn't exist
+                MessageBox.Show("Image file not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             authorTXT.Text = book.GetAuthor();
             priceTXT.Text = Convert.ToString(book.GetPrice());
             quantityNUD.Value = book.GetQuantity();

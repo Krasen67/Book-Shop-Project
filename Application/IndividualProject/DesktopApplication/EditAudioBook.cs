@@ -56,7 +56,17 @@ namespace DesktopApplication
 
         private void EditAudioBook_Load(object sender, EventArgs e)
         {
-            imagePicBox.Image = Image.FromFile($@"D:\GitHub\individual-project-second-try\Application\IndividualProject\WebApplication\wwwroot\{audioBook.GetImageFilePath()}");
+            string fullImagePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", audioBook.GetImageFilePath().TrimStart('/'));
+
+            if (File.Exists(fullImagePath))
+            {
+                imagePicBox.Image = Image.FromFile(fullImagePath);
+            }
+            else
+            {
+                // Handle case when the image file doesn't exist
+                MessageBox.Show("Image file not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             titleTXT.Text = audioBook.GetTitle();
             authorTXT.Text = audioBook.GetAuthor();
             availabilityCBX.Text = audioBook.GetAvailiabilityAsString();
@@ -89,13 +99,11 @@ namespace DesktopApplication
 
                 string fileName = Path.GetFileName(imgFilePath);
                 string destinationPath = Path.Combine(imagesFolder, fileName);
-                File.Copy(imgFilePath, destinationPath, true);  // Copy file to wwwroot/Images folder
+                File.Copy(imgFilePath, destinationPath, true); // Copy file to wwwroot/Images folder
 
-                // Set the relative path for the image
+                // Set and store the relative path for the image
                 string relativePath = $"/Images/{fileName}";
-
-                // Store the relative path in the imgFilePath (for later use when creating the book)
-                this.imgFilePath = relativePath;
+                this.imgFilePath = relativePath; // Store the relative path for later use
             }
         }
     }
