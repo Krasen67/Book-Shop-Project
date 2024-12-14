@@ -64,30 +64,6 @@ namespace LogicLayer.Managers
         {
             return _dbManager.GetTop5PopularAudioBooks();
         }
-        public Dictionary<string, int> GetBooksChartData()
-        {
-            var topBooks = _dbManager.GetTop5PopularBooksAndSoldCount();
-            Dictionary<string, int> chartData = new Dictionary<string, int>();
-
-            foreach (var book in topBooks)
-            {
-                chartData[book.Key.GetTitle()] = book.Value;
-            }
-
-            return chartData;
-        }
-        public Dictionary<string, int> GetAudiobooksChartData()
-        {
-            var topAudiobooks = _dbManager.GetTop5PopularAudioBooksAndSoldCount();
-            Dictionary<string, int> chartData = new Dictionary<string, int>();
-
-            foreach (var audiobook in topAudiobooks)
-            {
-                chartData[audiobook.Key.GetTitle()] = audiobook.Value;
-            }
-
-            return chartData;
-        }
         public List<Product> GetProductsWithPagination(int pageNumber, int pageSize)
         {
             return _dbManager.GetProductsWithPagination(pageNumber, pageSize);

@@ -11,8 +11,7 @@ namespace DesktopApplication
 {
     public partial class StatisticsForm : Form
     {
-        private OrderManager orderManager=new OrderManager(new OrderDBManager());
-        private ProductManager ProductManager = new ProductManager(new ProductDBManager());
+        private StatisticService statisticService = new StatisticService(new StatisticDBService());
         private PieChart pieChart;
         private CartesianChart booksBarChart;
         private CartesianChart audiobooksBarChart;
@@ -36,8 +35,8 @@ namespace DesktopApplication
                 Size = new System.Drawing.Size(180, 300), // Set appropriate size
                 Series = new ISeries[]
                 {
-                    new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedAudiobooks() }, Name = "Sold audiobooks" },
-                    new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedBooks() }, Name = "Sold books" },
+                    new PieSeries<double> { Values = new double[] { statisticService.GetTotalOrderedAudiobooks() }, Name = "Sold audiobooks" },
+                    new PieSeries<double> { Values = new double[] { statisticService.GetTotalOrderedBooks() }, Name = "Sold books" },
                 }
             };
             this.Controls.Add(this.pieChart);
@@ -84,15 +83,15 @@ namespace DesktopApplication
         {
             this.pieChart.Series = new ISeries[]
             {
-                new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedAudiobooks() }, Name = "Sold audiobooks" },
-                new PieSeries<double> { Values = new double[] { orderManager.GetTotalOrderedBooks() }, Name = "Sold books" },
+                new PieSeries<double> { Values = new double[] { statisticService.GetTotalOrderedAudiobooks() }, Name = "Sold audiobooks" },
+                new PieSeries<double> { Values = new double[] { statisticService.GetTotalOrderedBooks() }, Name = "Sold books" },
             };
             LoadBarChartData();
         }
         private void LoadBarChartData()
         {
-            var bookChartData = ProductManager.GetBooksChartData();
-            var audiobookChartData = ProductManager.GetAudiobooksChartData();
+            var bookChartData = statisticService.GetTop5PopularBooksAndSoldCount();
+            var audiobookChartData = statisticService.GetTop5PopularAudioBooksAndSoldCount();
 
             // Prepare data for books bar chart
             this.booksBarChart.Series = new ISeries[]

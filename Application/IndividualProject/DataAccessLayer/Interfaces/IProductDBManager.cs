@@ -21,8 +21,6 @@ namespace DataAccessLayer.Interfaces
         List<Product> GetProductsByGenre(string genre);
         List<Product> GetTop5PopularBooks();
         List<Product> GetTop5PopularAudioBooks();
-        Dictionary<Product, int> GetTop5PopularBooksAndSoldCount();
-        Dictionary<Product, int> GetTop5PopularAudioBooksAndSoldCount();
         List<Product> GetProductsWithPagination(int pageNumber, int pageSize);
 
     }
