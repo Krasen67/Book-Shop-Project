@@ -47,7 +47,7 @@ namespace WebApplication.Pages
 
             User currentUser=userManager.GetUserById(userID);
 
-            Product product=productManager.GetProductById(userID);
+            Product product=productManager.GetProductById(id);
 
             _cartManager.DeleteProductFromCart(currentUser, product);
 

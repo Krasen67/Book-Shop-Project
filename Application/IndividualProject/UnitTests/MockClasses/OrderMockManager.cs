@@ -24,39 +24,6 @@ namespace UnitTests.MockClasses
             }
             return ordersResult;
         }
-
-        public int GetTotalOrderedAudiobooks()
-        {
-            int audiobookCount = 0;
-            foreach (Order order in orders)
-            {
-                foreach (CartItem cartItem in order.GetItemsInOrder())
-                {
-                    if(cartItem.GetProduct() is AudioBook)
-                    {
-                        audiobookCount++;
-                    }
-                }
-            }
-            return audiobookCount;
-        }
-
-        public int GetTotalOrderedBooks()
-        {
-            int bookCount = 0;
-            foreach (Order order in orders)
-            {
-                foreach (CartItem cartItem in order.GetItemsInOrder())
-                {
-                    if (cartItem.GetProduct() is Book)
-                    {
-                        bookCount++;
-                    }
-                }
-            }
-            return bookCount;
-        }
-
         public void InsertOrder(Order order)
         {
             orders.Add(order);
