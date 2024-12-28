@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using EntityClassesLayer;
+using EntityClassesLayer.Exceptions;
 using LogicLayer.Managers;
 
 namespace DesktopApplication
@@ -30,29 +31,43 @@ namespace DesktopApplication
 
         private void confirmBTN_Click(object sender, EventArgs e)
         {
-            string title = titleTXT.Text;
-            string author = authorTXT.Text;
-            decimal price = decimal.Parse(priceTXT.Text);
-            int quantity = (int)quantityNUD.Value;
-            string cover = coverCBX.Text;
-            int pages = (int)pagesNUD.Value;
-            string description = descriptionTXT.Text;
-            string genre = genreCBX.Text;
-            string availability = availabilityCBX.Text;
-
-
-            if (!string.IsNullOrEmpty(imgFilePath))
+            try
             {
-                Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity, imgFilePath);
+                string title = titleTXT.Text;
+                string author = authorTXT.Text;
+                int quantity = (int)quantityNUD.Value;
+                string cover = coverCBX.Text;
+                int pages = (int)pagesNUD.Value;
+                string description = descriptionTXT.Text;
+                string genre = genreCBX.Text;
+                string availability = availabilityCBX.Text;
 
-                productManager.EditProduct(book1);
-                this.Close();
+                decimal price;
+                if (!decimal.TryParse(priceTXT.Text, out price))
+                {
+                    MessageBox.Show("Please enter a valid price.");
+                    return;
+                }
+
+                if (!string.IsNullOrEmpty(imgFilePath))
+                {
+                    Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity, imgFilePath);
+
+                    book1.CheckProperties(title, author, description, availability, price, genre, quantity);
+
+                    productManager.EditProduct(book1);
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please select an image.");
+                }
             }
-            else
+            catch (InvalidPropertiesException ex)
             {
-                MessageBox.Show("Please select an image.");
+                MessageBox.Show(ex.Message);
             }
-        }
+        }           
 
         private void EditBook_Load(object sender, EventArgs e)
         {
@@ -61,6 +76,7 @@ namespace DesktopApplication
             if (File.Exists(fullImagePath))
             {
                 imagePicBox.Image = Image.FromFile(fullImagePath);
+                imgFilePath = book.GetImageFilePath();
             }
             else
             {
@@ -87,22 +103,29 @@ namespace DesktopApplication
             {
                 imgFilePath = openFileDialog.FileName;
 
-                imagePicBox.Image = Image.FromFile(imgFilePath);
-                imagePicBox.SizeMode = PictureBoxSizeMode.Zoom;
+                // Load the image into a MemoryStream to prevent file locking
+                using (var stream = new MemoryStream(File.ReadAllBytes(imgFilePath)))
+                {
+                    imagePicBox.Image = Image.FromStream(stream);
+                    imagePicBox.SizeMode = PictureBoxSizeMode.Zoom;
+                }
 
                 string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", "Images");
                 Directory.CreateDirectory(imagesFolder); // Ensure the folder exists
 
                 string fileName = Path.GetFileName(imgFilePath);
                 string destinationPath = Path.Combine(imagesFolder, fileName);
-                File.Copy(imgFilePath, destinationPath, true);  // Copy file to wwwroot/Images folder
+
+                // Copy the file to wwwroot/Images folder
+                //File.Copy(imgFilePath, destinationPath, true);
 
                 // Set the relative path for the image
                 string relativePath = $"/Images/{fileName}";
 
-                // Store the relative path in the imgFilePath (for later use when creating the book)
+                // Store the relative path in imgFilePath for later use
                 this.imgFilePath = relativePath;
             }
         }
+
     }
 }

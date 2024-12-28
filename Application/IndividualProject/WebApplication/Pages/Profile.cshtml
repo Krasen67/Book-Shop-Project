@@ -21,15 +21,15 @@
     <p id="profileTXT">Welcome to your profile page.</p>
     <form method="post">
     <div class="mb-3">
-        <label for="username" class="form-label text-left">Username:</label>
+        <label for="username" name="username" class="form-label text-left">Username:</label>
         <input asp-for=currentUser.username type="text" class="form-control" id="username" aria-describedby="usernameHelp">
     </div>
     <div class="mb-3">
-        <label for="email" class="form-label text-left">Email address:</label>
+        <label for="email" name="email" class="form-label text-left">Email address:</label>
         <input asp-for=currentUser.email type="email" class="form-control" id="email" aria-describedby="emailHelp">
     </div>
     <div class="mb-3">
-        <label for="address" class="form-label text-left">Address:</label>
+        <label for="address" name="address" class="form-label text-left">Address:</label>
         <input asp-for=currentUser.address type="text" class="form-control" id="address" aria-describedby="addressHelp">
     </div>
 @*     <div class="mb-3 position-relative">

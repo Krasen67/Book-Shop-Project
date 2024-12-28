@@ -45,6 +45,7 @@
             secondaryFormPanel = new Panel();
             label2 = new Label();
             label1 = new Label();
+            LogOutBTN = new FontAwesome.Sharp.IconButton();
             sideMenu.SuspendLayout();
             panelLogo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)logoBTN).BeginInit();
@@ -59,6 +60,7 @@
             // sideMenu
             // 
             sideMenu.BackColor = Color.FromArgb(92, 75, 153);
+            sideMenu.Controls.Add(LogOutBTN);
             sideMenu.Controls.Add(userBTN);
             sideMenu.Controls.Add(statisticsBTN);
             sideMenu.Controls.Add(bookBTN);
@@ -285,6 +287,28 @@
             label1.TabIndex = 0;
             label1.Text = "Welcome to Bookheaven!";
             // 
+            // LogOutBTN
+            // 
+            LogOutBTN.Dock = DockStyle.Bottom;
+            LogOutBTN.FlatAppearance.BorderSize = 0;
+            LogOutBTN.FlatStyle = FlatStyle.Flat;
+            LogOutBTN.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            LogOutBTN.ForeColor = Color.Gainsboro;
+            LogOutBTN.IconChar = FontAwesome.Sharp.IconChar.DoorOpen;
+            LogOutBTN.IconColor = Color.Gainsboro;
+            LogOutBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            LogOutBTN.ImageAlign = ContentAlignment.MiddleLeft;
+            LogOutBTN.Location = new Point(0, 558);
+            LogOutBTN.Name = "LogOutBTN";
+            LogOutBTN.Padding = new Padding(10, 0, 10, 0);
+            LogOutBTN.Size = new Size(250, 77);
+            LogOutBTN.TabIndex = 4;
+            LogOutBTN.Text = "Log out";
+            LogOutBTN.TextAlign = ContentAlignment.MiddleLeft;
+            LogOutBTN.TextImageRelation = TextImageRelation.ImageBeforeText;
+            LogOutBTN.UseVisualStyleBackColor = true;
+            LogOutBTN.Click += LogOutBTN_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -329,5 +353,6 @@
         private FontAwesome.Sharp.IconButton userBTN;
         private Label label1;
         private Label label2;
+        private FontAwesome.Sharp.IconButton LogOutBTN;
     }
 }

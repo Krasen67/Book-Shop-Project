@@ -21,7 +21,8 @@ namespace DataAccessLayer
 
                     // Insert the user details
                     string query = @"INSERT INTO [user] (username, email, password)
-                             VALUES (@username, @Email, @Password);";
+                             VALUES (@username, @Email, @Password);
+                             SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -31,13 +32,15 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@Password", user.GetPassword());
 
                         // Execute the query and get the inserted user's ID
-                       command.ExecuteScalar();
+                        int userId = (int)command.ExecuteScalar();
+
+                        User user1 = new User(userId, user.GetUsername(), user.GetEmail(), user.GetPassword(), null);
+                        InsertInCustomerTable(user1);
                     }
                 }
             }
             catch (Exception ex)
             {
-
             }
         }
         public User GetUserByUsername(string username)
@@ -170,7 +173,14 @@ namespace DataAccessLayer
                         // Add parameters to prevent SQL injection
                         command.Parameters.AddWithValue("@NewUsername", user.GetUsername());
                         command.Parameters.AddWithValue("@NewEmail", user.GetEmail());
-                        command.Parameters.AddWithValue("@NewAddress",user.GetAddress());
+                        if (user.GetAddress() == null)
+                        {
+                            command.Parameters.AddWithValue("@NewAddress", DBNull.Value);
+                        }
+                        else
+                        {
+                            command.Parameters.AddWithValue("@NewAddress", user.GetAddress());
+                        }
                         command.Parameters.AddWithValue("@UserId", user.getId());
 
                         // Execute the update query
