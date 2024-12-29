@@ -726,14 +726,12 @@ namespace DataAccessLayer
                     Product product = null;
 
                     // Retrieve product details
-                    string query = @"SELECT id,title, author, description, availability, price, genre, quantity,image,status, 
+                    string query = @"SELECT id,title, author, description, availability, price, genre, quantity,image,status
                              FROM product 
-                             WHERE id = @productId;";
+                             WHERE id = @productId";
 
                     using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
-                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
-
                         command.Parameters.AddWithValue("@productId", productId);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {

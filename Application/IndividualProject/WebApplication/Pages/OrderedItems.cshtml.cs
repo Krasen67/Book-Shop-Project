@@ -50,7 +50,13 @@ namespace WebApplication.Pages
                 int userID = int.Parse(userIdClaim);
                 
                 User currentUser=_userManager.GetUserById(userID);
-                _userManager.InsertUserAddress(currentUser);
+            if (string.IsNullOrEmpty(address))
+            {
+                ViewData["BackendError"] = "You cant order without an address!";
+                return Page();
+            }
+
+            _userManager.InsertUserAddress(currentUser);
 
                 Order order = new Order(currentUser, CartItems, address,DateTime.Now);
 
@@ -106,7 +112,7 @@ namespace WebApplication.Pages
 
             User user=_userManager.GetUserById(userID);
 
-            if (user.GetAddress() == null)
+            if (string.IsNullOrEmpty(user.GetAddress()))
             {
                 ViewData["BackendError"] = "Enter an address for the delivery.";
                 return Page();
