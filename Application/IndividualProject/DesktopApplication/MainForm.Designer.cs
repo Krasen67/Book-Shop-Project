@@ -78,7 +78,7 @@
             LogOutBTN.FlatStyle = FlatStyle.Flat;
             LogOutBTN.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
             LogOutBTN.ForeColor = Color.Gainsboro;
-            LogOutBTN.IconChar = FontAwesome.Sharp.IconChar.User;
+            LogOutBTN.IconChar = FontAwesome.Sharp.IconChar.DoorOpen;
             LogOutBTN.IconColor = Color.Gainsboro;
             LogOutBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
             LogOutBTN.ImageAlign = ContentAlignment.MiddleLeft;
