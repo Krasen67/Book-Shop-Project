@@ -41,7 +41,7 @@ namespace EntityClassesLayer
             base.CheckProperties(title, author, description, availbility, price, genre, quantity);
             if (pages <= 0)
             {
-                throw new InvalidPropertiesException("Pages cant be less or equal to zero");
+                throw new InvalidPropertiesException("Pages cant be less or equal to 0");
             }
             if (string.IsNullOrEmpty(cover.ToString()))
             {

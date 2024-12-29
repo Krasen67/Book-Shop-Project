@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
+using EntityClassesLayer.Exceptions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +32,7 @@ namespace LogicLayer.Managers
         }
         public void InsertUserAddress(User user)
         {
-            _userDBManager.InsertUserAddress(user);
+                _userDBManager.InsertUserAddress(user);
         }
         public void UpdateUserDetails(User user)
         {
@@ -51,7 +52,14 @@ namespace LogicLayer.Managers
         }
         public void InsertInAdminTable(User user)
         {
-            _userDBManager.InsertInAdminTable(user);
+            if (IsUserAdmin(user) == false)
+            {
+                _userDBManager.InsertInAdminTable(user);
+            }
+            else
+            {
+                throw new UserExceptions("User is already an admin!");
+            }
         }
         public void RemoveFromAdminTable(User user)
         {
@@ -59,7 +67,14 @@ namespace LogicLayer.Managers
         }
         public void InsertInCustomerTable(User user)
         {
-            _userDBManager.InsertInCustomerTable(user);
+            if (IsUserAdmin(user) == true)
+            {
+                _userDBManager.InsertInCustomerTable(user);
+            }
+            else
+            {
+                throw new UserExceptions("User is already a customer!");
+            }
         }
         public void RemoveFromCustomerTable(User user)
         {

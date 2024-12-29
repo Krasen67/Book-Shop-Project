@@ -32,6 +32,10 @@ namespace EntityClassesLayer
             {
                 throw new InvalidPropertiesException("Duration must be a positive value.");
             }
+            else if (string.IsNullOrEmpty(ShowTimeSpanAsHoursAndMinutes(duration)))
+            {
+                throw new InvalidPropertiesException("Duration must be a positive value.");
+            }
         }
 
         public string ShowTimeSpanAsHoursAndMinutes(TimeSpan duration)

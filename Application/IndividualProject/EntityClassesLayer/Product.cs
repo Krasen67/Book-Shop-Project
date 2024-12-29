@@ -130,7 +130,11 @@ namespace EntityClassesLayer
             }
             if (quantity <= 0)
             {
-                throw new InvalidPropertiesException("Quantity cant be less or equa to 0");
+                throw new InvalidPropertiesException("Quantity cant be less or equal to 0");
+            }
+            else if (string.IsNullOrEmpty(quantity.ToString()))
+            {
+                throw new InvalidPropertiesException("Quantity cant be empty");
             }
         }
 
