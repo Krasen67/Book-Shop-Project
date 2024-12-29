@@ -64,7 +64,7 @@ namespace WebApplication.Pages
                 if (isUsernameChanged || isAdressChanged || isEmailChanged)
                 {
                     
-                    User user = new User(userID, currentUser.username, currentUser.email, currentUserDetails.GetPassword(), currentUser.address);
+                    User user = new User(userID, currentUser.username, currentUser.email, currentUserDetails.GetPassword(), currentUser.address,"Active");
                     _userManager.UpdateUserDetails(user);
                     ViewData["SuccessMessage"] = "Credentials changed successfully!";
                     return Page();
