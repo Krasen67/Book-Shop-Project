@@ -71,7 +71,7 @@ namespace LogicLayer.Algorithm
         }
 
         //Product Managment
-        private HashSet<Product> CurrentUserOrderedProducts(int userId)
+        private HashSet<Product> CurrentUserOrderedProducts()
         {
             List<Order> currentUserOrders = orderManager.GetOrdersByUserId(currentUser);
             HashSet<Product> currentUserOrderedProduct = new HashSet<Product>();
@@ -80,7 +80,7 @@ namespace LogicLayer.Algorithm
 
             return currentUserOrderedProduct;
         }
-        private HashSet<Product> OtherUsersOrderedProducts(int userId)
+        private HashSet<Product> OtherUsersOrderedProducts()
         {
             List<Order> otherUsersOrders = GetAllOtherOrders(GetAllOtherUsers());
             HashSet<Product> otherUsersOrderedProducts = new HashSet<Product>();
@@ -107,8 +107,8 @@ namespace LogicLayer.Algorithm
             List<Order> currentUserOrders = GetCurrentUserOrders(currentUser.getId());
             if (currentUserOrders.Count > 0)
             {
-                HashSet<Product> currentUserOrderedProduct = CurrentUserOrderedProducts(currentUser.getId());
-                HashSet<Product> allOtherUsersOrderedProduct = OtherUsersOrderedProducts(currentUser.getId());
+                HashSet<Product> currentUserOrderedProduct = CurrentUserOrderedProducts();
+                HashSet<Product> allOtherUsersOrderedProduct = OtherUsersOrderedProducts();
 
                 allOtherUsersOrderedProduct.ExceptWith(currentUserOrderedProduct);
 

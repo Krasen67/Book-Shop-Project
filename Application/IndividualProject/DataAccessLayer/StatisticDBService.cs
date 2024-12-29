@@ -18,18 +18,19 @@ namespace DataAccessLayer
             using (SqlConnection con = new SqlConnection(Helper.CnnVal("Database")))
             {
                 string query = @"
-            SELECT p.id, p.title, p.author, p.description, p.availability, 
-                   p.price, p.genre, p.quantity,p.status, 
-                   SUM(op.quantity) AS total_sold,
-                   b.pages, b.cover
-            FROM product p
-            INNER JOIN orderProduct op ON p.id = op.product_id
-            INNER JOIN book b ON b.book_id = p.id
-            GROUP BY p.id, p.title, p.author, p.description, 
-                     p.availability, p.price, p.genre, p.quantity,p.status, 
-                     b.pages, b.cover
-            ORDER BY total_sold DESC
-            OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;";
+        SELECT p.id, p.title, p.author, p.description, p.availability, 
+               p.price, p.genre, p.quantity, p.status, 
+               SUM(op.quantity) AS total_sold,
+               b.pages, b.cover
+        FROM product p
+        INNER JOIN orderProduct op ON p.id = op.product_id
+        INNER JOIN book b ON b.book_id = p.id
+        WHERE p.status = 'Active'
+        GROUP BY p.id, p.title, p.author, p.description, 
+                 p.availability, p.price, p.genre, p.quantity, p.status, 
+                 b.pages, b.cover
+        ORDER BY total_sold DESC
+        OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;";
 
                 con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, con))
@@ -59,6 +60,7 @@ namespace DataAccessLayer
 
             return bookSales;
         }
+
         public Dictionary<Product, int> GetTop5PopularAudioBooksAndSoldCount()
         {
             Dictionary<Product, int> audioBookSales = new Dictionary<Product, int>();
@@ -66,18 +68,19 @@ namespace DataAccessLayer
             using (SqlConnection con = new SqlConnection(Helper.CnnVal("Database")))
             {
                 string query = @"
-                SELECT p.id, p.title, p.author, p.description, p.availability, 
-                       p.price, p.genre, p.quantity,p.status, 
-                       SUM(op.quantity) AS total_sold,
-                       AB.narrator, AB.duration
-                FROM product p
-                INNER JOIN orderProduct op ON p.id = op.product_id
-                INNER JOIN audioBook AB ON AB.audioBook_id = p.id
-                GROUP BY p.id, p.title, p.author, p.description, 
-                         p.availability, p.price, p.genre, p.quantity,p.status, 
-                         AB.narrator, AB.duration
-                ORDER BY total_sold DESC
-                OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;";
+        SELECT p.id, p.title, p.author, p.description, p.availability, 
+               p.price, p.genre, p.quantity, p.status, 
+               SUM(op.quantity) AS total_sold,
+               AB.narrator, AB.duration
+        FROM product p
+        INNER JOIN orderProduct op ON p.id = op.product_id
+        INNER JOIN audioBook AB ON AB.audioBook_id = p.id
+        WHERE p.status = 'Active'
+        GROUP BY p.id, p.title, p.author, p.description, 
+                 p.availability, p.price, p.genre, p.quantity, p.status, 
+                 AB.narrator, AB.duration
+        ORDER BY total_sold DESC
+        OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;";
 
                 con.Open();
                 using (SqlCommand cmd = new SqlCommand(query, con))
@@ -108,6 +111,7 @@ namespace DataAccessLayer
 
             return audioBookSales;
         }
+
         public int GetTotalOrderedBooks()
         {
             string query = @"

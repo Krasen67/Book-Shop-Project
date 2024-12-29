@@ -143,7 +143,8 @@ namespace DataAccessLayer
                         p.price, 
                         p.genre, 
                         p.quantity AS productQuantity,
-                        p.image
+                        p.image,
+                        p.status
                     FROM 
                         orderProduct op
                     INNER JOIN 
@@ -170,9 +171,10 @@ namespace DataAccessLayer
                                 decimal price = reader.GetDecimal(6);
                                 string genre = reader.GetString(7);
                                 int productQuantity = reader.GetInt32(8);
-                                string image=reader.GetString(9);   
+                                string image=reader.GetString(9);
+                                string status=reader.GetString(10);
 
-                                Product product = new Product(productId, title, author, description, availability, price, genre, quantity,image);
+                                Product product = new Product(productId, title, author, description, availability, price, genre, quantity,image,status);
                                 CartItem cartItem = new CartItem(product, quantity);
                                 cartItems.Add(cartItem);
                             }
