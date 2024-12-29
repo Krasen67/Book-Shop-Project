@@ -174,7 +174,14 @@ namespace DataAccessLayer
                         // Add parameters to prevent SQL injection
                         command.Parameters.AddWithValue("@NewUsername", user.GetUsername());
                         command.Parameters.AddWithValue("@NewEmail", user.GetEmail());
-                        command.Parameters.AddWithValue("@NewAddress",user.GetAddress());
+                        if (user.GetAddress() == null)
+                        {
+                            command.Parameters.AddWithValue("@NewAddress", DBNull.Value);
+                        }
+                        else
+                        {
+                            command.Parameters.AddWithValue("@NewAddress", user.GetAddress());
+                        }
                         command.Parameters.AddWithValue("@UserId", user.getId());
 
                         // Execute the update query
