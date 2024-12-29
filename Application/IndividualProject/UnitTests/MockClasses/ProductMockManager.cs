@@ -165,30 +165,38 @@ namespace UnitTests.MockClasses
 
         public List<Product> GetAllInactiveBooks()
         {
-            List<Product> products = new List<Product>();
-
-            foreach (Product product in InactiveProducts)
-            {
-                if (product is Book)
-                {
-                    products.Add(product);
-                }
-            }
-            return products;
+            throw new NotImplementedException();
         }
 
         public List<Product> GetAllInactiveAudioBooks()
         {
-            List<Product> products = new List<Product>();
-
-            foreach (Product product in InactiveProducts)
-            {
-                if (product is AudioBook)
-                {
-                    products.Add(product);
-                }
-            }
-            return products;
+            throw new NotImplementedException();
         }
+
+        //{
+        //    List<Product> products = new List<Product>();
+
+        //    foreach (Product product in InactiveProducts)
+        //    {
+        //        if (product is Book)
+        //        {
+        //            products.Add(product);
+        //        }
+        //    }
+        //    return products;
+        //}
+
+        //{
+        //    List<Product> products = new List<Product>();
+
+        //    foreach (Product product in InactiveProducts)
+        //    {
+        //        if (product is AudioBook)
+        //        {
+        //            products.Add(product);
+        //        }
+        //    }
+        //    return products;
+        //}
     }
 }

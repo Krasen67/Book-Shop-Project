@@ -162,5 +162,11 @@ namespace DesktopApplication
             ActivateButton(sender, System.Drawing.Color.FromArgb(255, 219, 195));
             OpenChildForm(new Users());
         }
+
+        private void LogOutBTN_Click(object sender, EventArgs e)
+        {
+            this.Hide();
+            new LogIn().ShowDialog();
+        }
     }
 }

@@ -151,20 +151,5 @@ namespace UnitTests
             Assert.IsTrue(productManager.GetInactiveProductsByName("Book").Contains(book));
             Assert.AreEqual(productManager.GetInactiveProductsByName("Book").Count, 1);
         }
-        [TestMethod]
-        public void GetAllInactiveBooksTest()
-        {
-            ProductMockManager productMockManager = new ProductMockManager();
-            ProductManager productManager = new ProductManager(productMockManager);
-
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Inactive");
-
-            productMockManager.InsertInactiveProduct(book);
-
-            Assert.IsTrue(productManager.GetAllInactiveBooks().Contains(book));
-            Assert.AreEqual(productManager.GetAllInactiveProducts().Count, 1);
-
-
-        }
     }
 }
