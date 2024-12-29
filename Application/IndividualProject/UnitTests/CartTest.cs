@@ -18,9 +18,9 @@ namespace UnitTests
             CartMock cartMockClass = new CartMock();
             Cart cart=new Cart(cartMockClass);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN","Active");
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
+            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
 
             CartItem cartItem = new CartItem(book, 30);
 
@@ -34,9 +34,9 @@ namespace UnitTests
             CartMock cartMockClass = new CartMock();
             Cart cart = new Cart(cartMockClass);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
+            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
 
             CartItem cartItem = new CartItem(book, 30);
 
@@ -50,9 +50,9 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMock());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
+            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
 
             CartItem CartItem = new CartItem(book, 30);
 
@@ -68,9 +68,9 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMock());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3);
+            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
 
             CartItem cartItem = new CartItem(book, 30);
 

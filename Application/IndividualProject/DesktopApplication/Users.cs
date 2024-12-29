@@ -70,7 +70,7 @@ namespace DesktopApplication
             userTable.Rows.Clear();
             foreach (User user in userManager.GetAllActiveUsers())
             {
-                int rowIndex = userTable.Rows.Add(new object[] { user.getId(), user.GetUsername(), user.GetEmail() });
+                int rowIndex = userTable.Rows.Add(new object[] { user.getId(), user.GetUsername(), user.GetEmail(),user.GetStatus() });
 
                 if (userManager.IsUserAdmin(user))
                 {
@@ -90,7 +90,7 @@ namespace DesktopApplication
                 userTable.Rows.Clear();
                 foreach (User user in userManager.GetAllInactiveUsers())
                 {
-                    int rowIndex = userTable.Rows.Add(new object[] { user.getId(), user.GetUsername(), user.GetEmail() });
+                    int rowIndex = userTable.Rows.Add(new object[] { user.getId(), user.GetUsername(), user.GetEmail(),user.GetStatus() });
 
                     if (userManager.IsUserAdmin(user))
                     {

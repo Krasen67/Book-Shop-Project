@@ -18,9 +18,9 @@ namespace UnitTests
             CredentialMockService credential = new CredentialMockService();
             CredentialService credentialService = new CredentialService(credential);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
-            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
 
             credential.AddUser(user);
@@ -35,9 +35,9 @@ namespace UnitTests
             CredentialMockService credential = new CredentialMockService();
             CredentialService credentialService = new CredentialService(credential);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
-            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
 
             credential.AddUser(user);
@@ -52,9 +52,9 @@ namespace UnitTests
             CredentialMockService credential = new CredentialMockService();
             CredentialService credentialService = new CredentialService(credential);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
-            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
 
             credential.AddUser(user);

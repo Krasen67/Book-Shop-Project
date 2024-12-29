@@ -12,6 +12,7 @@ namespace UnitTests.MockClasses
     public class UserMockManager : IUserDBManager
     {
         private List<User> _users = new List<User>();
+        private List<User> InactiveUsers = new List<User>();
         private List<User> admins = new List<User>();
         private List<User> customers = new List<User>();
         public List<User> GetAllUsers()
@@ -47,6 +48,10 @@ namespace UnitTests.MockClasses
         {
             _users.Add(user);
         }
+        public void InsertInactiveUser(User user)
+        {
+            InactiveUsers.Add(user);
+        }
 
         public void InsertUserAddress(User user)
         {
@@ -55,7 +60,7 @@ namespace UnitTests.MockClasses
                 if (user1.getId() == user.getId())
                 {
                     _users.Remove(user1);
-                    User userWithUpdatedAddress = new User(user1.getId(), user1.GetUsername(), user1.GetEmail(), user1.GetPassword(), user.GetAddress());
+                    User userWithUpdatedAddress = new User(user1.getId(), user1.GetUsername(), user1.GetEmail(), user1.GetPassword(), user.GetAddress(),user1.GetStatus());
                     _users.Add(userWithUpdatedAddress);
                     break;
                 }
@@ -87,7 +92,7 @@ namespace UnitTests.MockClasses
                 if (user.getId() == user1.getId())
                 {
                     _users.Remove(user1);
-                    User editedUser = new User(user.getId(), user.GetUsername(), user.GetEmail(), user.GetPassword(), user.GetAddress());
+                    User editedUser = new User(user.getId(), user.GetUsername(), user.GetEmail(), user.GetPassword(), user.GetAddress(), user.GetStatus());
                     _users.Add(editedUser);
                     break;
                 }
@@ -124,7 +129,17 @@ namespace UnitTests.MockClasses
 
         public void DeleteUser(User user)
         {
-            _users.Remove(user);
+            user.MakeInactive();
+        }
+
+        public List<User> GetAllActiveUsers()
+        {
+            return _users;
+        }
+
+        public List<User> GetAllInactiveUsers()
+        {
+            return InactiveUsers;
         }
     }
 }

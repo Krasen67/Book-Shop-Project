@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 using System.Xml;
 
 
@@ -33,10 +34,7 @@ namespace DesktopApplication
         private void BookList_Load(object sender, EventArgs e)
         {
             productTable.Rows.Clear();
-            foreach (Product product in productManager.GetAllActiveProducts())
-            {
-                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
-            }
+            DisplayProducts(productManager.GetAllActiveProducts());
         }
 
         private void productTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -87,14 +85,14 @@ namespace DesktopApplication
             productTable.Rows.Clear();
 
             string title = searchTXT.Text;
-
-            List<Product> searchedProducts = productManager.GetProductsByName(title);
-
-            foreach (Product product in searchedProducts)
+            if (InactiveBooksCB.Checked)
             {
-                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+                DisplayProducts(productManager.GetInactiveProductsByName(title));
             }
-
+            else
+            {
+                DisplayProducts(productManager.GetProductsByName(title));
+            }
             searchTXT.Clear();
         }
 
@@ -102,12 +100,16 @@ namespace DesktopApplication
         {
             productTable.Rows.Clear();
             string filter = filterCBX.Text;
-            productManager.GetProductsByFilter(filter);
 
-            foreach (Product product in productManager.GetProductsByFilter(filter))
+            if (InactiveBooksCB.Checked) 
             {
-                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+                DisplayProducts(productManager.GetInactiveProductsByFilter(filter));
             }
+            else
+            {
+                DisplayProducts(productManager.GetProductsByFilter(filter));
+            }
+
         }
 
         private void InactiveBooksCB_CheckedChanged(object sender, EventArgs e)
@@ -115,14 +117,19 @@ namespace DesktopApplication
             if (InactiveBooksCB.Checked)
             {
                 productTable.Rows.Clear();
-                foreach (Product product in productManager.GetAllInactiveProducts())
-                {
-                    productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
-                }
+                DisplayProducts(productManager.GetAllInactiveProducts());
             }
             else
             {
                 BookList_Load(sender,e);
+            }
+        }
+        private void DisplayProducts(List<Product> products)
+        {
+            productTable.Rows.Clear();
+            foreach (Product product in products)
+            {
+                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor(), product.GetStatus() });
             }
         }
     }

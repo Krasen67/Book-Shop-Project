@@ -40,6 +40,10 @@ namespace LogicLayer.Managers
         {
             return _dbManager.GetProductByName(searchText);
         }
+        public List<Product> GetInactiveProductsByName(string name)
+        {
+            return _dbManager.GetInactiveProductsByName(name);
+        }
         public List<Product> GetProductsByFilter(string filter)
         {
             if (filter == "Book")
@@ -49,6 +53,18 @@ namespace LogicLayer.Managers
             else if (filter == "Audiobook")
             {
                 return _dbManager.GetAllAudioBooks();
+            }
+            return null;
+        }
+        public List<Product> GetInactiveProductsByFilter(string filter)
+        {
+            if (filter == "Book")
+            {
+                return _dbManager.GetAllInactiveBooks();
+            }
+            else if (filter == "Audiobook")
+            {
+                return _dbManager.GetAllInactiveAudioBooks();
             }
             return null;
         }

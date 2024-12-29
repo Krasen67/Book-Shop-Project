@@ -32,11 +32,6 @@
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             panel1 = new Panel();
             productTable = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FirstName = new DataGridViewTextBoxColumn();
-            LastName = new DataGridViewTextBoxColumn();
-            Info = new DataGridViewButtonColumn();
-            Delete = new DataGridViewButtonColumn();
             searchTXT = new TextBox();
             searchBTN = new Button();
             filterCBX = new ComboBox();
@@ -44,6 +39,12 @@
             addProductBTN = new Button();
             filterBTN = new Button();
             InactiveBooksCB = new CheckBox();
+            Username = new DataGridViewTextBoxColumn();
+            FirstName = new DataGridViewTextBoxColumn();
+            LastName = new DataGridViewTextBoxColumn();
+            Status = new DataGridViewTextBoxColumn();
+            Info = new DataGridViewButtonColumn();
+            Delete = new DataGridViewButtonColumn();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)productTable).BeginInit();
             SuspendLayout();
@@ -73,7 +74,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             productTable.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             productTable.ColumnHeadersHeight = 35;
-            productTable.Columns.AddRange(new DataGridViewColumn[] { Username, FirstName, LastName, Info, Delete });
+            productTable.Columns.AddRange(new DataGridViewColumn[] { Username, FirstName, LastName, Status, Info, Delete });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle2.BackColor = SystemColors.Window;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
@@ -95,58 +96,6 @@
             productTable.Size = new Size(1512, 690);
             productTable.TabIndex = 2;
             productTable.CellContentClick += productTable_CellContentClick;
-            // 
-            // Username
-            // 
-            Username.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            Username.FillWeight = 50F;
-            Username.HeaderText = "Id";
-            Username.MinimumWidth = 6;
-            Username.Name = "Username";
-            Username.ReadOnly = true;
-            Username.Width = 53;
-            // 
-            // FirstName
-            // 
-            FirstName.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            FirstName.FillWeight = 50F;
-            FirstName.HeaderText = "Title";
-            FirstName.MinimumWidth = 6;
-            FirstName.Name = "FirstName";
-            FirstName.ReadOnly = true;
-            FirstName.Width = 73;
-            // 
-            // LastName
-            // 
-            LastName.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-            LastName.FillWeight = 50F;
-            LastName.HeaderText = "Author";
-            LastName.MinimumWidth = 6;
-            LastName.Name = "LastName";
-            LastName.ReadOnly = true;
-            LastName.Width = 93;
-            // 
-            // Info
-            // 
-            Info.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Info.FillWeight = 50F;
-            Info.HeaderText = "More information";
-            Info.MinimumWidth = 6;
-            Info.Name = "Info";
-            Info.ReadOnly = true;
-            Info.Text = "Info";
-            Info.UseColumnTextForButtonValue = true;
-            // 
-            // Delete
-            // 
-            Delete.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Delete.FillWeight = 50F;
-            Delete.HeaderText = "Delete";
-            Delete.MinimumWidth = 6;
-            Delete.Name = "Delete";
-            Delete.ReadOnly = true;
-            Delete.Text = "Delete";
-            Delete.UseColumnTextForButtonValue = true;
             // 
             // searchTXT
             // 
@@ -228,6 +177,66 @@
             InactiveBooksCB.UseVisualStyleBackColor = true;
             InactiveBooksCB.CheckedChanged += InactiveBooksCB_CheckedChanged;
             // 
+            // Username
+            // 
+            Username.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            Username.FillWeight = 50F;
+            Username.HeaderText = "Id";
+            Username.MinimumWidth = 6;
+            Username.Name = "Username";
+            Username.ReadOnly = true;
+            Username.Width = 53;
+            // 
+            // FirstName
+            // 
+            FirstName.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            FirstName.FillWeight = 50F;
+            FirstName.HeaderText = "Title";
+            FirstName.MinimumWidth = 6;
+            FirstName.Name = "FirstName";
+            FirstName.ReadOnly = true;
+            FirstName.Width = 73;
+            // 
+            // LastName
+            // 
+            LastName.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
+            LastName.FillWeight = 50F;
+            LastName.HeaderText = "Author";
+            LastName.MinimumWidth = 6;
+            LastName.Name = "LastName";
+            LastName.ReadOnly = true;
+            LastName.Width = 93;
+            // 
+            // Status
+            // 
+            Status.HeaderText = "Status";
+            Status.MinimumWidth = 6;
+            Status.Name = "Status";
+            Status.ReadOnly = true;
+            Status.Width = 125;
+            // 
+            // Info
+            // 
+            Info.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Info.FillWeight = 50F;
+            Info.HeaderText = "More information";
+            Info.MinimumWidth = 6;
+            Info.Name = "Info";
+            Info.ReadOnly = true;
+            Info.Text = "Info";
+            Info.UseColumnTextForButtonValue = true;
+            // 
+            // Delete
+            // 
+            Delete.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Delete.FillWeight = 50F;
+            Delete.HeaderText = "Delete";
+            Delete.MinimumWidth = 6;
+            Delete.Name = "Delete";
+            Delete.ReadOnly = true;
+            Delete.Text = "Delete";
+            Delete.UseColumnTextForButtonValue = true;
+            // 
             // BookList
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -260,12 +269,13 @@
         private ComboBox filterCBX;
         private Label label1;
         private Button addProductBTN;
+        private Button filterBTN;
+        private CheckBox InactiveBooksCB;
         private DataGridViewTextBoxColumn Username;
         private DataGridViewTextBoxColumn FirstName;
         private DataGridViewTextBoxColumn LastName;
+        private DataGridViewTextBoxColumn Status;
         private DataGridViewButtonColumn Info;
         private DataGridViewButtonColumn Delete;
-        private Button filterBTN;
-        private CheckBox InactiveBooksCB;
     }
 }

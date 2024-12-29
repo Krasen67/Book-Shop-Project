@@ -21,20 +21,20 @@ namespace UnitTests
             OrderManager orderManager = new OrderManager(new OrderMockManager());
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
-            User user2 = new User(2, "Krasen2", "krasen2@gmail.com", "123", "5653EN");
-            User user3 = new User(3, "Krasen3", "krasen3@gmail.com", "123", "5653EN");
-            User user4 = new User(4, "Krasen4", "krasen4@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user2 = new User(2, "Krasen2", "krasen2@gmail.com", "123", "5653EN", "Active");
+            User user3 = new User(3, "Krasen3", "krasen3@gmail.com", "123", "5653EN", "Active");
+            User user4 = new User(4, "Krasen4", "krasen4@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertUser(user);
             userManager.InsertUser(user2);
             userManager.InsertUser(user3);
             userManager.InsertUser(user4);
 
-            Product product = new Product(1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3);
-            Product product2 = new Product(2, "Book2", "Krasen", "a", "In_stock", 1000, "Horror", 3);
-            Product product3 = new Product(3, "Book3", "Krasen", "a", "In_stock", 1000, "Horror", 3);
-            Product product4 = new Product(4, "Book4", "Krasen", "a", "In_stock", 1000, "Horror", 3);
+            Product product = new Product(1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Active");
+            Product product2 = new Product(2, "Book2", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Active");
+            Product product3 = new Product(3, "Book3", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Active");
+            Product product4 = new Product(4, "Book4", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Active");
 
             List<CartItem> cartItems = new List<CartItem>();
             CartItem cartItem = new CartItem(product, 1);
@@ -83,7 +83,7 @@ namespace UnitTests
             OrderManager orderManager = new OrderManager(new OrderMockManager());
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             RecommendationAlgorithm recommendationAlgorithm = new RecommendationAlgorithm(orderManager, userManager, user, productManager);
 

@@ -308,13 +308,21 @@ namespace DataAccessLayer
 
                 try
                 {
-                    string query = @"UPDATE product SET status = @Status WHERE id = @ProductID;";
-
-                    using(SqlCommand command = new SqlCommand(query, connection, transaction))
+                    // Update the product status to Inactive
+                    string updateProductQuery = @"UPDATE product SET status = @Status WHERE id = @ProductID;";
+                    using (SqlCommand updateCommand = new SqlCommand(updateProductQuery, connection, transaction))
                     {
-                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
-                        command.Parameters.AddWithValue("@ProductID", product.GetId());
-                        command.ExecuteNonQuery();
+                        updateCommand.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
+                        updateCommand.Parameters.AddWithValue("@ProductID", product.GetId());
+                        updateCommand.ExecuteNonQuery();
+                    }
+
+                    // Delete the product from the cartProduct table
+                    string deleteCartProductQuery = @"DELETE FROM cartProduct WHERE product_id = @ProductID;";
+                    using (SqlCommand deleteCommand = new SqlCommand(deleteCartProductQuery, connection, transaction))
+                    {
+                        deleteCommand.Parameters.AddWithValue("@ProductID", product.GetId());
+                        deleteCommand.ExecuteNonQuery();
                     }
 
                     transaction.Commit();
@@ -322,30 +330,11 @@ namespace DataAccessLayer
                 catch (Exception ex)
                 {
                     transaction.Rollback();
-                    Console.WriteLine($"Error marking product as inactive: {ex.Message}");
+                    Console.WriteLine($"Error deleting product: {ex.Message}");
                 }
             }
         }
-        //private void DeleteBook(int productId, SqlConnection connection, SqlTransaction transaction)
-        //{
-        //    string query = @"DELETE FROM book WHERE book_id = @bookID;";
 
-        //    using (SqlCommand command = new SqlCommand(query, connection, transaction))
-        //    {
-        //        command.Parameters.AddWithValue("@bookID", productId);
-        //        command.ExecuteNonQuery();
-        //    }
-        //}
-        //private void DeleteAudioBook(int productId, SqlConnection connection, SqlTransaction transaction)
-        //{
-        //    string query = @"DELETE FROM audiobook WHERE audioBook_id = @audioBookID;";
-
-        //    using (SqlCommand command = new SqlCommand(query, connection, transaction))
-        //    {
-        //        command.Parameters.AddWithValue("@audioBookID", productId);
-        //        command.ExecuteNonQuery();
-        //    }
-        //}
         private bool IsBook(int productId, SqlConnection connection, SqlTransaction transaction = null)
         {
             string query = @"SELECT COUNT(*) FROM book WHERE book_id = @productID";
@@ -377,13 +366,13 @@ namespace DataAccessLayer
                 using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
                 {
                     string query = @"
-                SELECT 
-                    p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity,p.image,p.status, 
-                    b.pages, b.cover, AB.narrator, AB.duration
-                FROM product p
-                LEFT JOIN book b ON b.book_id = p.id
-                LEFT JOIN audiobook AB ON AB.audioBook_id = p.id
-                WHERE p.title LIKE @name;";
+                    SELECT 
+                        p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, p.image, p.status, 
+                        b.pages, b.cover, AB.narrator, AB.duration
+                    FROM product p
+                    LEFT JOIN book b ON b.book_id = p.id
+                    LEFT JOIN audiobook AB ON AB.audioBook_id = p.id
+                    WHERE p.title LIKE @name AND p.status = 'Active';";
 
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -439,6 +428,78 @@ namespace DataAccessLayer
 
             return products;
         }
+        public List<Product> GetInactiveProductsByName(string name)
+        {
+            List<Product> products = new List<Product>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    string query = @"
+                    SELECT 
+                        p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, p.image, p.status, 
+                        b.pages, b.cover, AB.narrator, AB.duration
+                    FROM product p
+                    LEFT JOIN book b ON b.book_id = p.id
+                    LEFT JOIN audiobook AB ON AB.audioBook_id = p.id
+                    WHERE p.title LIKE @name AND p.status = 'Inactive';";
+
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        // Use wildcards (%) to allow partial matching
+                        command.Parameters.AddWithValue("@name", "%" + name + "%");
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(reader.GetOrdinal("id"));
+                                string title = reader.GetString(reader.GetOrdinal("title"));
+                                string author = reader.GetString(reader.GetOrdinal("author"));
+                                string description = reader.GetString(reader.GetOrdinal("description"));
+                                string availability = reader.GetString(reader.GetOrdinal("availability"));
+                                decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
+                                string genre = reader.GetString(reader.GetOrdinal("genre"));
+                                int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                                string imagePath = reader.GetString(reader.GetOrdinal("image"));
+                                string status = reader.GetString(reader.GetOrdinal("status"));
+
+                                if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
+                                {
+                                    // Book-specific fields
+                                    int pages = reader.GetInt32(reader.GetOrdinal("pages"));
+                                    string cover = reader.GetString(reader.GetOrdinal("cover"));
+
+                                    // Create a Book object and add to the list
+                                    Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity, imagePath, status);
+                                    products.Add(book);
+                                }
+                                else if (!reader.IsDBNull(reader.GetOrdinal("narrator")) && !reader.IsDBNull(reader.GetOrdinal("duration")))
+                                {
+                                    // AudioBook-specific fields
+                                    string narrator = reader.GetString(reader.GetOrdinal("narrator"));
+                                    string durationStr = reader.GetString(reader.GetOrdinal("duration"));
+                                    TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
+
+                                    // Create an AudioBook object and add to the list
+                                    AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity, imagePath, status);
+                                    products.Add(audioBook);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                // Handle exception (optional logging)
+                // You might log ex.Message or other details as needed
+            }
+
+            return products;
+        }
         public List<Product> GetAllBooks()
         {
             List<Product> books = new List<Product>();
@@ -453,12 +514,12 @@ namespace DataAccessLayer
                                 b.pages, b.cover
                             FROM product p
                             LEFT JOIN book b ON b.book_id = p.id
-                            WHERE b.book_id IS NOT NULL AND p.availability = @Status;";
+                            WHERE b.book_id IS NOT NULL AND p.status = @Status;";
 
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
+                        command.Parameters.AddWithValue("@Status", Status.Active.ToString());
 
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
@@ -492,7 +553,59 @@ namespace DataAccessLayer
 
             return books;
         }
+        public List<Product> GetAllInactiveBooks()
+        {
+            List<Product> books = new List<Product>();
 
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    string query = @"
+                            SELECT 
+                                p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, p.image,p.status, 
+                                b.pages, b.cover
+                            FROM product p
+                            LEFT JOIN book b ON b.book_id = p.id
+                            WHERE b.book_id IS NOT NULL AND p.status = @Status;";
+
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(reader.GetOrdinal("id"));
+                                string title = reader.GetString(reader.GetOrdinal("title"));
+                                string author = reader.GetString(reader.GetOrdinal("author"));
+                                string description = reader.GetString(reader.GetOrdinal("description"));
+                                string availability = reader.GetString(reader.GetOrdinal("availability"));
+                                decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
+                                string genre = reader.GetString(reader.GetOrdinal("genre"));
+                                int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                                string image = reader.GetString(reader.GetOrdinal("image"));
+                                int pages = reader.GetInt32(reader.GetOrdinal("pages"));
+                                string cover = reader.GetString(reader.GetOrdinal("cover"));
+                                string status = reader.GetString(reader.GetOrdinal("status"));
+
+                                // Create a Book object and add it to the list
+                                Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity, image, status);
+                                books.Add(book);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error fetching books: {ex.Message}");
+            }
+
+            return books;
+        }
         public List<Product> GetAllAudioBooks()
         {
             List<Product> audioBooks = new List<Product>();
@@ -507,7 +620,7 @@ namespace DataAccessLayer
                                 AB.narrator, AB.duration
                             FROM product p
                             LEFT JOIN audiobook AB ON AB.audioBook_id = p.id
-                            WHERE AB.audioBook_id IS NOT NULL AND p.availability = @Status;";
+                            WHERE AB.audioBook_id IS NOT NULL AND p.status = @Status;";
 
                     connection.Open();
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -547,6 +660,60 @@ namespace DataAccessLayer
 
             return audioBooks;
         }
+        public List<Product> GetAllInactiveAudioBooks()
+        {
+            List<Product> audioBooks = new List<Product>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    string query = @"
+                            SELECT 
+                                p.id, p.title, p.author, p.description, p.availability, p.price, p.genre, p.quantity, p.image,p.status, 
+                                AB.narrator, AB.duration
+                            FROM product p
+                            LEFT JOIN audiobook AB ON AB.audioBook_id = p.id
+                            WHERE AB.audioBook_id IS NOT NULL AND p.status = @Status;";
+
+                    connection.Open();
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = reader.GetInt32(reader.GetOrdinal("id"));
+                                string title = reader.GetString(reader.GetOrdinal("title"));
+                                string author = reader.GetString(reader.GetOrdinal("author"));
+                                string description = reader.GetString(reader.GetOrdinal("description"));
+                                string availability = reader.GetString(reader.GetOrdinal("availability"));
+                                decimal price = reader.GetDecimal(reader.GetOrdinal("price"));
+                                string genre = reader.GetString(reader.GetOrdinal("genre"));
+                                int quantity = reader.GetInt32(reader.GetOrdinal("quantity"));
+                                string image = reader.GetString(reader.GetOrdinal("image"));
+                                string narrator = reader.GetString(reader.GetOrdinal("narrator"));
+                                string durationStr = reader.GetString(reader.GetOrdinal("duration"));
+                                TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
+                                string status = reader.GetString(reader.GetOrdinal("status"));
+
+                                // Create an AudioBook object and add it to the list
+                                AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity, image, status);
+                                audioBooks.Add(audioBook);
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error fetching audiobooks: {ex.Message}");
+            }
+
+            return audioBooks;
+        }
         public Product GetProductById(int productId)
         {
             using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
@@ -565,6 +732,8 @@ namespace DataAccessLayer
 
                     using (SqlCommand command = new SqlCommand(query, connection, transaction))
                     {
+                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
+
                         command.Parameters.AddWithValue("@productId", productId);
                         using (SqlDataReader reader = command.ExecuteReader())
                         {

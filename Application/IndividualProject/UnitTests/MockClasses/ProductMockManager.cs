@@ -13,6 +13,8 @@ namespace UnitTests.MockClasses
     public class ProductMockManager : IProductDBManager
     {
         List<Product> products=new List<Product>();
+        List<Product> InactiveProducts = new List<Product>();
+
 
         public void DeleteProduct(Product product)
         {
@@ -137,6 +139,56 @@ namespace UnitTests.MockClasses
         {
             products.Add(product);
             return (int)product.GetId();
+        }
+        public void InsertInactiveProduct(Product product)
+        {
+            InactiveProducts.Add(product);
+        }
+        public List<Product> GetAllInactiveProducts()
+        {
+            return InactiveProducts;
+        }
+
+        public List<Product> GetInactiveProductsByName(string name)
+        {
+            List<Product> products = new List<Product>();
+
+            foreach (Product product in InactiveProducts) 
+            { 
+                if(product.GetTitle() == name)
+                {
+                    products.Add(product);
+                }
+            }
+            return products;
+        }
+
+        public List<Product> GetAllInactiveBooks()
+        {
+            List<Product> products = new List<Product>();
+
+            foreach (Product product in InactiveProducts)
+            {
+                if (product is Book)
+                {
+                    products.Add(product);
+                }
+            }
+            return products;
+        }
+
+        public List<Product> GetAllInactiveAudioBooks()
+        {
+            List<Product> products = new List<Product>();
+
+            foreach (Product product in InactiveProducts)
+            {
+                if (product is AudioBook)
+                {
+                    products.Add(product);
+                }
+            }
+            return products;
         }
     }
 }
