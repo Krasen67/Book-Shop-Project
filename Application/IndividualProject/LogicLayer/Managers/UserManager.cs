@@ -19,7 +19,7 @@ namespace LogicLayer.Managers
 
         public void InsertUser(User user)
         {
-            _userDBManager.InsertUser(user);
+           _userDBManager.InsertUser(user);
         }
         public User GetUserByUsername(string username)
         {

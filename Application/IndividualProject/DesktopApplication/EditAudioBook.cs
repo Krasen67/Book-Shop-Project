@@ -1,4 +1,5 @@
 ﻿using EntityClassesLayer;
+using EntityClassesLayer.Exceptions;
 using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
@@ -31,26 +32,42 @@ namespace DesktopApplication
 
         private void confirmBTN_Click(object sender, EventArgs e)
         {
-            string title = titleTXT.Text;
-            string author = authorTXT.Text;
-            decimal price = decimal.Parse(priceTXT.Text);
-            int quantity = (int)quantityNUD.Value;
-            string description = descriptionTXT.Text;
-            string genre = genreCBX.Text;
-            string availability = availabilityCBX.Text;
-            string narrator = narratorTXT.Text;
-            TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
+            try 
+            { 
+                string title = titleTXT.Text;
+                string author = authorTXT.Text;
+                int quantity = (int)quantityNUD.Value;
+                string description = descriptionTXT.Text;
+                string genre = genreCBX.Text;
+                string availability = availabilityCBX.Text;
+                string narrator = narratorTXT.Text;
+                TimeSpan duration = new TimeSpan((int)hoursNUD.Value, (int)minutesNUD.Value, 0);
 
-            if (!string.IsNullOrEmpty(imgFilePath))
-            {
-                AudioBook audioBook1 = new AudioBook(narrator, duration, audioBook.GetId(), title, author, description, availability, price, genre, quantity,imgFilePath, "Active");
+                decimal price;
+                if (!decimal.TryParse(priceTXT.Text, out price))
+                {
+                    MessageBox.Show("Please enter a valid price.");
+                    return;
+                }
 
-                productManager.EditProduct(audioBook1);
-                this.Close();
+                if (!string.IsNullOrEmpty(imgFilePath))
+                {
+                    AudioBook audioBook1 = new AudioBook(narrator, duration, audioBook.GetId(), title, author, description, availability, price, genre, quantity,imgFilePath);
+
+                    audioBook1.CheckProperties(title, author, description, availability, price, genre, quantity);
+
+                    productManager.EditProduct(audioBook1);
+                    this.Close();
+                }
+                else
+                {
+                    MessageBox.Show("Please select an image.");
+                }
+
             }
-            else
+            catch (InvalidPropertiesException ex)
             {
-                MessageBox.Show("Please select an image.");
+                MessageBox.Show(ex.Message);
             }
         }
 
@@ -61,6 +78,7 @@ namespace DesktopApplication
             if (File.Exists(fullImagePath))
             {
                 imagePicBox.Image = Image.FromFile(fullImagePath);
+                imgFilePath = audioBook.GetImageFilePath();
             }
             else
             {
@@ -91,20 +109,29 @@ namespace DesktopApplication
             {
                 imgFilePath = openFileDialog.FileName;
 
-                imagePicBox.Image = Image.FromFile(imgFilePath);
-                imagePicBox.SizeMode = PictureBoxSizeMode.Zoom;
+                // Load the image into a MemoryStream to prevent file locking
+                using (var stream = new MemoryStream(File.ReadAllBytes(imgFilePath)))
+                {
+                    imagePicBox.Image = Image.FromStream(stream);
+                    imagePicBox.SizeMode = PictureBoxSizeMode.Zoom;
+                }
 
                 string imagesFolder = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "wwwroot", "Images");
                 Directory.CreateDirectory(imagesFolder); // Ensure the folder exists
 
                 string fileName = Path.GetFileName(imgFilePath);
                 string destinationPath = Path.Combine(imagesFolder, fileName);
-                File.Copy(imgFilePath, destinationPath, true); // Copy file to wwwroot/Images folder
 
-                // Set and store the relative path for the image
+                // Copy the file to wwwroot/Images folder
+                //File.Copy(imgFilePath, destinationPath, true);
+
+                // Set the relative path for the image
                 string relativePath = $"/Images/{fileName}";
-                this.imgFilePath = relativePath; // Store the relative path for later use
+
+                // Store the relative path in imgFilePath for later use
+                this.imgFilePath = relativePath;
             }
         }
+    
     }
 }

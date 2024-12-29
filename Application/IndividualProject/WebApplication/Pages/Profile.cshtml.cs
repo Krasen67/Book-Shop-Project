@@ -43,6 +43,7 @@ namespace WebApplication.Pages
             // Check if the username or email is being changed
             bool isUsernameChanged = currentUser.username != currentUserDetails.GetUsername();
             bool isEmailChanged = currentUser.email != currentUserDetails.GetEmail();
+            bool isAdressChanged = currentUser.address != currentUserDetails.GetAddress();
 
             // Check if the new username or email exists only if they are changed
             bool isUsernameExists = isUsernameChanged && _credentialService.CheckUsernameExistance(currentUser.username);
@@ -50,28 +51,45 @@ namespace WebApplication.Pages
 
             if (!isUsernameExists && !isEmailExists)
             {
-                User user=new User(userID,currentUser.username,currentUser.email,currentUser.password,currentUser.address,"Active");
-                _userManager.UpdateUserDetails(user);
-                ViewData["SuccessMessage"] = "Credentials changed successfully!";
-                return Page();
+                if (currentUser.username == null)
+                {
+                    ViewData["BackendError"] = "Username cannot be empty.";
+                    return Page();
+                }
+                else if (currentUser.email == null)
+                {
+                    ViewData["BackendError"] = "Email cannot be empty.";
+                    return Page();
+                }
+                if (isUsernameChanged || isAdressChanged || isEmailChanged)
+                {
+                    
+                    User user = new User(userID, currentUser.username, currentUser.email, currentUserDetails.GetPassword(), currentUser.address);
+                    _userManager.UpdateUserDetails(user);
+                    ViewData["SuccessMessage"] = "Credentials changed successfully!";
+                    return Page();
+                }
+
             }
             else
             {
-                // Provide specific feedback based on which checks failed
                 if (isUsernameExists && isEmailExists)
                 {
                     ViewData["BackendError"] = "A user with these credentials already exists.";
+                    return Page();
                 }
                 else if (isUsernameExists)
                 {
                     ViewData["BackendError"] = "Username is already used.";
+                    return Page();
                 }
                 else if (isEmailExists)
                 {
                     ViewData["BackendError"] = "Email is already used.";
+                    return Page();
                 }
-                return Page();
             }
+            return Page();
         }
 
     }
