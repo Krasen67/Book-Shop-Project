@@ -14,8 +14,10 @@ namespace EntityClassesLayer
         private Genres genre;
         private int quantity;
         private string imageFilePath;
+        private Status status;
 
-        public Product(int? id,string title, string author, string description, string availbilty, decimal price, string genre, int quantity)
+
+        public Product(int? id,string title, string author, string description, string availbilty, decimal price, string genre, int quantity,string status)
         {
             this.id = id;
             this.title = title;
@@ -25,9 +27,10 @@ namespace EntityClassesLayer
             this.price = price;
             this.genre=DetermineGenre(genre);
             this.quantity = quantity;
+            this.status = DetermineStatus(status);
         }
 
-        public Product(int? id, string title, string author, string description, string availbilty, decimal price, string genre, int quantity, string imageFilePath)
+        public Product(int? id, string title, string author, string description, string availbilty, decimal price, string genre, int quantity, string imageFilePath,string status)
         {
             this.id = id;
             this.title = title;
@@ -38,6 +41,7 @@ namespace EntityClassesLayer
             this.genre = DetermineGenre(genre);
             this.quantity = quantity;
             this.imageFilePath = imageFilePath;
+            this.status = DetermineStatus(status);
         }
 
         private Availability DetermineAvailability(string availabilityString)
@@ -80,6 +84,21 @@ namespace EntityClassesLayer
                     return Genres.Adventure;
                 default:
                     throw new InvalidPropertiesException("Invalid genre provided.");
+            }
+        }
+        private Status DetermineStatus(string status)
+        {
+            string normalizedStatus = status.Trim().Replace("_", " ");
+
+            switch (normalizedStatus)
+            {
+                case "Active":
+                    return Status.Active;
+
+                case "Inactive":
+                    return Status.Inactive;
+                default:
+                    throw new InvalidPropertiesException("Invalid status provided.");
             }
         }
         public virtual void CheckProperties(string title,string author,string description,string availbility,
@@ -167,6 +186,10 @@ namespace EntityClassesLayer
         public string GetImageFilePath() 
         {
             return imageFilePath; 
+        }
+        public string GetStatus()
+        {
+            return status.ToString();
         }
 
 

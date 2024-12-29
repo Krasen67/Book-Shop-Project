@@ -7,16 +7,16 @@ namespace EntityClassesLayer
     {
         private string narrator;
         private TimeSpan duration;
-        public AudioBook(string narrator, TimeSpan duration,int? id,string title,string author,string description,
-        string availabilty,decimal price,string genre,int quantity) : base(id,title,author,description,
-        availabilty,price,genre,quantity)
+        public AudioBook(string narrator, TimeSpan duration, int? id, string title, string author, string description,
+        string availabilty, decimal price, string genre, int quantity,string status) : base(id, title, author, description,
+        availabilty, price, genre, quantity,status)
         {
             this.narrator = narrator;
             this.duration = duration;
         }
         public AudioBook(string narrator, TimeSpan duration, int? id, string title, string author, string description,
-        string availabilty, decimal price, string genre, int quantity, string imageFilePath) : base(id, title, author, description,
-        availabilty, price, genre, quantity,imageFilePath)
+        string availabilty, decimal price, string genre, int quantity, string imageFilePath,string status) : base(id, title, author, description,
+        availabilty, price, genre, quantity,imageFilePath,status)
         {
             this.narrator = narrator;
             this.duration = duration;

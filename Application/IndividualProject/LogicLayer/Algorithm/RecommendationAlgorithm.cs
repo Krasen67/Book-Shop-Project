@@ -37,7 +37,7 @@ namespace LogicLayer.Algorithm
         //User Managment
         private List<User> GetAllOtherUsers()
         {
-            List<User> allUsers = userManager.GetAllUsers();
+            List<User> allUsers = userManager.GetAllActiveUsers();
             List<User> allUsersExceptCurrentOne = new List<User>();
 
             foreach (User user in allUsers)

@@ -29,7 +29,7 @@ namespace DesktopApplication
             string email = emailTXT.Text;
             string address = addressTXT.Text;
 
-            User user = new User(username, email, null, address);
+            User user = new User(username, email, null, address,"Active");
 
             userManager.UpdateUserDetails(user);
             this.Close();

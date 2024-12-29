@@ -58,7 +58,7 @@ namespace WebApplication.Pages
             {
                 products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
                 // Calculate total pages based on all products.
-                int totalItems = _productManager.GetAllProducts().Count;
+                int totalItems = _productManager.GetAllActiveProducts().Count;
                 TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
             }
 
@@ -81,7 +81,7 @@ namespace WebApplication.Pages
             {
                 products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
                 // Calculate total pages based on all products.
-                int totalItems = _productManager.GetAllProducts().Count;
+                int totalItems = _productManager.GetAllActiveProducts().Count;
                 TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
             }
 
@@ -122,7 +122,7 @@ namespace WebApplication.Pages
                 }
                 else
                 {
-                    filteredProducts = filterClass.ExecuteStrategies(_productManager.GetAllProducts(), filters);
+                    filteredProducts = filterClass.ExecuteStrategies(_productManager.GetAllActiveProducts(), filters);
                 }
             }
         }
@@ -140,7 +140,7 @@ namespace WebApplication.Pages
                 }
                 else
                 {
-                    filteredProducts = filterClass.ExecuteStrategies(_productManager.GetAllProducts(), filters);
+                    filteredProducts = filterClass.ExecuteStrategies(_productManager.GetAllActiveProducts(), filters);
                 }
             }
         }

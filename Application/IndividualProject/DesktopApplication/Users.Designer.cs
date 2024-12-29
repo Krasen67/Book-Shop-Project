@@ -38,6 +38,7 @@
             Information = new DataGridViewButtonColumn();
             Promote = new DataGridViewButtonColumn();
             Demote = new DataGridViewButtonColumn();
+            inactiveUsersCB = new CheckBox();
             ((System.ComponentModel.ISupportInitialize)userTable).BeginInit();
             SuspendLayout();
             // 
@@ -146,12 +147,24 @@
             Demote.Text = "Demote";
             Demote.UseColumnTextForButtonValue = true;
             // 
+            // inactiveUsersCB
+            // 
+            inactiveUsersCB.AutoSize = true;
+            inactiveUsersCB.Location = new Point(485, 166);
+            inactiveUsersCB.Name = "inactiveUsersCB";
+            inactiveUsersCB.Size = new Size(159, 24);
+            inactiveUsersCB.TabIndex = 4;
+            inactiveUsersCB.Text = "Show inactive users";
+            inactiveUsersCB.UseVisualStyleBackColor = true;
+            inactiveUsersCB.CheckedChanged += inactiveUsersCB_CheckedChanged;
+            // 
             // Users
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 219, 195);
             ClientSize = new Size(1611, 972);
+            Controls.Add(inactiveUsersCB);
             Controls.Add(userTable);
             Controls.Add(panel1);
             Name = "Users";
@@ -159,6 +172,7 @@
             Load += Users_Load;
             ((System.ComponentModel.ISupportInitialize)userTable).EndInit();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -171,5 +185,6 @@
         private DataGridViewButtonColumn Information;
         private DataGridViewButtonColumn Promote;
         private DataGridViewButtonColumn Demote;
+        private CheckBox inactiveUsersCB;
     }
 }

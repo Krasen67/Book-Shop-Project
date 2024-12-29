@@ -32,7 +32,7 @@ namespace UnitTests
 
             productManager.InsertProduct(book);
 
-            Assert.AreEqual(productManager.GetAllProducts().Count, 1);
+            Assert.AreEqual(productManager.GetAllActiveProducts().Count, 1);
         }
         [TestMethod]
         public void EditProductTest()
@@ -60,7 +60,7 @@ namespace UnitTests
 
             productManager.DeleteProduct(book);
 
-            Assert.AreEqual(productManager.GetAllProducts().Count, 0);
+            Assert.AreEqual(productManager.GetAllActiveProducts().Count, 0);
 
         }
         [TestMethod]

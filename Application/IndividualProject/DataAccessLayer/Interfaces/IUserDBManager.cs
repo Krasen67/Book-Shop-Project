@@ -14,7 +14,8 @@ namespace DataAccessLayer.Interfaces
         User GetUserById(int userId);
         void InsertUserAddress(User user);
         void UpdateUserDetails(User user);
-        List<User> GetAllUsers();
+        List<User> GetAllActiveUsers();
+        List<User> GetAllInactiveUsers();
         bool IsUserAdmin(User user);
         void InsertInAdminTable(User user);
         void RemoveFromAdminTable(User user);

@@ -43,7 +43,7 @@ namespace DesktopApplication
 
             if (!string.IsNullOrEmpty(imgFilePath))
             {
-                Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity, imgFilePath);
+                Book book1 = new Book(pages, cover, book.GetId(), title, author, description, availability, price, genre, quantity, imgFilePath, "Active");
 
                 productManager.EditProduct(book1);
                 this.Close();

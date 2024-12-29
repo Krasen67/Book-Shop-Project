@@ -43,6 +43,7 @@
             label1 = new Label();
             addProductBTN = new Button();
             filterBTN = new Button();
+            InactiveBooksCB = new CheckBox();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)productTable).BeginInit();
             SuspendLayout();
@@ -216,12 +217,24 @@
             filterBTN.UseVisualStyleBackColor = false;
             filterBTN.Click += filterBTN_Click;
             // 
+            // InactiveBooksCB
+            // 
+            InactiveBooksCB.AutoSize = true;
+            InactiveBooksCB.Location = new Point(891, 177);
+            InactiveBooksCB.Name = "InactiveBooksCB";
+            InactiveBooksCB.Size = new Size(184, 24);
+            InactiveBooksCB.TabIndex = 9;
+            InactiveBooksCB.Text = "Show Inactive products";
+            InactiveBooksCB.UseVisualStyleBackColor = true;
+            InactiveBooksCB.CheckedChanged += InactiveBooksCB_CheckedChanged;
+            // 
             // BookList
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(255, 219, 195);
             ClientSize = new Size(1611, 972);
+            Controls.Add(InactiveBooksCB);
             Controls.Add(filterBTN);
             Controls.Add(addProductBTN);
             Controls.Add(label1);
@@ -253,5 +266,6 @@
         private DataGridViewButtonColumn Info;
         private DataGridViewButtonColumn Delete;
         private Button filterBTN;
+        private CheckBox InactiveBooksCB;
     }
 }

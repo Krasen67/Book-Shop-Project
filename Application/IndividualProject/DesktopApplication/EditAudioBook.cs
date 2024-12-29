@@ -43,7 +43,7 @@ namespace DesktopApplication
 
             if (!string.IsNullOrEmpty(imgFilePath))
             {
-                AudioBook audioBook1 = new AudioBook(narrator, duration, audioBook.GetId(), title, author, description, availability, price, genre, quantity,imgFilePath);
+                AudioBook audioBook1 = new AudioBook(narrator, duration, audioBook.GetId(), title, author, description, availability, price, genre, quantity,imgFilePath, "Active");
 
                 productManager.EditProduct(audioBook1);
                 this.Close();

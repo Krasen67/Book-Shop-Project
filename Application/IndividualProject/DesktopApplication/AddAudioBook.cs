@@ -46,7 +46,7 @@ namespace DesktopApplication
                 }
                 if (!string.IsNullOrEmpty(imgFilePath))
                 {
-                    AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity,imgFilePath);
+                    AudioBook audioBook = new AudioBook(narrator, duration, 0, title, author, description, availability, price, genre, quantity,imgFilePath,"Active");
 
                     audioBook.CheckProperties(title, author, description, availability, price, genre, quantity);
 

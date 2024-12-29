@@ -20,9 +20,13 @@ namespace LogicLayer.Managers
         {
             return _dbManager.InsertProduct(product);
         }
-        public List<Product> GetAllProducts()
+        public List<Product> GetAllActiveProducts()
         {
-            return _dbManager.GetAllProducts();
+            return _dbManager.GetAllActiveProducts();
+        }
+        public List<Product> GetAllInactiveProducts()
+        {
+            return _dbManager.GetAllInactiveProducts();
         }
         public void EditProduct(Product product)
         {

@@ -65,7 +65,7 @@ namespace UnitTests.MockClasses
             return books;
         }
 
-        public List<Product> GetAllProducts()
+        public List<Product> GetAllActiveProducts()
         {
             return products;
         }

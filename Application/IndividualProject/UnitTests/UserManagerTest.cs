@@ -43,7 +43,7 @@ namespace UnitTests
 
             userManager.InsertUser(user);
 
-            Assert.AreEqual(userManager.GetAllUsers().Count, 1);
+            Assert.AreEqual(userManager.GetAllActiveUsers().Count, 1);
         }
         [TestMethod]
         public void GetUserByIdTest()
@@ -158,7 +158,7 @@ namespace UnitTests
 
             userManager.DeleteUser(user);
 
-            Assert.AreEqual(userManager.GetAllUsers().Count, 0);
+            Assert.AreEqual(userManager.GetAllActiveUsers().Count, 0);
         }
     }
 }

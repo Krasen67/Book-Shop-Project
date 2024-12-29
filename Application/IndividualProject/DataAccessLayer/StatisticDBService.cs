@@ -19,7 +19,7 @@ namespace DataAccessLayer
             {
                 string query = @"
             SELECT p.id, p.title, p.author, p.description, p.availability, 
-                   p.price, p.genre, p.quantity, 
+                   p.price, p.genre, p.quantity,p.status, 
                    SUM(op.quantity) AS total_sold,
                    b.pages, b.cover
             FROM product p
@@ -49,8 +49,9 @@ namespace DataAccessLayer
                         int totalSold = reader.GetInt32(reader.GetOrdinal("total_sold"));
                         int pages = reader.GetInt32(reader.GetOrdinal("pages"));
                         string cover = reader.GetString(reader.GetOrdinal("cover"));
+                        string status = reader.GetString(reader.GetOrdinal("status"));
 
-                        Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                        Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity, status);
                         bookSales.Add(book, totalSold);
                     }
                 }
@@ -97,8 +98,9 @@ namespace DataAccessLayer
                         string narrator = reader.GetString(reader.GetOrdinal("narrator"));
                         string durationStr = reader.GetString(reader.GetOrdinal("duration"));
                         TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
+                        string status = reader.GetString(reader.GetOrdinal("status"));
 
-                        AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                        AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity, status);
                         audioBookSales.Add(audioBook, totalSold);
                     }
                 }
