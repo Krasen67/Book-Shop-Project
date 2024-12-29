@@ -29,9 +29,9 @@ namespace DesktopApplication
                 int userId = Convert.ToInt32(userTable.Rows[e.RowIndex].Cells[0].Value);
 
                 // Find the corresponding game object
-                User selectedUser = userManager.GetAllUsers().FirstOrDefault(user => user.getId() == userId);
+                User selectedUser = userManager.GetAllActiveUsers().FirstOrDefault(user => user.getId() == userId);
 
-                new UserInfo(selectedUser,userManager).ShowDialog();
+                new UserInfo(selectedUser, userManager).ShowDialog();
 
                 Users_Load(sender, e);
             }
@@ -40,7 +40,7 @@ namespace DesktopApplication
                 int userId = Convert.ToInt32(userTable.Rows[e.RowIndex].Cells[0].Value);
 
                 // Find the corresponding game object
-                User selectedUser = userManager.GetAllUsers().FirstOrDefault(user => user.getId() == userId);
+                User selectedUser = userManager.GetAllActiveUsers().FirstOrDefault(user => user.getId() == userId);
 
                 userManager.InsertInAdminTable(selectedUser);
                 userManager.RemoveFromCustomerTable(selectedUser);
@@ -54,7 +54,7 @@ namespace DesktopApplication
                 int userId = Convert.ToInt32(userTable.Rows[e.RowIndex].Cells[0].Value);
 
                 // Find the corresponding game object
-                User selectedUser = userManager.GetAllUsers().FirstOrDefault(user => user.getId() == userId);
+                User selectedUser = userManager.GetAllActiveUsers().FirstOrDefault(user => user.getId() == userId);
 
                 userManager.InsertInCustomerTable(selectedUser);
                 userManager.RemoveFromAdminTable(selectedUser);
@@ -68,9 +68,9 @@ namespace DesktopApplication
         private void Users_Load(object sender, EventArgs e)
         {
             userTable.Rows.Clear();
-            foreach (User user in userManager.GetAllUsers())
+            foreach (User user in userManager.GetAllActiveUsers())
             {
-                int rowIndex = userTable.Rows.Add(new object[] { user.getId(), user.GetUsername(),user.GetEmail() });
+                int rowIndex = userTable.Rows.Add(new object[] { user.getId(), user.GetUsername(), user.GetEmail(),user.GetStatus() });
 
                 if (userManager.IsUserAdmin(user))
                 {
@@ -81,6 +81,32 @@ namespace DesktopApplication
                     userTable.Rows[rowIndex].DefaultCellStyle.BackColor = Color.White;
                 }
             }
+        }
+
+        private void inactiveUsersCB_CheckedChanged(object sender, EventArgs e)
+        {
+            if (inactiveUsersCB.Checked) 
+            {
+                userTable.Rows.Clear();
+                foreach (User user in userManager.GetAllInactiveUsers())
+                {
+                    int rowIndex = userTable.Rows.Add(new object[] { user.getId(), user.GetUsername(), user.GetEmail(),user.GetStatus() });
+
+                    if (userManager.IsUserAdmin(user))
+                    {
+                        userTable.Rows[rowIndex].DefaultCellStyle.BackColor = Color.LightBlue;
+                    }
+                    else
+                    {
+                        userTable.Rows[rowIndex].DefaultCellStyle.BackColor = Color.White;
+                    }
+                }
+            }
+            else
+            {
+                Users_Load(sender,e);
+            }
+
         }
     }
 }

@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             sideMenu = new Panel();
+            LogOutBTN = new FontAwesome.Sharp.IconButton();
             userBTN = new FontAwesome.Sharp.IconButton();
             statisticsBTN = new FontAwesome.Sharp.IconButton();
             bookBTN = new FontAwesome.Sharp.IconButton();
@@ -70,6 +71,28 @@
             sideMenu.Name = "sideMenu";
             sideMenu.Size = new Size(250, 635);
             sideMenu.TabIndex = 0;
+            // 
+            // LogOutBTN
+            // 
+            LogOutBTN.Dock = DockStyle.Bottom;
+            LogOutBTN.FlatAppearance.BorderSize = 0;
+            LogOutBTN.FlatStyle = FlatStyle.Flat;
+            LogOutBTN.Font = new Font("Segoe UI", 13.8F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            LogOutBTN.ForeColor = Color.Gainsboro;
+            LogOutBTN.IconChar = FontAwesome.Sharp.IconChar.User;
+            LogOutBTN.IconColor = Color.Gainsboro;
+            LogOutBTN.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            LogOutBTN.ImageAlign = ContentAlignment.MiddleLeft;
+            LogOutBTN.Location = new Point(0, 558);
+            LogOutBTN.Name = "LogOutBTN";
+            LogOutBTN.Padding = new Padding(10, 0, 10, 0);
+            LogOutBTN.Size = new Size(250, 77);
+            LogOutBTN.TabIndex = 4;
+            LogOutBTN.Text = "Log out";
+            LogOutBTN.TextAlign = ContentAlignment.MiddleLeft;
+            LogOutBTN.TextImageRelation = TextImageRelation.ImageBeforeText;
+            LogOutBTN.UseVisualStyleBackColor = true;
+            LogOutBTN.Click += LogOutBTN_Click;
             // 
             // userBTN
             // 
@@ -281,7 +304,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 204);
             label1.ForeColor = Color.FromArgb(61, 36, 108);
-            label1.Location = new Point(271, 77);
+            label1.Location = new Point(275, 77);
             label1.Name = "label1";
             label1.Size = new Size(1003, 106);
             label1.TabIndex = 0;

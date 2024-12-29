@@ -57,7 +57,8 @@ namespace DataAccessLayer
                            p.author, 
                            p.description, 
                            p.availability, 
-                           p.price, 
+                           p.price,
+                           p.status,
                            p.genre,
                            b.pages,
                            b.cover,
@@ -92,6 +93,7 @@ namespace DataAccessLayer
                                 string genre = reader.GetString(reader.GetOrdinal("genre"));
                                 int productQuantity = reader.GetInt32(reader.GetOrdinal("product_quantity"));
                                 int cartQuantity = reader.GetInt32(reader.GetOrdinal("cart_quantity"));
+                                string status = reader.GetString(reader.GetOrdinal("status"));
 
                                 // Check if it's a Book
                                 if (!reader.IsDBNull(reader.GetOrdinal("pages")) && !reader.IsDBNull(reader.GetOrdinal("cover")))
@@ -99,7 +101,7 @@ namespace DataAccessLayer
                                     int pages = reader.GetInt32(reader.GetOrdinal("pages"));
                                     string cover = reader.GetString(reader.GetOrdinal("cover"));
 
-                                    Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, productQuantity);
+                                    Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, productQuantity,status);
                                     CartItem cartItem = new CartItem(book, cartQuantity);
                                     cartItems.Add(cartItem);
                                 }
@@ -110,7 +112,7 @@ namespace DataAccessLayer
                                     string durationStr = reader.GetString(reader.GetOrdinal("duration"));
                                     TimeSpan duration = TimeSpan.Parse(durationStr);
 
-                                    AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, productQuantity);
+                                    AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, productQuantity, status);
                                     CartItem cartItem = new CartItem(audioBook, cartQuantity);
                                     cartItems.Add(cartItem);
                                 }

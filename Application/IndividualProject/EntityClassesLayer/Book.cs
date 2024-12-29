@@ -7,16 +7,16 @@ namespace EntityClassesLayer
         private int pages;
         private CoverType cover;
 
-        public Book(int pages, string cover,int? id, string title, string author, string description,
-        string availabilty, decimal price, string genre, int quantity) : base(id,title, author, description,
-        availabilty, price, genre, quantity)
+        public Book(int pages, string cover, int? id, string title, string author, string description,
+        string availabilty, decimal price, string genre, int quantity,string status) : base(id, title, author, description,
+        availabilty, price, genre, quantity,status)
         {
             this.pages = pages;
-            this.cover=DetermineCover(cover);
+            this.cover = DetermineCover(cover);
         }
         public Book(int pages, string cover, int? id, string title, string author, string description,
-        string availabilty, decimal price, string genre, int quantity,string imageFilePath) : base(id, title, author, description,
-        availabilty, price, genre, quantity,imageFilePath)
+        string availabilty, decimal price, string genre, int quantity,string imageFilePath,string status) : base(id, title, author, description,
+        availabilty, price, genre, quantity,imageFilePath,status)
         {
             this.pages = pages;
             this.cover = DetermineCover(cover);

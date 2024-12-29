@@ -20,9 +20,13 @@ namespace LogicLayer.Managers
         {
             return _dbManager.InsertProduct(product);
         }
-        public List<Product> GetAllProducts()
+        public List<Product> GetAllActiveProducts()
         {
-            return _dbManager.GetAllProducts();
+            return _dbManager.GetAllActiveProducts();
+        }
+        public List<Product> GetAllInactiveProducts()
+        {
+            return _dbManager.GetAllInactiveProducts();
         }
         public void EditProduct(Product product)
         {
@@ -36,6 +40,10 @@ namespace LogicLayer.Managers
         {
             return _dbManager.GetProductByName(searchText);
         }
+        public List<Product> GetInactiveProductsByName(string name)
+        {
+            return _dbManager.GetInactiveProductsByName(name);
+        }
         public List<Product> GetProductsByFilter(string filter)
         {
             if (filter == "Book")
@@ -45,6 +53,18 @@ namespace LogicLayer.Managers
             else if (filter == "Audiobook")
             {
                 return _dbManager.GetAllAudioBooks();
+            }
+            return null;
+        }
+        public List<Product> GetInactiveProductsByFilter(string filter)
+        {
+            if (filter == "Book")
+            {
+                return _dbManager.GetAllInactiveBooks();
+            }
+            else if (filter == "Audiobook")
+            {
+                return _dbManager.GetAllInactiveAudioBooks();
             }
             return null;
         }

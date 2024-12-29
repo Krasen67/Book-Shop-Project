@@ -53,33 +53,40 @@ namespace WebApplication.Pages
                     }
 
                     User user = _userManager.GetUserByUsername(User.username);
-                    List<Claim> claims = new List<Claim>
+                    if (user.GetStatus() == "Inactive")
+                    {
+                        ViewData["BackendError"] = "This account has been deleted by the moderators. Create a new one!";
+                        return Page();
+                    }
+                    else
+                    {
+                        List<Claim> claims = new List<Claim>
                     {
                         new Claim("ID", user.getId().ToString()),
                         new Claim("username", user.GetUsername()),
                         new Claim(ClaimTypes.Name, user.GetUsername())
                     };
 
-                    if (_userManager.IsUserAdmin(user) == true)
-                    {
-                        claims.Add(new Claim(ClaimTypes.Role, "Admin"));
-                        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                        HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+                        if (_userManager.IsUserAdmin(user) == true)
+                        {
+                            claims.Add(new Claim(ClaimTypes.Role, "Admin"));
+                            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                            HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
 
-                        TempData["SuccessMessage"] = "Log in successful!";
-                        return new RedirectToPageResult("/Products");
+                            TempData["SuccessMessage"] = "Log in successful!";
+                            return new RedirectToPageResult("/Products");
+                        }
+                        else
+                        {
+                            claims.Add(new Claim(ClaimTypes.Role, "User"));
+                            var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
+                            HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
+
+                            TempData["SuccessMessage"] = "Log in successful!";
+                            return new RedirectToPageResult("/Index");
+                        }
                     }
-                    else
-                    {
-                        claims.Add(new Claim(ClaimTypes.Role, "User"));
-                        var claimsIdentity = new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme);
-                        HttpContext.SignInAsync(new ClaimsPrincipal(claimsIdentity));
-
-                        TempData["SuccessMessage"] = "Log in successful!";
-                        return new RedirectToPageResult("/Index");
-                    }
-
-                   
+                      
                 }else if(!usernameExists & !passwordCorrect)
                 {
                     ViewData["BackendError"] = "Incorrect credentials.";

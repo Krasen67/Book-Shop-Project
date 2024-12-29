@@ -58,7 +58,7 @@ namespace WebApplication.Pages
         {
             book=new Book(bookDTO.pages,bookDTO.cover,id,bookDTO.title,
                 bookDTO.author,bookDTO.description,bookDTO.availability,bookDTO.price,
-                bookDTO.genre,bookDTO.quantity);
+                bookDTO.genre,bookDTO.quantity,"Active");
         }
     }
 }

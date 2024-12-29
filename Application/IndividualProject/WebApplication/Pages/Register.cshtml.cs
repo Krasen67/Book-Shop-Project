@@ -1,5 +1,6 @@
 using DataAccessLayer;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using LogicLayer.Managers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -39,7 +40,7 @@ namespace WebApplication.Pages
                 {
                     string password = _credentialService.HashPassword(User.password);
 
-                    User user = new User(User.username,User.email,password,null);
+                    User user = new User(User.username,User.email,password,null,"Active");
 
                     _userManager.InsertUser(user);
 

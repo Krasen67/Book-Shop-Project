@@ -37,9 +37,13 @@ namespace LogicLayer.Managers
         {
             _userDBManager.UpdateUserDetails(user);
         }
-        public List<User> GetAllUsers()
+        public List<User> GetAllActiveUsers()
         {
-            return _userDBManager.GetAllUsers();
+            return _userDBManager.GetAllActiveUsers();
+        }
+        public List<User> GetAllInactiveUsers()
+        {
+            return _userDBManager.GetAllInactiveUsers();
         }
         public bool IsUserAdmin(User user)
         {

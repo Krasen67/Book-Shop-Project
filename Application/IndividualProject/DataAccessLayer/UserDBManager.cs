@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.Interfaces;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using System;
 using System.Collections.Generic;
 using System.Data.SqlClient;
@@ -20,9 +21,8 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Insert the user details
-                    string query = @"INSERT INTO [user] (username, email, password)
-                             VALUES (@username, @Email, @Password);
-                             SELECT CAST(SCOPE_IDENTITY() AS INT);";
+                    string query = @"INSERT INTO [user] (username, email, password,status)
+                             VALUES (@username, @Email, @Password,@status);";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -30,17 +30,16 @@ namespace DataAccessLayer
                         command.Parameters.AddWithValue("@username", user.GetUsername());
                         command.Parameters.AddWithValue("@Email", user.GetEmail());
                         command.Parameters.AddWithValue("@Password", user.GetPassword());
+                        command.Parameters.AddWithValue("@status", user.GetStatus());
 
                         // Execute the query and get the inserted user's ID
-                        int userId = (int)command.ExecuteScalar();
-
-                        User user1 = new User(userId, user.GetUsername(), user.GetEmail(), user.GetPassword(), null);
-                        InsertInCustomerTable(user1);
+                        command.ExecuteScalar();
                     }
                 }
             }
             catch (Exception ex)
             {
+
             }
         }
         public User GetUserByUsername(string username)
@@ -54,7 +53,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Select the user details based on the username
-                    string query = @"SELECT user_id,username, email, password FROM [user] WHERE username = @username;";
+                    string query = @"SELECT user_id,username, email, password,status FROM [user] WHERE username = @username;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
@@ -68,8 +67,9 @@ namespace DataAccessLayer
                                 string username1 = reader["username"].ToString();
                                 string email = reader["email"].ToString();
                                 string password = reader["password"].ToString();
+                                string status=reader["status"].ToString();
 
-                                user = new User(id, username1,email, password,null);
+                                user = new User(id, username1,email, password,null,status);
                                 
                             }
                         }
@@ -94,7 +94,7 @@ namespace DataAccessLayer
                     connection.Open();
 
                     // Select the user details based on the user_id
-                    string query = @"SELECT user_id, username, email, password, address 
+                    string query = @"SELECT user_id, username, email, password, address,status 
                              FROM [user] WHERE user_id = @userId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
@@ -109,9 +109,10 @@ namespace DataAccessLayer
                                 string username = reader["username"].ToString();
                                 string email = reader["email"].ToString();
                                 string password = reader["password"].ToString();
-                                string address = reader["address"].ToString(); // Retrieve the address
+                                string address = reader["address"].ToString();
+                                string status= reader["status"].ToString();
 
-                                user = new User(id, username, email, password, address);
+                                user = new User(id, username, email, password, address,status);
                             }
                         }
                     }
@@ -173,14 +174,7 @@ namespace DataAccessLayer
                         // Add parameters to prevent SQL injection
                         command.Parameters.AddWithValue("@NewUsername", user.GetUsername());
                         command.Parameters.AddWithValue("@NewEmail", user.GetEmail());
-                        if (user.GetAddress() == null)
-                        {
-                            command.Parameters.AddWithValue("@NewAddress", DBNull.Value);
-                        }
-                        else
-                        {
-                            command.Parameters.AddWithValue("@NewAddress", user.GetAddress());
-                        }
+                        command.Parameters.AddWithValue("@NewAddress",user.GetAddress());
                         command.Parameters.AddWithValue("@UserId", user.getId());
 
                         // Execute the update query
@@ -193,7 +187,7 @@ namespace DataAccessLayer
                 Console.WriteLine(ex.Message);
             }
         }
-        public List<User> GetAllUsers()
+        public List<User> GetAllActiveUsers()
         {
             List<User> users = new List<User>();
 
@@ -203,10 +197,14 @@ namespace DataAccessLayer
                 {
                     connection.Open();
 
-                    string query = @"SELECT user_id, username, email, password, address FROM [user];";
+                    string query = @"SELECT user_id, username, email, password, address, status 
+                             FROM [user]
+                             WHERE status = @Status;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
+                        command.Parameters.AddWithValue("@Status", Status.Active.ToString());
+
                         using (SqlDataReader reader = command.ExecuteReader())
                         {
                             while (reader.Read())
@@ -216,8 +214,9 @@ namespace DataAccessLayer
                                 string email = reader["email"].ToString();
                                 string password = reader["password"].ToString();
                                 string address = reader["address"].ToString();
+                                string status = reader["status"].ToString();
 
-                                users.Add(new User(id, username, email, password, address));
+                                users.Add(new User(id, username, email, password, address, status));
                             }
                         }
                     }
@@ -225,11 +224,55 @@ namespace DataAccessLayer
             }
             catch (Exception ex)
             {
-                Console.WriteLine(ex.Message);
+                Console.WriteLine($"Error fetching active users: {ex.Message}");
             }
 
             return users;
         }
+
+        public List<User> GetAllInactiveUsers()
+        {
+            List<User> users = new List<User>();
+
+            try
+            {
+                using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+                {
+                    connection.Open();
+
+                    string query = @"SELECT user_id, username, email, password, address, status 
+                             FROM [user]
+                             WHERE status = @Status;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection))
+                    {
+                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
+
+                        using (SqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                int id = int.Parse(reader["user_id"].ToString());
+                                string username = reader["username"].ToString();
+                                string email = reader["email"].ToString();
+                                string password = reader["password"].ToString();
+                                string address = reader["address"].ToString();
+                                string status = reader["status"].ToString();
+
+                                users.Add(new User(id, username, email, password, address, status));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error fetching inactive users: {ex.Message}");
+            }
+
+            return users;
+        }
+
         public bool IsUserAdmin(User user)
         {
             bool isAdmin = false;
@@ -369,15 +412,16 @@ namespace DataAccessLayer
                 {
                     connection.Open();
 
-                    // Delete the user from the database
-                    string query = @"DELETE FROM [user] WHERE user_id = @UserId;";
+                    // Update the user's status to inactive
+                    string query = @"UPDATE [user] SET status = @Status WHERE user_id = @UserId;";
 
                     using (SqlCommand command = new SqlCommand(query, connection))
                     {
-                        // Add parameter to prevent SQL injection
+                        // Add parameters to prevent SQL injection
                         command.Parameters.AddWithValue("@UserId", user.getId());
+                        command.Parameters.AddWithValue("@Status", Status.Inactive.ToString());
 
-                        // Execute the delete query
+                        // Execute the update query
                         int rowsAffected = command.ExecuteNonQuery();
 
                         if (rowsAffected == 0)
@@ -390,7 +434,7 @@ namespace DataAccessLayer
             catch (Exception ex)
             {
                 // Log or handle the exception as required
-                Console.WriteLine($"An error occurred while deleting the user: {ex.Message}");
+                Console.WriteLine($"An error occurred while marking the user as inactive: {ex.Message}");
             }
         }
 

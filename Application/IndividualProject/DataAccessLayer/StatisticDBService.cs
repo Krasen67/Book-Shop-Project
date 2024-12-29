@@ -19,14 +19,14 @@ namespace DataAccessLayer
             {
                 string query = @"
             SELECT p.id, p.title, p.author, p.description, p.availability, 
-                   p.price, p.genre, p.quantity, 
+                   p.price, p.genre, p.quantity,p.status, 
                    SUM(op.quantity) AS total_sold,
                    b.pages, b.cover
             FROM product p
             INNER JOIN orderProduct op ON p.id = op.product_id
             INNER JOIN book b ON b.book_id = p.id
             GROUP BY p.id, p.title, p.author, p.description, 
-                     p.availability, p.price, p.genre, p.quantity, 
+                     p.availability, p.price, p.genre, p.quantity,p.status, 
                      b.pages, b.cover
             ORDER BY total_sold DESC
             OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;";
@@ -49,8 +49,9 @@ namespace DataAccessLayer
                         int totalSold = reader.GetInt32(reader.GetOrdinal("total_sold"));
                         int pages = reader.GetInt32(reader.GetOrdinal("pages"));
                         string cover = reader.GetString(reader.GetOrdinal("cover"));
+                        string status = reader.GetString(reader.GetOrdinal("status"));
 
-                        Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity);
+                        Book book = new Book(pages, cover, id, title, author, description, availability, price, genre, quantity, status);
                         bookSales.Add(book, totalSold);
                     }
                 }
@@ -66,14 +67,14 @@ namespace DataAccessLayer
             {
                 string query = @"
                 SELECT p.id, p.title, p.author, p.description, p.availability, 
-                       p.price, p.genre, p.quantity, 
+                       p.price, p.genre, p.quantity,p.status, 
                        SUM(op.quantity) AS total_sold,
                        AB.narrator, AB.duration
                 FROM product p
                 INNER JOIN orderProduct op ON p.id = op.product_id
                 INNER JOIN audioBook AB ON AB.audioBook_id = p.id
                 GROUP BY p.id, p.title, p.author, p.description, 
-                         p.availability, p.price, p.genre, p.quantity, 
+                         p.availability, p.price, p.genre, p.quantity,p.status, 
                          AB.narrator, AB.duration
                 ORDER BY total_sold DESC
                 OFFSET 0 ROWS FETCH NEXT 5 ROWS ONLY;";
@@ -97,8 +98,9 @@ namespace DataAccessLayer
                         string narrator = reader.GetString(reader.GetOrdinal("narrator"));
                         string durationStr = reader.GetString(reader.GetOrdinal("duration"));
                         TimeSpan duration = TimeSpan.ParseExact(durationStr, @"d\.hh\:mm\:ss", null);
+                        string status = reader.GetString(reader.GetOrdinal("status"));
 
-                        AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity);
+                        AudioBook audioBook = new AudioBook(narrator, duration, id, title, author, description, availability, price, genre, quantity, status);
                         audioBookSales.Add(audioBook, totalSold);
                     }
                 }

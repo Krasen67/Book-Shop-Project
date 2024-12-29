@@ -54,7 +54,7 @@ namespace DesktopApplication
 
                 if (!string.IsNullOrEmpty(imgFilePath))
                 {
-                    Book book = new Book(pages, cover, 0, title, author, description, availability, price, genre, quantity, imgFilePath);
+                    Book book = new Book(pages, cover, 0, title, author, description, availability, price, genre, quantity, imgFilePath, "Active");
 
                     book.CheckProperties(title, author, description, availability, price, genre, quantity);
 

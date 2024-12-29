@@ -10,6 +10,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 using System.Xml;
 
 
@@ -17,8 +18,8 @@ namespace DesktopApplication
 {
     public partial class BookList : Form
     {
-        ProductManager productManager=new ProductManager(new ProductDBManager());
-  
+        ProductManager productManager = new ProductManager(new ProductDBManager());
+
         public BookList()
         {
             InitializeComponent();
@@ -27,16 +28,13 @@ namespace DesktopApplication
         private void addProductBTN_Click(object sender, EventArgs e)
         {
             new AddProduct(productManager).ShowDialog();
-            BookList_Load(sender,e);
+            BookList_Load(sender, e);
         }
 
         private void BookList_Load(object sender, EventArgs e)
         {
             productTable.Rows.Clear();
-            foreach (Product product in productManager.GetAllProducts())
-            {
-                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
-            }
+            DisplayProducts(productManager.GetAllActiveProducts());
         }
 
         private void productTable_CellContentClick(object sender, DataGridViewCellEventArgs e)
@@ -47,7 +45,7 @@ namespace DesktopApplication
                 int productId = Convert.ToInt32(productTable.Rows[e.RowIndex].Cells[0].Value);
 
                 // Find the corresponding game object
-                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product => product.GetId() == productId);
+                Product selectedProduct = productManager.GetAllActiveProducts().FirstOrDefault(product => product.GetId() == productId);
 
                 if (selectedProduct != null)
                 {
@@ -72,11 +70,11 @@ namespace DesktopApplication
                 int productId = Convert.ToInt32(productTable.Rows[e.RowIndex].Cells[0].Value);
 
                 // Find the corresponding game object
-                Product selectedProduct = productManager.GetAllProducts().FirstOrDefault(product => product.GetId() == productId);
+                Product selectedProduct = productManager.GetAllActiveProducts().FirstOrDefault(product => product.GetId() == productId);
 
                 if (selectedProduct != null)
                 {
-                    new DeleteProduct(selectedProduct,productManager).ShowDialog();
+                    new DeleteProduct(selectedProduct, productManager).ShowDialog();
                     BookList_Load(sender, e);
                 }
             }
@@ -87,14 +85,14 @@ namespace DesktopApplication
             productTable.Rows.Clear();
 
             string title = searchTXT.Text;
-
-            List<Product> searchedProducts = productManager.GetProductsByName(title);
-
-            foreach (Product product in searchedProducts)
+            if (InactiveBooksCB.Checked)
             {
-                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+                DisplayProducts(productManager.GetInactiveProductsByName(title));
             }
-
+            else
+            {
+                DisplayProducts(productManager.GetProductsByName(title));
+            }
             searchTXT.Clear();
         }
 
@@ -102,18 +100,37 @@ namespace DesktopApplication
         {
             productTable.Rows.Clear();
             string filter = filterCBX.Text;
-            productManager.GetProductsByFilter(filter);
 
-            foreach(Product product in productManager.GetProductsByFilter(filter))
+            if (InactiveBooksCB.Checked) 
             {
-                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor() });
+                DisplayProducts(productManager.GetInactiveProductsByFilter(filter));
             }
-           
-                
+            else
+            {
+                DisplayProducts(productManager.GetProductsByFilter(filter));
+            }
 
-            
-            
-            
+        }
+
+        private void InactiveBooksCB_CheckedChanged(object sender, EventArgs e)
+        {
+            if (InactiveBooksCB.Checked)
+            {
+                productTable.Rows.Clear();
+                DisplayProducts(productManager.GetAllInactiveProducts());
+            }
+            else
+            {
+                BookList_Load(sender,e);
+            }
+        }
+        private void DisplayProducts(List<Product> products)
+        {
+            productTable.Rows.Clear();
+            foreach (Product product in products)
+            {
+                productTable.Rows.Add(new object[] { product.GetId(), product.GetTitle(), product.GetAuthor(), product.GetStatus() });
+            }
         }
     }
 }

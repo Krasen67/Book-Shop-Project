@@ -11,12 +11,16 @@ namespace DataAccessLayer.Interfaces
     public interface IProductDBManager
     {
         int InsertProduct(Product product);
-        List<Product> GetAllProducts();
+        List<Product> GetAllActiveProducts();
+        List<Product> GetAllInactiveProducts();
         void EditProduct(Product product);
         void DeleteProduct(Product product);
         List<Product> GetProductByName(string name);
+        List<Product> GetInactiveProductsByName(string name);
         List<Product> GetAllBooks();
+        public List<Product> GetAllInactiveBooks();
         List<Product> GetAllAudioBooks();
+        public List<Product> GetAllInactiveAudioBooks();
         Product GetProductById(int productId);
         List<Product> GetProductsByGenre(string genre);
         List<Product> GetTop5PopularBooks();

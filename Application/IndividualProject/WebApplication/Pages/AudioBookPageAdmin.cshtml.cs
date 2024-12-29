@@ -54,7 +54,7 @@ namespace WebApplication.Pages
         {
             audioBook = new AudioBook(bookDTO.narrator, bookDTO.duration, id, bookDTO.title,
                 bookDTO.author, bookDTO.description, bookDTO.availability, bookDTO.price,
-                bookDTO.genre, bookDTO.quantity);
+                bookDTO.genre, bookDTO.quantity,"Active");
         }
     }
 }

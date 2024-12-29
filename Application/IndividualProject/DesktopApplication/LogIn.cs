@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer;
+using EntityClassesLayer;
 using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
@@ -23,41 +24,57 @@ namespace DesktopApplication
 
         private void loginBTN_Click(object sender, EventArgs e)
         {
-            string username=usernameTXT.Text;
-            string password=passwordTXT.Text;
+            string username = usernameTXT.Text;
+            string password = passwordTXT.Text;
 
-            if (userManager.IsUserAdmin(userManager.GetUserByUsername(username)))
+            if (string.IsNullOrWhiteSpace(username) || string.IsNullOrWhiteSpace(password))
             {
-                bool usernameExists = accountService.CheckUsernameExistance(username);
-                bool passwordCorrect = accountService.CheckHashedPassword(password, accountService.GetPasswordByUsername(username));
-
-
-                if (usernameExists && passwordCorrect)
-                {
-                    this.Hide();
-                    new MainForm().ShowDialog();
-                }
-                else if (!usernameExists && !passwordCorrect)
-                {
-                    MessageBox.Show("Incorrect credentials!");
-                }
-                else if (!usernameExists)
-                {
-                    MessageBox.Show("Incorrect username!");
-                }
-                else if (!passwordCorrect)
-                {
-                    MessageBox.Show("Incorrect password!");
-                }
+                MessageBox.Show("Credentials are empty!");
+                return;
             }
-            else
+
+            // Attempt to get the user
+            User user = userManager.GetUserByUsername(username);
+
+            if (user == null)
+            {
+                MessageBox.Show("User does not exist!");
+                usernameTXT.Clear();
+                passwordTXT.Clear();
+                return;
+            }
+
+            // Check if the user is an admin
+            if (!userManager.IsUserAdmin(user))
             {
                 MessageBox.Show("This user is not an admin!");
+                usernameTXT.Clear();
+                passwordTXT.Clear();
+                return;
             }
 
+            // Check credentials
+            bool usernameExists = accountService.CheckUsernameExistance(username);
+            bool passwordCorrect = accountService.CheckHashedPassword(password, accountService.GetPasswordByUsername(username));
 
+            if (usernameExists && passwordCorrect)
+            {
+                this.Hide();
+                new MainForm().ShowDialog();
+            }
+            else if (!usernameExists)
+            {
+                MessageBox.Show("Incorrect username!");
+            }
+            else if (!passwordCorrect)
+            {
+                MessageBox.Show("Incorrect password!");
+            }
+
+            // Clear text fields
             usernameTXT.Clear();
             passwordTXT.Clear();
         }
+
     }
 }

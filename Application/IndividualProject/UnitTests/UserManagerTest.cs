@@ -17,7 +17,7 @@ namespace UnitTests
         {
             UserManager userManager=new UserManager(new UserMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertUser(user);
 
@@ -28,29 +28,18 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertUser(user);
 
             Assert.AreEqual(userManager.GetUserByUsername("Krasen").getId(), 1);
         }
         [TestMethod]
-        public void GetAllUsersTest()
-        {
-            UserManager userManager = new UserManager(new UserMockManager());
-
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
-
-            userManager.InsertUser(user);
-
-            Assert.AreEqual(userManager.GetAllUsers().Count, 1);
-        }
-        [TestMethod]
         public void GetUserByIdTest()
         {
             UserManager userManager = new UserManager(new UserMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertUser(user);
 
@@ -61,7 +50,7 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertUser(user);
             userManager.InsertUserAddress(user);
@@ -73,9 +62,9 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123","5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123","5653EN", "Active");
 
-            User user1 = new User(1, "Krasen", "krasen@gmail.com", "123", "Eindhoven");
+            User user1 = new User(1, "Krasen", "krasen@gmail.com", "123", "Eindhoven", "Active");
 
 
             userManager.InsertUser(user);
@@ -89,7 +78,7 @@ namespace UnitTests
             UserMockManager userManagerMock = new UserMockManager();
             UserManager userManager = new UserManager(userManagerMock);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertInAdminTable(user);
 
@@ -101,7 +90,7 @@ namespace UnitTests
             UserMockManager userManagerMock = new UserMockManager();
             UserManager userManager = new UserManager(userManagerMock);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertInAdminTable(user);
 
@@ -113,7 +102,7 @@ namespace UnitTests
             UserMockManager userManagerMock = new UserMockManager();
             UserManager userManager = new UserManager(userManagerMock);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertInAdminTable(user);
 
@@ -127,7 +116,7 @@ namespace UnitTests
             UserMockManager userManagerMock = new UserMockManager();
             UserManager userManager = new UserManager(userManagerMock);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertInCustomerTable(user);
 
@@ -139,7 +128,7 @@ namespace UnitTests
             UserMockManager userManagerMock = new UserMockManager();
             UserManager userManager = new UserManager(userManagerMock);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertInCustomerTable(user);
 
@@ -152,13 +141,37 @@ namespace UnitTests
         {
             UserManager userManager = new UserManager(new UserMockManager());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
 
             userManager.InsertUser(user);
 
             userManager.DeleteUser(user);
 
-            Assert.AreEqual(userManager.GetAllUsers().Count, 0);
+            Assert.AreEqual(user.GetStatus(),"Inactive");
+        }
+        [TestMethod]
+        public void GetAllActiveUsersTest()
+        {
+            UserMockManager userMock = new UserMockManager();
+            UserManager userManager = new UserManager(userMock);
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            
+            userManager.InsertUser(user);
+
+            Assert.IsTrue(userManager.GetAllActiveUsers().Contains(user));
+        }
+        [TestMethod]
+        public void GetAllInactiveUsersTest()
+        {
+            UserMockManager userMock = new UserMockManager();
+            UserManager userManager = new UserManager(userMock);
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Inactive");
+
+            userMock.InsertInactiveUser(user);
+
+            Assert.IsTrue(userManager.GetAllInactiveUsers().Contains(user));
         }
     }
 }
