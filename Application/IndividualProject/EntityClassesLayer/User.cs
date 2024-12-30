@@ -49,10 +49,6 @@ namespace EntityClassesLayer
                     throw new InvalidPropertiesException("Invalid status provided.");
             }
         }
-        public void MakeActive()
-        {
-            status = Status.Active;
-        }
         public void MakeInactive()
         {
             status = Status.Inactive;

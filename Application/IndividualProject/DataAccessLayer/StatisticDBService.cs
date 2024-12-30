@@ -60,7 +60,6 @@ namespace DataAccessLayer
 
             return bookSales;
         }
-
         public Dictionary<Product, int> GetTop5PopularAudioBooksAndSoldCount()
         {
             Dictionary<Product, int> audioBookSales = new Dictionary<Product, int>();
@@ -111,7 +110,6 @@ namespace DataAccessLayer
 
             return audioBookSales;
         }
-
         public int GetTotalOrderedBooks()
         {
             string query = @"

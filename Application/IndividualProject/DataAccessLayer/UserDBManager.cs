@@ -236,7 +236,6 @@ namespace DataAccessLayer
 
             return users;
         }
-
         public List<User> GetAllInactiveUsers()
         {
             List<User> users = new List<User>();
@@ -279,7 +278,6 @@ namespace DataAccessLayer
 
             return users;
         }
-
         public bool IsUserAdmin(User user)
         {
             bool isAdmin = false;
@@ -444,6 +442,5 @@ namespace DataAccessLayer
                 Console.WriteLine($"An error occurred while marking the user as inactive: {ex.Message}");
             }
         }
-
     }
 }

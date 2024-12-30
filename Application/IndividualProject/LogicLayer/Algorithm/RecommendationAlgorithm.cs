@@ -74,29 +74,34 @@ namespace LogicLayer.Algorithm
             List<Order> currentUserOrders = orderManager.GetOrdersByUserId(currentUser);
             HashSet<Product> currentUserOrderedProduct = new HashSet<Product>();
 
-            FillingOrderLists(currentUserOrders, currentUserOrderedProduct);
-
-            return currentUserOrderedProduct;
-        }
-        private HashSet<Product> OtherUsersOrderedProducts()
-        {
-            List<Order> otherUsersOrders = GetAllOtherOrders(GetAllOtherUsers());
-            HashSet<Product> otherUsersOrderedProducts = new HashSet<Product>();
-
-            FillingOrderLists(otherUsersOrders,otherUsersOrderedProducts);
-
-            return otherUsersOrderedProducts;
-        }
-        private void FillingOrderLists(List<Order> orders,HashSet<Product> orderedProducts)
-        {
-            foreach (Order order in orders)
+            foreach (Order order in currentUserOrders)
             {
                 foreach (CartItem product in order.GetItemsInOrder())
                 {
-                    orderedProducts.Add(product.GetProduct());
+                    currentUserOrderedProduct.Add(product.GetProduct());
                 }
             }
+            return currentUserOrderedProduct;
         }
+        //private HashSet<Product> OtherUsersOrderedProducts()
+        //{
+        //    List<Order> otherUsersOrders = GetAllOtherOrders(GetAllOtherUsers());
+        //    HashSet<Product> otherUsersOrderedProducts = new HashSet<Product>();
+
+        //    FillingOrderLists(otherUsersOrders,otherUsersOrderedProducts);
+
+        //    return otherUsersOrderedProducts;
+        //}
+        //private void FillingOrderLists(List<Order> orders,HashSet<Product> orderedProducts)
+        //{
+        //    foreach (Order order in orders)
+        //    {
+        //        foreach (CartItem product in order.GetItemsInOrder())
+        //        {
+        //            orderedProducts.Add(product.GetProduct());
+        //        }
+        //    }
+        //}
 
         //Recommendation logic
         public List<Product> GetRecommendedBooks() { return recommendedBooks; }
@@ -150,7 +155,7 @@ namespace LogicLayer.Algorithm
             List<Product> currentUserBoughtProducts=new List<Product>();
             List<Product> similiaritiesWithOtherUsers = new List<Product>();
 
-            List<Product> products = allProducts.ToList();
+            List<Product> products = allProducts.ToList();Product[] allProducts
             if (products.Count > 0)
             {
                 foreach (User user in users)

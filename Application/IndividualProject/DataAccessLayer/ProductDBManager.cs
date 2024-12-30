@@ -334,7 +334,6 @@ namespace DataAccessLayer
                 }
             }
         }
-
         private bool IsBook(int productId, SqlConnection connection, SqlTransaction transaction = null)
         {
             string query = @"SELECT COUNT(*) FROM book WHERE book_id = @productID";
@@ -903,7 +902,6 @@ namespace DataAccessLayer
             }
             return products;
         }
-
         public List<Product> GetTop5PopularBooks()
         {
             List<Product> products = new List<Product>();
@@ -953,7 +951,6 @@ namespace DataAccessLayer
             }
             return products;
         }
-
         public List<Product> GetTop5PopularAudioBooks()
         {
             List<Product> products = new List<Product>();
@@ -1004,7 +1001,6 @@ namespace DataAccessLayer
             }
             return products;
         }
-
         public List<Product> GetProductsWithPagination(int pageNumber, int pageSize)
         {
             List<Product> products = new List<Product>();
@@ -1067,9 +1063,5 @@ namespace DataAccessLayer
 
             return products;
         }
-
-
-
-
     }
 }

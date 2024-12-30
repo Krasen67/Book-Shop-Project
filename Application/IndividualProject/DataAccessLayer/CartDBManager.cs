@@ -128,7 +128,6 @@ namespace DataAccessLayer
 
             return cartItems;
         }
-
         private int GetProductQuantityById(int userId, int productId)
         {
             int quantity = 0;

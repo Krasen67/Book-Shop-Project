@@ -88,8 +88,5 @@ namespace LogicLayer.Managers
         {
             return _dbManager.GetProductsWithPagination(pageNumber, pageSize);
         }
-
-
-
     }
 }

@@ -33,7 +33,6 @@ namespace LogicLayer.Strategy_design_pattern
             }
             return products;
         }
-
         public void ClearStrategies()
         {
             _filterStrategies.Clear();
