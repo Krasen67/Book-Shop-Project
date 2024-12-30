@@ -155,7 +155,7 @@ namespace LogicLayer.Algorithm
             List<Product> currentUserBoughtProducts=new List<Product>();
             List<Product> similiaritiesWithOtherUsers = new List<Product>();
 
-            List<Product> products = allProducts.ToList();Product[] allProducts
+            List<Product> products = allProducts.ToList();
             if (products.Count > 0)
             {
                 foreach (User user in users)
