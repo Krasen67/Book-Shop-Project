@@ -56,7 +56,8 @@ namespace WebApplication.Pages
                 return Page();
             }
 
-            _userManager.InsertUserAddress(currentUser);
+            User userWithUpdatedAddress = new User(userID,currentUser.GetUsername(), currentUser.GetEmail(), currentUser.GetPassword(), address, currentUser.GetStatus());
+            _userManager.InsertUserAddress(userWithUpdatedAddress);
 
                 Order order = new Order(currentUser, CartItems, address,DateTime.Now);
 

@@ -21,8 +21,6 @@ namespace LogicLayer.Algorithm
             this.orderManager = orderManager;
             this.currentUser = user;
 
-
-
             if (GetCurrentUserOrders(currentUser.getId()).Count == 0)
             {
                 recommendedBooks = new List<Product>();
@@ -108,17 +106,50 @@ namespace LogicLayer.Algorithm
             if (currentUserOrders.Count > 0)
             {
                 HashSet<Product> currentUserOrderedProduct = CurrentUserOrderedProducts();
-                HashSet<Product> allOtherUsersOrderedProduct = OtherUsersOrderedProducts();
+                HashSet<Product> recommendedProductsBasedOnSimilarities = FindSimilarityBetweenUsers(allOtherUsers);
+                //HashSet<Product> allOtherUsersOrderedProduct = OtherUsersOrderedProducts();
 
-                allOtherUsersOrderedProduct.ExceptWith(currentUserOrderedProduct);
+                recommendedProductsBasedOnSimilarities.ExceptWith(currentUserOrderedProduct);
 
-                return allOtherUsersOrderedProduct.ToArray();
+                return recommendedProductsBasedOnSimilarities.ToArray();
             }
             return null;
+        }
+        private HashSet<Product> FindSimilarityBetweenUsers(List<User> allOtherUsers)
+        {
+            HashSet<Product> recommendedProductsBasedOnSimilarities = new HashSet<Product>();
+                foreach (User user in allOtherUsers)
+                {
+                    bool similarity = false;
+                    foreach (Order order in orderManager.GetOrdersByUserId(user))
+                    {
+                        foreach (Order order1 in orderManager.GetOrdersByUserId(currentUser))
+                        {
+                            foreach (CartItem cartItem in order.GetItemsInOrder())
+                            {
+                                foreach (CartItem cartItem1 in order1.GetItemsInOrder())
+                                {
+                                    if (cartItem1.GetProduct().GetId() == cartItem.GetProduct().GetId())
+                                    {
+                                        similarity = true;
+                                    }
+                                    if (similarity)
+                                    {
+                                        recommendedProductsBasedOnSimilarities.Add(cartItem.GetProduct());
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            return recommendedProductsBasedOnSimilarities;
         }
         private List<Product> GetRecommendedProducts(List<User> users, Product[] allProducts)
         {
             Dictionary<Product, int> productCount = new Dictionary<Product, int>();
+            List<Product> currentUserBoughtProducts=new List<Product>();
+            List<Product> similiaritiesWithOtherUsers = new List<Product>();
+
             List<Product> products = allProducts.ToList();
             if (products.Count > 0)
             {
