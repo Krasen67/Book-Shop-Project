@@ -125,27 +125,38 @@ namespace LogicLayer.Algorithm
             HashSet<Product> recommendedProductsBasedOnSimilarities = new HashSet<Product>();
                 foreach (User user in allOtherUsers)
                 {
-                    bool similarity = false;
-                    foreach (Order order in orderManager.GetOrdersByUserId(user))
+                    foreach (Order OtherUserOrder in orderManager.GetOrdersByUserId(user))
                     {
-                        foreach (Order order1 in orderManager.GetOrdersByUserId(currentUser))
+                        foreach (CartItem otherUserCartItem in OtherUserOrder.GetItemsInOrder())
                         {
-                            foreach (CartItem cartItem in order.GetItemsInOrder())
+                        bool similarity = false;
+                            foreach (Order currentUserOrder in orderManager.GetOrdersByUserId(currentUser))
                             {
-                                foreach (CartItem cartItem1 in order1.GetItemsInOrder())
+                                foreach (CartItem currentUserCartItem in currentUserOrder.GetItemsInOrder())
                                 {
-                                    if (cartItem1.GetProduct().GetId() == cartItem.GetProduct().GetId())
+                                    if (currentUserOrder.GetItemsInOrder().Contains(otherUserCartItem))
                                     {
                                         similarity = true;
+                                        break; // Exit the innermost loop when similarity is found
                                     }
-                                    if (similarity)
+                                }
+                                if (similarity)
+                                {
+                                    foreach (Order orderWithSImiliarUser in orderManager.GetOrdersByUserId(user))
                                     {
-                                        recommendedProductsBasedOnSimilarities.Add(cartItem.GetProduct());
+                                        foreach(CartItem cartItem in orderWithSImiliarUser.GetItemsInOrder())
+                                        {
+                                            recommendedProductsBasedOnSimilarities.Add(cartItem.GetProduct());
+                                        }
                                     }
                                 }
                             }
+
+
+
+
                         }
-                    }
+                }
                 }
             return recommendedProductsBasedOnSimilarities;
         }

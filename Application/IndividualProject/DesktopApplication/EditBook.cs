@@ -83,6 +83,7 @@ namespace DesktopApplication
                 // Handle case when the image file doesn't exist
                 MessageBox.Show("Image file not found.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+            titleTXT.Text = book.GetTitle();
             authorTXT.Text = book.GetAuthor();
             priceTXT.Text = Convert.ToString(book.GetPrice());
             quantityNUD.Value = book.GetQuantity();

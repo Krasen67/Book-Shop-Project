@@ -26,5 +26,9 @@ namespace EntityClassesLayer
                 return product.GetId().Value;
             return -1;
         }
+        public override bool Equals(object obj)
+        {
+            return obj is CartItem other && this.product.GetId() == other.product.GetId();
+        }
     }
 }
