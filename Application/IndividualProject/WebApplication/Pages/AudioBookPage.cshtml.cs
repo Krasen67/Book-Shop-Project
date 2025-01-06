@@ -1,5 +1,6 @@
 using DataAccessLayer;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using LogicLayer.Managers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
@@ -50,20 +51,30 @@ namespace WebApplication.Pages
                 currentUser=_userManager.GetUserById(userID);
             }
 
-            Product product = _productManager.GetProductById(id);
-
-            CartItem cartItem= new CartItem(product,quantity);
-
-            if (_cartManager.GetProductsByUserId(userID).Count == 0)
+            CartItem cartItem = new CartItem(_productManager.GetProductById(id), quantity);
+            if (audioBook.GetAvailability() == Availability.Out_of_stock)
             {
-                _cartManager.InsertToCart(currentUser, cartItem);
+                ViewData["Error"] = $"{audioBook.GetTitle()} is out of stock.";
+                return Page();
+            }
+            if (audioBook.GetQuantity() < quantity)
+            {
+                ViewData["Error"] = "Not enough books in stock!";
+                return Page();
             }
             else
             {
-                _cartManager.AddQuantityToProduct(currentUser, cartItem);
-            }
+                if (_cartManager.GetProductsByUserId(userID).Count == 0)
+                {
+                    _cartManager.InsertToCart(currentUser, cartItem);
+                }
+                else
+                {
+                    _cartManager.AddQuantityToProduct(currentUser, cartItem);
+                }
 
-            ViewData["Message"] = "Product added to the cart successfully!";
+                ViewData["Message"] = "Product added to the cart successfully!";
+            }
 
             return Page();
         }

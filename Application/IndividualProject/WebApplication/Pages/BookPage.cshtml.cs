@@ -1,5 +1,6 @@
 using DataAccessLayer;
 using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using LogicLayer.Managers;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -51,7 +52,11 @@ namespace WebApplication.Pages
             User currentUser=userManager.GetUserById(userID);
 
             CartItem cartItem = new CartItem(_productManager.GetProductById(id), quantity);
-
+            if (book.GetAvailability() == Availability.Out_of_stock)
+            {
+                ViewData["Error"] = $"{book.GetTitle()} is out of stock.";
+                return Page();
+            }
             if (book.GetQuantity() < quantity)
             {
                 ViewData["Error"] = "Not enough books in stock!";

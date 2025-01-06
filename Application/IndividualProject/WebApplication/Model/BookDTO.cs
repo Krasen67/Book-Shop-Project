@@ -15,6 +15,7 @@ namespace WebApplication.Model
         public int quantity { get; set; }
         public int pages { get; set; }
         public string cover {  get; set; }
+        public string imgFilePath { get; set; }
 
         public BookDTO()
         {
@@ -22,7 +23,7 @@ namespace WebApplication.Model
 
         public BookDTO(int? id, string title, string author, string description, 
             string availability, decimal price, string genre, int quantity, int pages,
-            string cover)
+            string cover, string imgFilePath)
         {
             this.id = id;
             this.title = title;
@@ -34,6 +35,7 @@ namespace WebApplication.Model
             this.quantity = quantity;
             this.pages = pages;
             this.cover = cover;
+            this.imgFilePath = imgFilePath;
         }
         public BookDTO(Book book)
         {
@@ -47,6 +49,7 @@ namespace WebApplication.Model
             this.quantity = book.GetQuantity();
             this.pages = book.GetPages();
             this.cover = book.GetCover().ToString(); // Assuming Cover is an Enum
+            this.imgFilePath = book.GetImageFilePath();
         }
     }
 }

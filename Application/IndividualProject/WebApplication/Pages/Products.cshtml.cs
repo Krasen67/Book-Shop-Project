@@ -40,7 +40,14 @@ namespace WebApplication.Pages
             }
             else
             {
-                Index(pageNumber);
+                if (User.IsInRole("Admin"))
+                {
+                    IndexWhenNotLoggedIn(pageNumber);
+                }
+                else
+                {
+                    Index(pageNumber);
+                }
             }
         }
         public void Index(int pageNumber = 1)

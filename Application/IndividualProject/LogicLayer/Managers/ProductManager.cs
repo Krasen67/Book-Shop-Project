@@ -32,6 +32,10 @@ namespace LogicLayer.Managers
         {
             _dbManager.EditProduct(product);
         }
+        public void EditProductQuantity(Product product)
+        {
+            _dbManager.EditProductQuantity(product);
+        }
         public void DeleteProduct(Product product)
         {
             _dbManager.DeleteProduct(product);

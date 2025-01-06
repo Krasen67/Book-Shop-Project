@@ -267,6 +267,54 @@ namespace DataAccessLayer
                 }
             }
         }
+        public void EditProductQuantity(Product product)
+        {
+            using (SqlConnection connection = new SqlConnection(Helper.CnnVal("Database")))
+            {
+                connection.Open();
+                SqlTransaction transaction = connection.BeginTransaction();
+
+                try
+                {
+                    string query = @"UPDATE product 
+                                     SET quantity = @quantity,availability=@availability
+                                     WHERE id = @productID;";
+
+                    using (SqlCommand command = new SqlCommand(query, connection, transaction))
+                    {
+                        command.Parameters.AddWithValue("@productID", product.GetId());
+                        if (product.GetQuantity() <= 0) 
+                        {
+                            command.Parameters.AddWithValue("@availability", Availability.Out_of_stock.ToString());
+                            command.Parameters.AddWithValue("@quantity", product.GetQuantity());
+                        }
+                        else
+                        {
+                            command.Parameters.AddWithValue("@quantity", product.GetQuantity());
+                        }
+
+                        command.ExecuteNonQuery();
+                    }
+
+                    // Call specific edit method based on product type
+                    if (product is Book book)
+                    {
+                        EditBook(book, connection, transaction);
+                    }
+                    else if (product is AudioBook audioBook)
+                    {
+                        EditAudioBook(audioBook, connection, transaction);
+                    }
+
+                    transaction.Commit();
+                }
+                catch (Exception ex)
+                {
+                    transaction.Rollback();
+                    // Log exception
+                }
+            }
+        }
         private void EditBook(Book book, SqlConnection connection, SqlTransaction transaction)
         {
             string query = @"UPDATE book 

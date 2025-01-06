@@ -14,9 +14,11 @@ namespace WebApplication.Model
         public int quantity { get; set; }
         public string narrator { get; set; }
         public TimeSpan duration { get; set; }
+        public string imgFilePath { get; set; }
+
 
         public AudioBookDTO(int? id, string title, string author, string description, string availability,
-            decimal price, string genre, int quantity, string narrator, TimeSpan duration)
+            decimal price, string genre, int quantity, string narrator, TimeSpan duration, string imgFilePath)
         {
             this.id = id;
             this.title = title;
@@ -28,6 +30,7 @@ namespace WebApplication.Model
             this.quantity = quantity;
             this.narrator = narrator;
             this.duration = duration;
+            this.imgFilePath = imgFilePath;
         }
 
         public AudioBookDTO()
@@ -45,6 +48,7 @@ namespace WebApplication.Model
             this.quantity = book.GetQuantity();
             this.narrator = book.GetNarrator();
             this.duration = book.GetDuration(); // Assuming Cover is an Enum
+            this.imgFilePath = book.GetImageFilePath();
         }
     }
 }

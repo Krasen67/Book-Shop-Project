@@ -14,6 +14,7 @@ namespace DataAccessLayer.Interfaces
         List<Product> GetAllActiveProducts();
         List<Product> GetAllInactiveProducts();
         void EditProduct(Product product);
+        void EditProductQuantity(Product product);
         void DeleteProduct(Product product);
         List<Product> GetProductByName(string name);
         List<Product> GetInactiveProductsByName(string name);

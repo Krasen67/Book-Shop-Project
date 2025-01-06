@@ -22,7 +22,8 @@
     <div class="product-detail-layout d-flex">
         <!-- Image container -->
             <div class="product-image-container me-4">
-                <img src="@Model.audioBook.GetImageFilePath()" alt="Placeholder image" class="img-fluid" />
+                <img src="@Model.audioBookDTO.imgFilePath" alt="Book image" class="img-fluid" />
+                <input type="hidden" asp-for="audioBookDTO.imgFilePath" />
             </div>
 
         <div class="mb-3">

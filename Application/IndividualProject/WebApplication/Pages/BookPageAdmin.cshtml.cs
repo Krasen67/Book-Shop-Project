@@ -33,10 +33,10 @@ namespace WebApplication.Pages
         
         public IActionResult OnPostSaveChanges(int id)
         {
-            CreateEditedBookObject(bookDTO,id);
+            Book editedBook=CreateEditedBookObject(bookDTO,id);
 
-            _productManager.EditProduct(book);
-            return RedirectToPage("/AudioBookPageAdmin", new { id = id });
+            _productManager.EditProduct(editedBook);
+            return RedirectToPage("/BookPageAdmin", new { id = id });
         }
         private void GetBook(int id)
         {
@@ -54,11 +54,13 @@ namespace WebApplication.Pages
             }
             return Page();
         }
-        private void CreateEditedBookObject(BookDTO bookDTO,int id)
+        private Book CreateEditedBookObject(BookDTO bookDTO,int id)
         {
-            book=new Book(bookDTO.pages,bookDTO.cover,id,bookDTO.title,
+           Book editedBook=new Book(bookDTO.pages,bookDTO.cover,id,bookDTO.title,
                 bookDTO.author,bookDTO.description,bookDTO.availability,bookDTO.price,
-                bookDTO.genre,bookDTO.quantity,"Active");
+                bookDTO.genre,bookDTO.quantity,bookDTO.imgFilePath,"Active");
+
+            return editedBook;
         }
     }
 }

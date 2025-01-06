@@ -22,7 +22,8 @@
     <div class="product-detail-layout d-flex">
         <!-- Image container -->
             <div class="product-image-container me-4">
-                <img src="@Model.book.GetImageFilePath()" alt="Placeholder image" class="img-fluid" />
+                <img src="@Model.bookDTO.imgFilePath" alt="Book image" class="img-fluid" />
+                <input type="hidden" asp-for="bookDTO.imgFilePath" />
             </div>
 
         <div class="mb-3">
