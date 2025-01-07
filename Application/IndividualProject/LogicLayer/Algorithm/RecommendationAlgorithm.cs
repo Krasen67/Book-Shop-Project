@@ -137,7 +137,7 @@ namespace LogicLayer.Algorithm
                                     if (currentUserOrder.GetItemsInOrder().Contains(otherUserCartItem))
                                     {
                                         similarity = true;
-                                        break; // Exit the innermost loop when similarity is found
+                                        break; // Exit the loop when similarity is found
                                     }
                                 }
                                 if (similarity)
@@ -151,12 +151,8 @@ namespace LogicLayer.Algorithm
                                     }
                                 }
                             }
-
-
-
-
                         }
-                }
+                    }
                 }
             return recommendedProductsBasedOnSimilarities;
         }
