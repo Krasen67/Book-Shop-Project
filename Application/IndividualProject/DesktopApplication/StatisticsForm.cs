@@ -76,7 +76,6 @@ namespace DesktopApplication
             };
             this.Controls.Add(this.audiobooksBarChart);
             LoadBarChartData();
-
         }
 
         private void StatisticsForm_VisibleChanged(object sender, EventArgs e)

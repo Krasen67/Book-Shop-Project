@@ -14,7 +14,7 @@ namespace LogicLayer.Algorithm
 
         private List<Product> recommendedBooks = new List<Product>();
 
-        public RecommendationAlgorithm(OrderManager orderManager,UserManager userManager,User user,ProductManager productManager)
+        public RecommendationAlgorithm(OrderManager orderManager, UserManager userManager, User user, ProductManager productManager)
         {
             this.productManager = productManager;
             this.userManager = userManager;
@@ -123,43 +123,87 @@ namespace LogicLayer.Algorithm
         private HashSet<Product> FindSimilarityBetweenUsers(List<User> allOtherUsers)
         {
             HashSet<Product> recommendedProductsBasedOnSimilarities = new HashSet<Product>();
-                foreach (User user in allOtherUsers)
+            Dictionary<Product, int> productsAndTheirPoints = new Dictionary<Product, int>();
+            foreach (User user in allOtherUsers)
+            {
+                bool similarity = false;
+                int similarityPoints = 0;
+                foreach (Order OtherUserOrder in orderManager.GetOrdersByUserId(user))
                 {
-                    foreach (Order OtherUserOrder in orderManager.GetOrdersByUserId(user))
+                    foreach (CartItem otherUserCartItem in OtherUserOrder.GetItemsInOrder())
                     {
-                        foreach (CartItem otherUserCartItem in OtherUserOrder.GetItemsInOrder())
+                        foreach (Order currentUserOrder in orderManager.GetOrdersByUserId(currentUser))
                         {
-                        bool similarity = false;
-                            foreach (Order currentUserOrder in orderManager.GetOrdersByUserId(currentUser))
+                            foreach (CartItem currentUserCartItem in currentUserOrder.GetItemsInOrder())
+                            {
+                                if (currentUserOrder.GetItemsInOrder().Contains(otherUserCartItem))
+                                {
+                                    similarity = true;
+                                    similarityPoints++;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (similarity)
+                {
+                    foreach (Order otherUserOrder in orderManager.GetOrdersByUserId(user))
+                    {
+                        foreach(Order currentUserOrder in orderManager.GetOrdersByUserId(currentUser))
+                        {
+                            foreach (CartItem otherUserCartItem in otherUserOrder.GetItemsInOrder())
                             {
                                 foreach (CartItem currentUserCartItem in currentUserOrder.GetItemsInOrder())
                                 {
-                                    if (currentUserOrder.GetItemsInOrder().Contains(otherUserCartItem))
+                                    if (productsAndTheirPoints.ContainsKey(otherUserCartItem.GetProduct()))
                                     {
-                                        similarity = true;
-                                        break; // Exit the loop when similarity is found
+                                        productsAndTheirPoints[otherUserCartItem.GetProduct()] += similarityPoints;
                                     }
-                                }
-                                if (similarity)
-                                {
-                                    foreach (Order orderWithSImiliarUser in orderManager.GetOrdersByUserId(user))
+                                    else
                                     {
-                                        foreach(CartItem cartItem in orderWithSImiliarUser.GetItemsInOrder())
+                                        if (productsAndTheirPoints.Count > 10)
                                         {
-                                            recommendedProductsBasedOnSimilarities.Add(cartItem.GetProduct());
+                                            
+                                            break;
                                         }
+                                        productsAndTheirPoints[otherUserCartItem.GetProduct()]= similarityPoints;
                                     }
                                 }
                             }
                         }
                     }
                 }
+            }
+            for (int i = 0; i < 10; i++)
+            {
+                Product topProduct = null;
+                int maxPoints = int.MinValue;
+
+                foreach (var entry in productsAndTheirPoints)
+                {
+                    if (!recommendedProductsBasedOnSimilarities.Contains(entry.Key) && entry.Value > maxPoints)
+                    {
+                        topProduct = entry.Key;
+                        maxPoints = entry.Value;
+                    }
+                }
+
+                if (topProduct != null)
+                {
+                    recommendedProductsBasedOnSimilarities.Add(topProduct);
+                }
+                else
+                {
+                    break; // No more products to add
+                }
+            }
+
             return recommendedProductsBasedOnSimilarities;
         }
         private List<Product> GetRecommendedProducts(List<User> users, Product[] allProducts)
         {
             Dictionary<Product, int> productCount = new Dictionary<Product, int>();
-            List<Product> currentUserBoughtProducts=new List<Product>();
+            List<Product> currentUserBoughtProducts = new List<Product>();
             List<Product> similiaritiesWithOtherUsers = new List<Product>();
 
             List<Product> products = allProducts.ToList();
@@ -210,7 +254,7 @@ namespace LogicLayer.Algorithm
                 {
                     break;
                 }
-               Product product=productManager.GetProductById((int)topProduct.GetId());
+                Product product = productManager.GetProductById((int)topProduct.GetId());
 
                 topProducts.Add(product);
 
