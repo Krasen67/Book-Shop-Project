@@ -1,4 +1,5 @@
 ﻿using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
@@ -18,9 +19,9 @@ namespace UnitTests
             CredentialMockService credential = new CredentialMockService();
             CredentialService credentialService = new CredentialService(credential);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
-            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
 
             credential.AddUser(user);
@@ -35,9 +36,9 @@ namespace UnitTests
             CredentialMockService credential = new CredentialMockService();
             CredentialService credentialService = new CredentialService(credential);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
-            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
 
             credential.AddUser(user);
@@ -52,9 +53,9 @@ namespace UnitTests
             CredentialMockService credential = new CredentialMockService();
             CredentialService credentialService = new CredentialService(credential);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
-            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user2 = new User(2, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
 
             credential.AddUser(user);

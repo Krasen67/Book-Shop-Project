@@ -1,4 +1,6 @@
 ﻿using EntityClassesLayer;
+using EntityClassesLayer.Enums;
+using EntityClassesLayer.Exceptions;
 using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
@@ -17,18 +19,61 @@ namespace UnitTests
         {
             ProductManager productManager=new ProductManager(new ProductMockManager());
 
-            Book product = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book product = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             productManager.InsertProduct(product);
 
             Assert.AreEqual(productManager.GetProductById(1).GetId(), 1);    
         }
         [TestMethod]
+        public void InsertProductButLeaveTitleEmptyTest()
+        {
+            ProductManager productManager = new ProductManager(new ProductMockManager());
+
+            int productId = 1;
+
+            Book product = new Book(100, CoverType.Papercover.ToString(), productId, "", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
+
+            productManager.InsertProduct(product);
+
+            Assert.ThrowsException<InvalidPropertiesException>(() => product.CheckProperties(product.GetTitle(), product.GetAuthor(), product.GetDescription(), product.GetAvailiabilityAsString(), product.GetPrice(), product.GetGenre().ToString(), product.GetQuantity())); 
+        }
+        [TestMethod]
+        public void InsertProductButLeaveAuthorEmptyTest()
+        {
+            ProductManager productManager = new ProductManager(new ProductMockManager());
+
+            int productId = 1;
+
+            Book product = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
+
+            productManager.InsertProduct(product);
+
+            Assert.ThrowsException<InvalidPropertiesException>(() => product.CheckProperties(product.GetTitle(), product.GetAuthor(), product.GetDescription(), product.GetAvailiabilityAsString(), product.GetPrice(), product.GetGenre().ToString(), product.GetQuantity()));
+        }
+        [TestMethod]
+        public void InsertProductButLeaveDescriptionEmptyTest()
+        {
+            ProductManager productManager = new ProductManager(new ProductMockManager());
+
+            int productId = 1;
+
+            Book product = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
+
+            productManager.InsertProduct(product);
+
+            Assert.ThrowsException<InvalidPropertiesException>(() => product.CheckProperties(product.GetTitle(), product.GetAuthor(), product.GetDescription(), product.GetAvailiabilityAsString(), product.GetPrice(), product.GetGenre().ToString(), product.GetQuantity()));
+        }
+        [TestMethod]
         public void GetAllProductsTest()
         {
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            Book book = new Book(100,"Papercover",1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             productManager.InsertProduct(book);
 
@@ -39,14 +84,32 @@ namespace UnitTests
         {
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
 
-            Book editedBook = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Active");
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
+
+            Book editedBook = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 3, Status.Active.ToString());
 
             productManager.InsertProduct(book);
             productManager.EditProduct(editedBook);
 
             Assert.AreEqual<string>(productManager.GetProductById(1).GetGenre().ToString(), "Horror");
+        }
+        [TestMethod]
+        public void EditProductQuantityTest()
+        {
+            ProductManager productManager = new ProductManager(new ProductMockManager());
+
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
+
+            Book editedBook = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 6, Status.Active.ToString());
+
+            productManager.InsertProduct(book);
+            productManager.EditProductQuantity(editedBook);
+
+            Assert.AreEqual<int>(productManager.GetProductById(1).GetQuantity(), 6);
 
         }
         [TestMethod]
@@ -54,8 +117,10 @@ namespace UnitTests
         {
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
-            
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
+
             productManager.InsertProduct(book);
 
             productManager.DeleteProduct(book);
@@ -68,8 +133,9 @@ namespace UnitTests
         {
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
 
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
             productManager.InsertProduct(book);
 
             Assert.AreEqual(productManager.GetProductsByName("book").Count,1);
@@ -79,9 +145,13 @@ namespace UnitTests
         {
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
 
-            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
+
+            int product2Id = 2;
+
+            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), product2Id, "Audio book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             productManager.InsertProduct(book);
             productManager.InsertProduct(audioBook);
@@ -94,9 +164,13 @@ namespace UnitTests
         {
             ProductManager productManager = new ProductManager(new ProductMockManager());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Active");
+            int productId = 1;
 
-            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 3, Status.Active.ToString());
+
+            int product2Id=2;
+
+            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), product2Id, "Audio book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             productManager.InsertProduct(book);
             productManager.InsertProduct(audioBook);
@@ -110,9 +184,13 @@ namespace UnitTests
             ProductMockManager productMockManager = new ProductMockManager();
             ProductManager productManager = new ProductManager(productMockManager);
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Inactive");
+            int productId = 1;
 
-            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Inactive");
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 3, Status.Inactive.ToString());
+
+            int product2Id = 2;
+
+            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), product2Id, "Audio book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Inactive.ToString());
 
             productMockManager.InsertInactiveProduct(book);
             productMockManager.InsertInactiveProduct(audioBook);
@@ -129,7 +207,9 @@ namespace UnitTests
             ProductMockManager productMockManager = new ProductMockManager();
             ProductManager productManager = new ProductManager(productMockManager);
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Inactive");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 3, Status.Inactive.ToString());
 
             productMockManager.InsertInactiveProduct(book);
 
@@ -144,7 +224,9 @@ namespace UnitTests
             ProductMockManager productMockManager = new ProductMockManager();
             ProductManager productManager = new ProductManager(productMockManager);
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Horror", 3, "Inactive");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 3, Status.Inactive.ToString());
 
             productMockManager.InsertInactiveProduct(book);
 

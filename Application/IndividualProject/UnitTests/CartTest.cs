@@ -1,4 +1,5 @@
 ﻿using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
@@ -18,9 +19,11 @@ namespace UnitTests
             CartMock cartMockClass = new CartMock();
             Cart cart=new Cart(cartMockClass);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN","Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN",Status.Active.ToString());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             CartItem cartItem = new CartItem(book, 30);
 
@@ -34,9 +37,11 @@ namespace UnitTests
             CartMock cartMockClass = new CartMock();
             Cart cart = new Cart(cartMockClass);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             CartItem cartItem = new CartItem(book, 30);
 
@@ -50,9 +55,11 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMock());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             CartItem CartItem = new CartItem(book, 30);
 
@@ -68,9 +75,11 @@ namespace UnitTests
         {
             Cart cart = new Cart(new CartMock());
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Active.ToString());
 
             CartItem cartItem = new CartItem(book, 30);
 

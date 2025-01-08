@@ -40,6 +40,18 @@ namespace UnitTests.MockClasses
                 }
             }
         }
+        public void EditProductQuantity(Product product)
+        {
+            foreach (Product product1 in products)
+            {
+                if (product.GetId() == product1.GetId())
+                {
+                    products.Remove(product1);
+                    products.Add(product);
+                    break;
+                }
+            }
+        }
 
         public List<Product> GetAllAudioBooks()
         {

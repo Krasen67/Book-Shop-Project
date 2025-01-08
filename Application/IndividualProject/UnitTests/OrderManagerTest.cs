@@ -1,4 +1,5 @@
 ﻿using EntityClassesLayer;
+using EntityClassesLayer.Enums;
 using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
@@ -17,13 +18,18 @@ namespace UnitTests
         {
             OrderManager orderManager = new OrderManager(new OrderMockManager());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
-            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 3, Status.Inactive.ToString());
+
+            int product2Id = 2;
+
+            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), product2Id, "Audio book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Inactive.ToString());
 
             CartItem orderedProducts = new CartItem(book, 30);
             CartItem orderedProducts2 = new CartItem(audioBook, 30);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
             List<CartItem> products = new List<CartItem>();
             products.Add(orderedProducts);
@@ -43,13 +49,18 @@ namespace UnitTests
         {
             OrderManager orderManager = new OrderManager(new OrderMockManager());
 
-            Book book = new Book(100, "Papercover", 1, "Book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
-            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), 2, "Audio book", "Krasen", "a", "In_stock", 1000, "Mystery", 3, "Active");
+            int productId = 1;
+
+            Book book = new Book(100, CoverType.Papercover.ToString(), productId, "Book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Horror.ToString(), 3, Status.Inactive.ToString());
+
+            int product2Id = 2;
+
+            AudioBook audioBook = new AudioBook("Krasen", new TimeSpan(1, 27, 20), product2Id, "Audio book", "Krasen", "a", Availability.In_stock.ToString(), 1000, Genres.Mystery.ToString(), 3, Status.Inactive.ToString());
 
             CartItem cartItem = new CartItem(book, 30);
             CartItem cartItem2 = new CartItem(audioBook, 30);
 
-            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", "Active");
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
             List<CartItem> cartItems = new List<CartItem>();
             cartItems.Add(cartItem);
