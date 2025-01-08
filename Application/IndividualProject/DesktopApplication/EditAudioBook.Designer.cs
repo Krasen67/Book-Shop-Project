@@ -110,7 +110,7 @@
             // genreCBX
             // 
             genreCBX.FormattingEnabled = true;
-            genreCBX.Items.AddRange(new object[] { "Fiction", "Mystery", "Romance", "Fantasy", "Science-Fiction", "Historical-Fiction", "Non-Fiction", "Horror", "Biography", "Self-Help" });
+            genreCBX.Items.AddRange(new object[] { "Mystery", "Romance", "Fantasy", "Horror", "Biography", "Adventure" });
             genreCBX.Location = new Point(144, 399);
             genreCBX.Name = "genreCBX";
             genreCBX.Size = new Size(125, 28);

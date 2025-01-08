@@ -6,10 +6,15 @@
     var currentPage = Model.CurrentPage;
     var totalPages = Model.TotalPages;
 
-    var productsToDisplay = Model.products;
-    if (Model.filteredProducts.Count > 0)
+    List<Product> productsToDisplay = new List<Product>();
+
+    if (Model.FiltersApplied)
     {
         productsToDisplay = Model.filteredProducts;
+    }
+    else
+    {
+        productsToDisplay = Model.products;
     }
 
 }

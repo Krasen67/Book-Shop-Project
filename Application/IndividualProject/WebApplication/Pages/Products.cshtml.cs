@@ -13,6 +13,7 @@ namespace WebApplication.Pages
         private readonly ProductManager _productManager;
         private readonly UserManager userManager;
         private readonly FilterClass filterClass;
+        public bool FiltersApplied { get; set; }
         List<string> filters;
 
         public int CurrentPage { get; set; }
@@ -113,18 +114,19 @@ namespace WebApplication.Pages
             FilterByGenre(selectedGenre);
             FilterByType(selectedType);
             
-            OnGet();
             return Page();
         }
         private void FilterByGenre(string selectedGenre)
         {
             if (!string.IsNullOrEmpty(selectedGenre))
             {
+                FiltersApplied = true;
+
                 filterClass.AddStrategy(new GenreFilter(selectedGenre));
 
                 filters.Add(selectedGenre);
 
-                if (filteredProducts.Count > 0)
+                if (filterClass.StrategyCount() > 1)
                 {
                     filteredProducts = filterClass.ExecuteStrategies(filteredProducts, filters);
                 }
@@ -139,11 +141,13 @@ namespace WebApplication.Pages
         {
             if (!string.IsNullOrEmpty(selectedType))
             {
+                FiltersApplied = true;
+
                 filterClass.AddStrategy(new TypeFilter(selectedType));
 
                 filters.Add(selectedType);
 
-                if (filteredProducts.Count > 0)
+                if (filterClass.StrategyCount()>1)
                 {
                     filteredProducts = filterClass.ExecuteStrategies(filteredProducts, filters);
                 }
@@ -168,6 +172,7 @@ namespace WebApplication.Pages
         }
         public void OnPostResetBTN()
         {
+            FiltersApplied = false;
             filterClass.ClearStrategies();
 
             OnGet();

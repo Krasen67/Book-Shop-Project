@@ -37,5 +37,9 @@ namespace LogicLayer.Strategy_design_pattern
         {
             _filterStrategies.Clear();
         }
+        public int StrategyCount()
+        {
+            return _filterStrategies.Count;
+        }
     }
 }
