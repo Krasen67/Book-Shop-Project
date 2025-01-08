@@ -1,5 +1,6 @@
 ﻿using EntityClassesLayer;
 using EntityClassesLayer.Enums;
+using EntityClassesLayer.Exceptions;
 using LogicLayer.Managers;
 using System;
 using System.Collections.Generic;
@@ -119,19 +120,42 @@ namespace UnitTests
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
+            userManager.InsertInAdminTable(user);
             userManager.InsertInCustomerTable(user);
 
             Assert.IsTrue(userManagerMock.GetCustomers().Contains(user));
         }
         [TestMethod]
-        public void RemoveFromCustomersTableTest()
+        public void InsertCustomerTableWhenUserIsAlreadyACustomerTest()
         {
             UserMockManager userManagerMock = new UserMockManager();
             UserManager userManager = new UserManager(userManagerMock);
 
             User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
 
-            userManager.InsertInCustomerTable(user);
+            Assert.ThrowsException<UserExceptions>(() => userManager.InsertInCustomerTable(user));
+        }
+        [TestMethod]
+        public void InsertAdminInAdminTableTest()
+        {
+            UserMockManager userManagerMock = new UserMockManager();
+            UserManager userManager = new UserManager(userManagerMock);
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
+
+            userManager.InsertInAdminTable(user);
+
+            Assert.ThrowsException<UserExceptions>(() => userManager.InsertInAdminTable(user));
+        }
+        [TestMethod]
+        public void RemoveFromCustomersTableWhenUserIsAlreadyACustomerTest()
+        {
+            UserMockManager userManagerMock = new UserMockManager();
+            UserManager userManager = new UserManager(userManagerMock);
+
+            User user = new User(1, "Krasen", "krasen@gmail.com", "123", "5653EN", Status.Active.ToString());
+
+            userManager.InsertInAdminTable(user);
 
             userManager.RemoveFromCustomerTable(user);
 

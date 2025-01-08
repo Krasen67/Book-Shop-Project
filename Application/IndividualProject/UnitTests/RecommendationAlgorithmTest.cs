@@ -48,16 +48,16 @@ namespace UnitTests
 
             List<CartItem> cartItems3 = new List<CartItem>();
             CartItem cartItem3 = new CartItem(product3, 1);
-            cartItems2.Add(cartItem);
-            cartItems2.Add(cartItem2);
+            cartItems3.Add(cartItem);
+            cartItems3.Add(cartItem2);
             cartItems3.Add(cartItem3);
 
             List<CartItem> cartItems4 = new List<CartItem>();
             CartItem cartItem4 = new CartItem(product4, 1);
-            cartItems2.Add(cartItem);
-            cartItems2.Add(cartItem2);
+            cartItems4.Add(cartItem);
+            cartItems4.Add(cartItem2);
             cartItems4.Add(cartItem3);
-            cartItems2.Add(cartItem4);
+            cartItems4.Add(cartItem4);
 
 
 
