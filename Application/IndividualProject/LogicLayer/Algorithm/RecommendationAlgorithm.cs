@@ -83,26 +83,6 @@ namespace LogicLayer.Algorithm
             }
             return currentUserOrderedProduct;
         }
-        //private HashSet<Product> OtherUsersOrderedProducts()
-        //{
-        //    List<Order> otherUsersOrders = GetAllOtherOrders(GetAllOtherUsers());
-        //    HashSet<Product> otherUsersOrderedProducts = new HashSet<Product>();
-
-        //    FillingOrderLists(otherUsersOrders,otherUsersOrderedProducts);
-
-        //    return otherUsersOrderedProducts;
-        //}
-        //private void FillingOrderLists(List<Order> orders,HashSet<Product> orderedProducts)
-        //{
-        //    foreach (Order order in orders)
-        //    {
-        //        foreach (CartItem product in order.GetItemsInOrder())
-        //        {
-        //            orderedProducts.Add(product.GetProduct());
-        //        }
-        //    }
-        //}
-
         //Recommendation logic
         public List<Product> GetRecommendedBooks() { return recommendedBooks; }
         private Product[] FilterOutPreviouslyPurchasedProducts(List<User> allOtherUsers)
@@ -112,7 +92,6 @@ namespace LogicLayer.Algorithm
             {
                 HashSet<Product> currentUserOrderedProduct = CurrentUserOrderedProducts();
                 HashSet<Product> recommendedProductsBasedOnSimilarities = FindSimilarityBetweenUsers(allOtherUsers);
-                //HashSet<Product> allOtherUsersOrderedProduct = OtherUsersOrderedProducts();
 
                 recommendedProductsBasedOnSimilarities.ExceptWith(currentUserOrderedProduct);
 
