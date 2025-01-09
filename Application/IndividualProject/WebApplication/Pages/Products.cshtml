@@ -39,41 +39,61 @@
                     </form>
                     <form method="post">
                         <select class="form-select mb-3" name="selectedGenre" value="@Model.selectedGenre">
-                            
+                            <option value="">Filter by genre</option>
                             @if (Model.selectedGenre == "Mystery")
                             {
                                 <option value="Mystery" selected>Mystery</option>
                             }
-                            else if (Model.selectedGenre == "Romance")
+                            else
+                            {
+                                <option value="Mystery">Mystery</option>
+                            }
+
+                            @if (Model.selectedGenre == "Romance")
                             {
                                 <option value="Romance" selected>Romance</option>
                             }
-                            else if (Model.selectedGenre == "Fantasy")
+                            else
+                            {
+                                <option value="Romance">Romance</option>
+                            }
+
+                            @if (Model.selectedGenre == "Fantasy")
                             {
                                 <option value="Fantasy" selected>Fantasy</option>
                             }
-                            else if (Model.selectedGenre == "Horror")
+                            else
+                            {
+                                <option value="Fantasy">Fantasy</option>
+                            }
+
+                            @if (Model.selectedGenre == "Horror")
                             {
                                 <option value="Horror" selected>Horror</option>
                             }
-                            else if (Model.selectedGenre == "Biography")
+                            else
+                            {
+                                <option value="Horror">Horror</option>
+                            }
+
+                            @if (Model.selectedGenre == "Biography")
                             {
                                 <option value="Biography" selected>Biography</option>
                             }
-                            else if (Model.selectedGenre == "Adventure")
+                            else
+                            {
+                                <option value="Biography">Biography</option>
+                            }
+
+                            @if (Model.selectedGenre == "Adventure")
                             {
                                 <option value="Adventure" selected>Adventure</option>
                             }
                             else
                             {
-                                <option value="">Filter by genre</option>
-                                <option value="Mystery">Mystery</option>
-                                <option value="Romance">Romance</option>
-                                <option value="Fantasy">Fantasy</option>
-                                <option value="Horror">Horror</option>
-                                <option value="Biography">Biography</option>
                                 <option value="Adventure">Adventure</option>
                             }
+                            
                         </select>
                         <select class="form-select mb-3" name="selectedType" value="@Model.selectedType">
                             <option value="">Filter by type</option>
