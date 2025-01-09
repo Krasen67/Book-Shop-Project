@@ -22,6 +22,11 @@ namespace WebApplication.Pages
         public List<Product> products {  get; set; }
         public List<Product> filteredProducts { get; set; }
 
+        public string selectedGenre { get; set; }
+        public string selectedType { get; set; }
+        public string searchText { get; set; }
+
+
 
         public ProductsModel(ProductManager productManager, UserManager userManager)
         {
@@ -33,9 +38,20 @@ namespace WebApplication.Pages
             filters = new List<string>();
             filteredProducts= new List<Product>();
         }
-        public void OnGet(int pageNumber = 1)
+        public void OnGet(string searchTXT=null, string selectedGenre=null, string selectedType = null, int pageNumber = 1)
         {
-            if(User.Identity != null && !User.Identity.IsAuthenticated)
+            if (!string.IsNullOrEmpty(selectedGenre) || !string.IsNullOrEmpty(selectedType))
+            {
+                FiltersApplied = true;
+                this.selectedType = selectedType;
+                this.selectedGenre = selectedGenre;
+            }
+            if (!string.IsNullOrEmpty(searchTXT))
+            {
+                this.searchText = searchTXT;
+            }
+
+            if (User.Identity != null && !User.Identity.IsAuthenticated)
             {
                 IndexWhenNotLoggedIn(pageNumber);
             }
@@ -55,12 +71,48 @@ namespace WebApplication.Pages
         {
             int itemsPerPage = 9;
 
-            if (filteredProducts.Count > 0)
+            if (FiltersApplied)
             {
-                products = filteredProducts.Skip((pageNumber - 1) * itemsPerPage).Take(itemsPerPage).ToList();
-                // Calculate total pages based on filtered products.
+                //fill list
+                FilterByGenre(selectedGenre);
+                FilterByType(selectedType);
+
+                // Paginate from filteredProducts
+                int startIndex = (pageNumber - 1) * itemsPerPage;
+
                 int totalItems = filteredProducts.Count;
-                TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
+                TotalPages = (int)Math.Ceiling((double)totalItems / itemsPerPage);
+
+                // Create a subset of filteredProducts for the current page
+                var paginatedFilteredProducts = new List<Product>();
+                for (int i = startIndex; i < startIndex + itemsPerPage && i < filteredProducts.Count; i++)
+                {
+                    paginatedFilteredProducts.Add(filteredProducts[i]);
+                }
+
+                // Assign the subset of filteredProducts to the filteredProducts list
+                filteredProducts = paginatedFilteredProducts;              // Calculate total pages based on filtered products.
+                
+            }
+            else if(!string.IsNullOrEmpty(searchText))
+            {
+                products = _productManager.GetProductsByName(searchText);
+                products = RemoveInactiveProducts(products);
+
+                int startIndex = (pageNumber - 1) * itemsPerPage;
+
+                int totalItems = products.Count;
+                TotalPages = (int)Math.Ceiling((double)totalItems / itemsPerPage);
+
+                // Create a subset of filteredProducts for the current page
+                var paginatedSearchedProducts = new List<Product>();
+                for (int i = startIndex; i < startIndex + itemsPerPage && i < products.Count; i++)
+                {
+                    paginatedSearchedProducts.Add(products[i]);
+                }
+
+                // Assign the subset of filteredProducts to the filteredProducts list
+                products = paginatedSearchedProducts;
             }
             else
             {
@@ -77,21 +129,11 @@ namespace WebApplication.Pages
         {
             int itemsPerPage = 12;
 
-            // If filtered products exist, use them for pagination; otherwise, use all products.
-            if (filteredProducts.Count > 0)
-            {
-                products = filteredProducts.Skip((pageNumber - 1) * itemsPerPage).Take(itemsPerPage).ToList();
-                // Calculate total pages based on filtered products.
-                int totalItems = filteredProducts.Count;
-                TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
-            }
-            else
-            {
                 products = _productManager.GetProductsWithPagination(pageNumber, itemsPerPage);
                 // Calculate total pages based on all products.
                 int totalItems = _productManager.GetAllActiveProducts().Count;
                 TotalPages = (int)Math.Ceiling(totalItems / (double)itemsPerPage);
-            }
+            
 
             CurrentPage = pageNumber;
         }
@@ -100,8 +142,11 @@ namespace WebApplication.Pages
         {
             if (!string.IsNullOrEmpty(searchTXT))
             {
+                searchText = searchTXT;
+
                 products= _productManager.GetProductsByName(searchTXT);
                 products=RemoveInactiveProducts(products);
+                OnGet();
                 return Page();
             }
             OnGet();
@@ -109,11 +154,15 @@ namespace WebApplication.Pages
         }
         public IActionResult OnPostFilterBooks(string selectedGenre, string selectedType)
         {
-            OnGet();
+            this.selectedGenre = selectedGenre;
+            this.selectedType = selectedType;
+
 
             FilterByGenre(selectedGenre);
             FilterByType(selectedType);
-            
+
+            OnGet();
+
             return Page();
         }
         private void FilterByGenre(string selectedGenre)
@@ -174,6 +223,9 @@ namespace WebApplication.Pages
         {
             FiltersApplied = false;
             filterClass.ClearStrategies();
+
+            selectedGenre = null;
+            selectedType = null;
 
             OnGet();
         }

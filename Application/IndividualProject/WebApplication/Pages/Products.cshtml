@@ -32,25 +32,68 @@
                 <div class="bg-white p-3 shadow-sm" id="filterDiv">
                     <form method="post">
                         <div class="mb-3">
-                            <label for="exampleInputEmail1" class="form-label">Search:</label>
-                            <input name="searchTXT" type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Search by name">
+                            <label for="searchTXT" class="form-label">Search:</label>
+                            <input name="searchTXT" type="text" class="form-control" value="@Model.searchText" id="searchTXT" placeholder="Search by name">
                         </div>
                         <button asp-page-handler="SearchBTN" id="searchBTN" type="submit" class="btn btn-primary">Search</button>
                     </form>
                     <form method="post">
-                        <select class="form-select mb-3" name="selectedGenre">
-                            <option value="">Filter by genre</option>
-                            <option value="Mystery">Mystery</option>
-                            <option value="Romance">Romance</option>
-                            <option value="Fantasy">Fantasy</option>
-                            <option value="Horror">Horror</option>
-                            <option value="Biography">Biography</option>
-                            <option value="Adventure">Adventure</option>
+                        <select class="form-select mb-3" name="selectedGenre" value="@Model.selectedGenre">
+                            
+                            @if (Model.selectedGenre == "Mystery")
+                            {
+                                <option value="Mystery" selected>Mystery</option>
+                            }
+                            else if (Model.selectedGenre == "Romance")
+                            {
+                                <option value="Romance" selected>Romance</option>
+                            }
+                            else if (Model.selectedGenre == "Fantasy")
+                            {
+                                <option value="Fantasy" selected>Fantasy</option>
+                            }
+                            else if (Model.selectedGenre == "Horror")
+                            {
+                                <option value="Horror" selected>Horror</option>
+                            }
+                            else if (Model.selectedGenre == "Biography")
+                            {
+                                <option value="Biography" selected>Biography</option>
+                            }
+                            else if (Model.selectedGenre == "Adventure")
+                            {
+                                <option value="Adventure" selected>Adventure</option>
+                            }
+                            else
+                            {
+                                <option value="">Filter by genre</option>
+                                <option value="Mystery">Mystery</option>
+                                <option value="Romance">Romance</option>
+                                <option value="Fantasy">Fantasy</option>
+                                <option value="Horror">Horror</option>
+                                <option value="Biography">Biography</option>
+                                <option value="Adventure">Adventure</option>
+                            }
                         </select>
-                        <select class="form-select mb-3" name="selectedType">
+                        <select class="form-select mb-3" name="selectedType" value="@Model.selectedType">
                             <option value="">Filter by type</option>
-                            <option value="Book">Book</option>
-                            <option value="Audiobook">Audiobook</option>
+                            @if (Model.selectedType == "Book")
+                            {
+                                <option value="Book" selected>Book</option>
+                            }
+                            else
+                            {
+                                <option value="Book">Book</option>
+                            }
+
+                            @if (Model.selectedType == "Audiobook")
+                            {
+                                <option value="Audiobook" selected>Audiobook</option>
+                            }
+                            else
+                            {
+                                <option value="Audiobook">Audiobook</option>
+                            }
                         </select>
                         <button asp-page-handler="FilterBooks" type="submit" class="btn btn-primary">Apply filter</button>
                     </form>
@@ -96,20 +139,21 @@
 
     <nav aria-label="Page navigation example">
         <ul class="pagination justify-content-center pagination-lg">
-            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
-                <a class="page-link" href="?pageNumber=@(currentPage - 1)">Previous</a>
+            <li class="page-item @(Model.CurrentPage == 1 ? "disabled" : "")">
+                <a class="page-link" href="?pageNumber=@(Model.CurrentPage - 1)&searchTXT=@Model.searchText&selectedGenre=@Model.selectedGenre&selectedType=@Model.selectedType">Previous</a>
             </li>
-            @for (int i = 1; i <= totalPages; i++)
+            @for (int i = 1; i <= Model.TotalPages; i++)
             {
-                <li class="page-item @(currentPage == i ? "active" : "")">
-                    <a class="page-link" href="?pageNumber=@i">@i</a>
+                <li class="page-item @(Model.CurrentPage == i ? "active" : "")">
+                    <a class="page-link" href="?pageNumber=@i&searchTXT=@Model.searchText&selectedGenre=@Model.selectedGenre&selectedType=@Model.selectedType">@i</a>
                 </li>
             }
-            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
-                <a class="page-link" href="?pageNumber=@(currentPage + 1)">Next</a>
+            <li class="page-item @(Model.CurrentPage == Model.TotalPages ? "disabled" : "")">
+                <a class="page-link" href="?pageNumber=@(Model.CurrentPage + 1)&searchTXT=@Model.searchText&selectedGenre=@Model.selectedGenre&selectedType=@Model.selectedType">Next</a>
             </li>
         </ul>
     </nav>
+
 }
 else
 {
